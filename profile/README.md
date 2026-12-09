@@ -12,9 +12,23 @@
 
 ---
 
-## Minecraft 1.21.1 NeoForge 社区贡献记录
+## Minecraft 1.21.1 NeoForge 社区贡献记录（累计 33 个正式 PR）
 
-### Batch 4–5（2026-12-10，滚动推进中，全部 Fork 归档于 `community-love-forall`）
+### Batch 6–7（2026-12-10，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|
+| 1 | [`fyodor-starovoytov/NeoForge-1.21.1-CopperOverthrow`](https://github.com/fyodor-starovoytov/NeoForge-1.21.1-CopperOverthrow) | [`community-love-forall/NeoForge-1.21.1-CopperOverthrow`](https://github.com/community-love-forall/NeoForge-1.21.1-CopperOverthrow) | [PR #8](https://github.com/fyodor-starovoytov/NeoForge-1.21.1-CopperOverthrow/pull/8) | 修复专用服务端 `NoClassDefFoundError` 崩溃、`onHeadHit` 覆写减伤与循环分配及 `PlayerDropMixin` 越界校验 | JDK 21 `gradlew build` |
+| 2 | [`AstralyaStudios/Hexalia`](https://github.com/AstralyaStudios/Hexalia) | [`community-love-forall/Hexalia`](https://github.com/community-love-forall/Hexalia) | [PR #76](https://github.com/AstralyaStudios/Hexalia/pull/76) | 修复捕梦网燃料耗尽客户端粒子失步、香炉容器最大堆叠越界/吞物及未点燃每 tick 分配浪费 | JDK 21 `:common/:fabric/:neoforge` + `spotlessCheck` |
+| 3 | [`GregTech6CE/GregTech6`](https://github.com/GregTech6CE/GregTech6) | [`community-love-forall/GregTech6`](https://github.com/community-love-forall/GregTech6) | [PR #512](https://github.com/GregTech6CE/GregTech6/pull/512) | 修复 Issue #487：EMI 线缆合并配方重复选项去重（附新增 6 条 JUnit 5 单测） | JDK 21 `:1.21.1-neoforge:test` + `spotlessCheck` |
+| 4 | [`TeamGalena/oreganized`](https://github.com/TeamGalena/oreganized) | [`community-love-forall/oreganized`](https://github.com/community-love-forall/oreganized) | [PR #239](https://github.com/TeamGalena/oreganized/pull/239) | 修复 Issue #235：银护腿潜行时腰部模型未跟随 `body` 姿态 | JDK 21 `:core:jar :electrum:jar` |
+| 5 | [`TeamGalena/oreganized`](https://github.com/TeamGalena/oreganized) | [`community-love-forall/oreganized`](https://github.com/community-love-forall/oreganized) | [PR #240](https://github.com/TeamGalena/oreganized/pull/240) | 修复 Issue #237：琥珀金胸甲非纤细皮肤手臂 X 轴偏移 1px | JDK 21 `:core:jar :electrum:jar` |
+| 6 | [`IzakyL/folkways`](https://github.com/IzakyL/folkways) | [`community-love-forall/folkways`](https://github.com/community-love-forall/folkways) | [PR #101](https://github.com/IzakyL/folkways/pull/101) | 修复 `CardSync.watch()` 对不可变 `Map.of()` 调用 `.remove()` 导致服务端 C2S 拆包抛 `UnsupportedOperationException`（附 `CardSyncTest`） | JDK 21 `:core:check` + `:lintScaffold` + 架构检查 |
+| 7 | [`MightyPirates/TIS-3D`](https://github.com/MightyPirates/TIS-3D) | [`community-love-forall/TIS-3D`](https://github.com/community-love-forall/TIS-3D) | [PR #215](https://github.com/MightyPirates/TIS-3D/pull/215) | 补齐 `InfraredPacketTickHandler` 与 `Network` 的 `SERVER_STOPPED` 清理，消除重载世界 `ServerLevel` 泄露与陈旧 tick | JDK 21 全平台 `build` + `pmdMain` + `spotlessCheck` |
+| 8 | [`Mrbysco/ForceCraft`](https://github.com/Mrbysco/ForceCraft) | [`community-love-forall/ForceCraft`](https://github.com/community-love-forall/ForceCraft) | [PR #145](https://github.com/Mrbysco/ForceCraft/pull/145) | 移除 3 个方块实体破坏 `NeoForgeData` 且存在 NPE 风险的 `getPersistentData()` 覆写，并修复 `TimeTorchBlockEntity` 陈旧 `BlockState` 与循环内重复查 ticker | JDK 21 `gradlew build` |
+| 9 | [`aszqb1125763/zifeng_s_custom_skill_tree-`](https://github.com/aszqb1125763/zifeng_s_custom_skill_tree-) | [`community-love-forall/zifeng_s_custom_skill_tree-`](https://github.com/community-love-forall/zifeng_s_custom_skill_tree-) | [PR #9](https://github.com/aszqb1125763/zifeng_s_custom_skill_tree-/pull/9) | 修复 Issue #6：防止 AE2 频道技能降级外部模组/管理员设置的更高频道模式，并消除多人每秒争抢导致 `AEConfig.save()` 刷盘抖动 | JDK 21 `gradlew build` |
+
+### Batch 4–5（2026-12-10，全部 Fork 归档于 `community-love-forall`）
 
 | # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 解决的问题 / 性能改进 | 本地验证 |
 |---|---|---|---|---|---|
