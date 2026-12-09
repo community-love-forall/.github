@@ -14,6 +14,16 @@
 
 ## Minecraft 1.21.1 NeoForge 社区贡献记录
 
+### Batch 2（2026-12-09，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|
+| 1 | [`Manny-Minecraft/CreateMobGrinding`](https://github.com/Manny-Minecraft/CreateMobGrinding) | [`community-love-forall/CreateMobGrinding`](https://github.com/community-love-forall/CreateMobGrinding) | [PR #20](https://github.com/Manny-Minecraft/CreateMobGrinding/pull/20) | 消除刷怪塔每击杀整包 NBT 同步风暴、修复经验块 `ItemStack` 超 64 越界与 `xpBuffer` 漏标脏、`try/finally` 清理 FakePlayer 武器 | JDK 21 `clean assemble` |
+| 2 | [`iamkaf/liteminer`](https://github.com/iamkaf/liteminer) | [`community-love-forall/liteminer`](https://github.com/community-love-forall/liteminer) | [PR #113](https://github.com/iamkaf/liteminer/pull/113) | 修复只读路径 `computeIfAbsent` 导致的 `FakePlayer` 状态泄露与 5 处未判型 `(ServerPlayer)` 强转 | JDK 21 `:common:1.21.1:test :neoforge:1.21.1:build` |
+| 3 | [`ausmez/create-storage-neo-forge`](https://github.com/ausmez/create-storage-neo-forge) | [`community-love-forall/create-storage-neo-forge`](https://github.com/community-love-forall/create-storage-neo-forge) | [PR #95](https://github.com/ausmez/create-storage-neo-forge/pull/95) | 修复 Issue #94：快捷键关闭背包喷气背包时水平移动向量卡死 | JDK 21 `compileJava test jar` |
+| 4 | [`Emberstar1201/endbound-ember`](https://github.com/Emberstar1201/endbound-ember) | [`community-love-forall/endbound-ember`](https://github.com/community-love-forall/endbound-ember) | [PR #2](https://github.com/Emberstar1201/endbound-ember/pull/2) | 修复 `MovingLight` 的 `ServerLevel` 泄露与未加载区块强行加载，以及 `AutoRepairEnchantment` 玩家 Map 泄露与空闲 tick 分配 | JDK 21 `gradlew build` |
+| 5 | [`Atmerek/bits-n-tracks-ce`](https://github.com/Atmerek/bits-n-tracks-ce) | [`community-love-forall/bits-n-tracks-ce`](https://github.com/community-love-forall/bits-n-tracks-ce) | [PR #17](https://github.com/Atmerek/bits-n-tracks-ce/pull/17) | 优化 `BntTransmission` 每 tick 提前分配 `LinkedHashSet`、未制动齿轮无分配快速路径与 `axleFaces()` 常量缓存 | JDK 21 `gradle build` |
+
 ### Batch 1（2026-12-09）
 
 | # | 社区项目（Upstream） | 提交 PR | 解决的问题 / 性能改进 | 本地验证 |
@@ -27,4 +37,4 @@
 
 ---
 
-*从 Batch 2 起，所有新帮扶的社区开源项目 Fork 均将统一归档在 [`community-love-forall`](https://github.com/community-love-forall) 组织名下。*
+*持续更新中 — 每一批社区开源帮扶项目均归档在 [`community-love-forall`](https://github.com/community-love-forall)。*
