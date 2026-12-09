@@ -12,7 +12,17 @@
 
 ---
 
-## Minecraft 1.21.1 NeoForge 社区贡献记录（累计 65 个正式 PR）
+## Minecraft 1.21.1 NeoForge 社区贡献记录（累计 70 个正式 PR）
+
+### Batch 14–15（2026-12-10，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|
+| 1 | [`Reijin2312/BetterEnd-New-Dawn`](https://github.com/Reijin2312/BetterEnd-New-Dawn) | [`community-love-forall/BetterEnd-New-Dawn`](https://github.com/community-love-forall/BetterEnd-New-Dawn) | [PR #132](https://github.com/Reijin2312/BetterEnd-New-Dawn/pull/132) | 修复 Issue #128：补齐 `EndDataMapProvider` 并生成全部 111 个物品 1:1 对齐的 `neoforge/data_maps/item/compostables.json`（附实机 GameTest） | JDK 21 `:runData` + `:jar` + `:runGameTestServer` |
+| 2 | [`Pocky-l/dhturbo`](https://github.com/Pocky-l/dhturbo) | [`community-love-forall/dhturbo`](https://github.com/community-love-forall/dhturbo) | [PR #10](https://github.com/Pocky-l/dhturbo/pull/10) | 修复 `WorkerPool.WORKERS` 永久滞留已回收 `ForkJoinWorkerThread` 线程对象并在 `urgent()` 遍历死线程 | JDK 21 `:common:compileJava :neoforge:build` |
+| 3 | [`hammertater/treechop`](https://github.com/hammertater/treechop) | [`community-love-forall/treechop`](https://github.com/community-love-forall/treechop) | [PR #366](https://github.com/hammertater/treechop/pull/366) | 修复 Issue #365：2 像素细木头在 `chops.isEmpty()` 时返回 `ChopResult.IGNORED` 避免无限拦截并空耗斧子耐久 | JDK 21 `:shared:compileJava :neoforge:compileJava` |
+| 4 | [`Bivrik/FancyToasts`](https://github.com/Bivrik/FancyToasts) | [`community-love-forall/FancyToasts`](https://github.com/community-love-forall/FancyToasts) | [PR #76](https://github.com/Bivrik/FancyToasts/pull/76) | 修复 Jade 隐藏误调 `tryEnable()`、`clear()` 未退订动画监听器导致泄露、以及两个 Mixin 早期初始化空指针风险 | JDK 21 `:common/:neoforge:jar` |
+| 5 | [`zentixua/incoming`](https://github.com/zentixua/incoming) | [`community-love-forall/incoming`](https://github.com/community-love-forall/incoming) | [PR #918](https://github.com/zentixua/incoming/pull/918) | 修复 Issue #523：`VoxyIngest` 接收远距废墟/焦土切片后同步更新 `LssTerrain` 目标地图（附 `LssVoxySyncTest` 回归测试） | JDK 21 `gradlew assemble test`（0 警告） |
 
 ### Batch 13–14（2026-12-10，全部 Fork 归档于 `community-love-forall`）
 
@@ -118,7 +128,7 @@
 | # | 社区项目（Upstream） | 提交 PR | 解决的问题 / 性能改进 | 本地验证 |
 |---|---|---|---|---|
 | 1 | [`STLN-S1NcLair/Magitech-Neoforge-1.21.1`](https://github.com/STLN-S1NcLair/Magitech-Neoforge-1.21.1) | [PR #32](https://github.com/STLN-S1NcLair/Magitech-Neoforge-1.21.1/pull/32) | 修复 Issue #29：手持 Glistening Lexicon 无法打开 Threadbound 界面（改判 `IThreadBoundItem` + 副手支持） | JDK 21 `compileJava` |
-| 2 | [`STLN-S1NcLair/Magitech-Neoforge-1.21.1`](https://github.com/STLN-S1NcLair/Magitech-Neoforge-1.21.1/pull/33) | [PR #33](https://github.com/STLN-S1NcLair/Magitech-Neoforge-1.21.1/pull/33) | 修复 Issue #30：法杖蓄力中途取消时仍误扣耐久 | JDK 21 `compileJava` |
+| 2 | [`STLN-S1NcLair/Magitech-Neoforge-1.21.1`](https://github.com/STLN-S1NcLair/Magitech-Neoforge-1.21.1) | [PR #33](https://github.com/STLN-S1NcLair/Magitech-Neoforge-1.21.1/pull/33) | 修复 Issue #30：法杖蓄力中途取消时仍误扣耐久 | JDK 21 `compileJava` |
 | 3 | [`Bandit-bytes/reskillable_Reimagined`](https://github.com/Bandit-bytes/reskillable_Reimagined) | [PR #80](https://github.com/Bandit-bytes/reskillable_Reimagined/pull/80) | 修复方块技能校验绕过、图腾创造模式/假人校验缺失，并优化 `onCropGrow` 热路径分配 | JDK 21 `gradle build` |
 | 4 | [`marc-perez-dev/DirectAuth`](https://github.com/marc-perez-dev/DirectAuth) | [PR #4](https://github.com/marc-perez-dev/DirectAuth/pull/4) | `EntityTickEvent.Post` 改为 `PlayerTickEvent.Post` 避免全实体遍历，并消除冗余 Map 查询 | JDK 21 `gradle build testmodClasses` |
 | 5 | [`Wehavecookies56/Kingdom-Keys`](https://github.com/Wehavecookies56/Kingdom-Keys) | [PR #137](https://github.com/Wehavecookies56/Kingdom-Keys/pull/137) | 修复 Issue #136：Commands 菜单及 4 组同类装备校验失败导致的空指针崩溃（客户端 + 服务端） | JDK 21 `compileJava test` |
