@@ -12,7 +12,20 @@
 
 ---
 
-## Minecraft 1.21.1 NeoForge 社区贡献记录（累计 50 个正式 PR）
+## Minecraft 1.21.1 NeoForge 社区贡献记录（累计 58 个正式 PR）
+
+### Batch 11–13（2026-12-10，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|
+| 1 | [`Creators-of-Locomotion/Create-Loconautics`](https://github.com/Creators-of-Locomotion/Create-Loconautics) | [`community-love-forall/Create-Loconautics`](https://github.com/community-love-forall/Create-Loconautics) | [PR #316](https://github.com/Creators-of-Locomotion/Create-Loconautics/pull/316) | 修复 Issue #306：`ServerUseReachMixin` 在 Netty IO 线程调 `getBlockState` 引发的服务端死锁，后移至 `ensureRunningOnSameThread` 之后 | JDK 21 `gradle build` + `javap -c` 核验 |
+| 2 | [`Antop90fr1/AdvancedWeather1.21.1`](https://github.com/Antop90fr1/AdvancedWeather1.21.1) | [`community-love-forall/AdvancedWeather1.21.1`](https://github.com/community-love-forall/AdvancedWeather1.21.1) | [PR #22](https://github.com/Antop90fr1/AdvancedWeather1.21.1/pull/22) | 修复 Issue #16：为 `SeasonHooksServerMixin` 与 `SeasonHooksClientMixin` 的 `@Pseudo` 注入补齐 `require = 0`，解决季节桥接模组崩溃 | JDK 21 `gradlew build` |
+| 3 | [`lucaargolo/charta`](https://github.com/lucaargolo/charta) | [`community-love-forall/charta`](https://github.com/community-love-forall/charta) | [PR #32](https://github.com/lucaargolo/charta/pull/32) | 修复 Issue #31：点击空卡槽触发 `NoSuchElementException` 崩溃，补齐 `DrawSlot`/`SolitaireGame`/`CardSlot`/`Payload` 判空与越界校验 | JDK 21 `:common/:neoforge/:fabric` |
+| 4 | [`Pocky-l/Mekanism-MoreSolarPanels`](https://github.com/Pocky-l/Mekanism-MoreSolarPanels) | [`community-love-forall/Mekanism-MoreSolarPanels`](https://github.com/community-love-forall/Mekanism-MoreSolarPanels) | [PR #15](https://github.com/Pocky-l/Mekanism-MoreSolarPanels/pull/15) | 修复 `SolarHumSounds` 关音效/超距/消音升级后未停止循环音效导致的 OpenAL 通道泄露及卸载/登出清理 | JDK 21 `gradlew build` |
+| 5 | [`ForgeStove/CreateCyberGoggles`](https://github.com/ForgeStove/CreateCyberGoggles) | [`community-love-forall/CreateCyberGoggles`](https://github.com/community-love-forall/CreateCyberGoggles) | [PR #121](https://github.com/ForgeStove/CreateCyberGoggles/pull/121) | 将 `TooltipComponentUtil` 6 个静态强引用 `IdentityHashMap` 替换为 Guava `weakKeys()` 线程安全 Map，消除 JEI/EMI/Jade 探测内存泄露 | JDK 21 `gradle build` |
+| 6 | [`Ellpeck/ActuallyAdditions`](https://github.com/Ellpeck/ActuallyAdditions) | [`community-love-forall/ActuallyAdditions`](https://github.com/community-love-forall/ActuallyAdditions) | [PR #1534](https://github.com/Ellpeck/ActuallyAdditions/pull/1534) | 修复 Issue #1529：发酵桶管道灌入不同合法流体时被误转为已有流体，并补齐 `onContentsChanged` 调 `setChanged()` | JDK 21 `gradlew build` |
+| 7 | [`lhy512103/MEST`](https://github.com/lhy512103/MEST) | [`community-love-forall/MEST`](https://github.com/community-love-forall/MEST) | [PR #11](https://github.com/lhy512103/MEST/pull/11) | 复用 `PatternAccessSession.chunk()` 临时 Netty 缓冲区并懒分配 delta `Int2ObjectArrayMap`，消除大型 AE2 基地千次缓冲分配 | JDK 21 `gradlew build test` + `:checkRuntimeProfiles` |
+| 8 | [`Grovymon/Create-Give-Me-FPS`](https://github.com/Grovymon/Create-Give-Me-FPS) | [`community-love-forall/Create-Give-Me-FPS`](https://github.com/community-love-forall/Create-Give-Me-FPS) | [PR #18](https://github.com/Grovymon/Create-Give-Me-FPS/pull/18) | 修复 `CreateOcclusionController` 与 Entity Culling 后台线程并发修改 `IdentityHashMap`/Flywheel 视觉队列的竞态崩溃与已移除方块实体泄露 | JDK 21 `gradlew test build` |
 
 ### Batch 10（2026-12-10，全部 Fork 归档于 `community-love-forall`）
 
@@ -93,7 +106,7 @@
 | # | 社区项目（Upstream） | 提交 PR | 解决的问题 / 性能改进 | 本地验证 |
 |---|---|---|---|---|
 | 1 | [`STLN-S1NcLair/Magitech-Neoforge-1.21.1`](https://github.com/STLN-S1NcLair/Magitech-Neoforge-1.21.1) | [PR #32](https://github.com/STLN-S1NcLair/Magitech-Neoforge-1.21.1/pull/32) | 修复 Issue #29：手持 Glistening Lexicon 无法打开 Threadbound 界面（改判 `IThreadBoundItem` + 副手支持） | JDK 21 `compileJava` |
-| 2 | [`STLN-S1NcLair/Magitech-Neoforge-1.21.1`](https://github.com/STLN-S1NcLair/Magitech-Neoforge-1.21.1) | [PR #33](https://github.com/STLN-S1NcLair/Magitech-Neoforge-1.21.1/pull/33) | 修复 Issue #30：法杖蓄力中途取消时仍误扣耐久 | JDK 21 `compileJava` |
+| 2 | [`STLN-S1NcLair/Magitech-Neoforge-1.21.1`](https://github.com/STLN-S1NcLair/Magitech-Neoforge-1.21.1/pull/33) | [PR #33](https://github.com/STLN-S1NcLair/Magitech-Neoforge-1.21.1/pull/33) | 修复 Issue #30：法杖蓄力中途取消时仍误扣耐久 | JDK 21 `compileJava` |
 | 3 | [`Bandit-bytes/reskillable_Reimagined`](https://github.com/Bandit-bytes/reskillable_Reimagined) | [PR #80](https://github.com/Bandit-bytes/reskillable_Reimagined/pull/80) | 修复方块技能校验绕过、图腾创造模式/假人校验缺失，并优化 `onCropGrow` 热路径分配 | JDK 21 `gradle build` |
 | 4 | [`marc-perez-dev/DirectAuth`](https://github.com/marc-perez-dev/DirectAuth) | [PR #4](https://github.com/marc-perez-dev/DirectAuth/pull/4) | `EntityTickEvent.Post` 改为 `PlayerTickEvent.Post` 避免全实体遍历，并消除冗余 Map 查询 | JDK 21 `gradle build testmodClasses` |
 | 5 | [`Wehavecookies56/Kingdom-Keys`](https://github.com/Wehavecookies56/Kingdom-Keys) | [PR #137](https://github.com/Wehavecookies56/Kingdom-Keys/pull/137) | 修复 Issue #136：Commands 菜单及 4 组同类装备校验失败导致的空指针崩溃（客户端 + 服务端） | JDK 21 `compileJava test` |
