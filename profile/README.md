@@ -14,6 +14,18 @@
 
 ## Minecraft 1.21.1 NeoForge 社区贡献记录
 
+### Batch 4–5（2026-12-10，滚动推进中，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|
+| 1 | [`SenDeliver/create-octo-arms`](https://github.com/SenDeliver/create-octo-arms) | [`community-love-forall/create-octo-arms`](https://github.com/community-love-forall/create-octo-arms) | [PR #49](https://github.com/SenDeliver/create-octo-arms/pull/49) | 修复 Issue #47：搬运子世界方块破坏时 `BoundingBox3i.EMPTY` 构造 42.9 亿格异常 AABB 与 `NaN` 物理毒化卡死 + 质心漂移尖峰（附 JUnit 5 测试） | JDK 21 `gradlew build` |
+| 2 | [`xxdd001/DimensionalRipper`](https://github.com/xxdd001/DimensionalRipper) | [`community-love-forall/DimensionalRipper`](https://github.com/community-love-forall/DimensionalRipper) | [PR #2](https://github.com/xxdd001/DimensionalRipper/pull/2) | 消除 `EntityTickParallel.LOCK_STACK` 每锁 `ArrayDeque` GC 抖动（改无分配位栈）；修复 `ChunkPrefetcher` 跨维度状态错乱与每秒 `INFO` 日志刷屏 | JDK 21 `assemble test` + 位栈等价测试 |
+| 3 | [`CalmDownNova/cosmic-breach`](https://github.com/CalmDownNova/cosmic-breach) | [`community-love-forall/cosmic-breach`](https://github.com/community-love-forall/cosmic-breach) | [PR #1](https://github.com/CalmDownNova/cosmic-breach/pull/1) | 短路 `VoidSafeDrops.voidBound()`，消除非 Aetheria 维度每次击杀触发的 64 格地面扫描 | JDK 21 `gradlew build`（1,451 条单测全通过） |
+| 4 | [`x3rdev/MekanismTurrets`](https://github.com/x3rdev/MekanismTurrets) | [`community-love-forall/MekanismTurrets`](https://github.com/community-love-forall/MekanismTurrets) | [PR #37](https://github.com/x3rdev/MekanismTurrets/pull/37) | 修复 Issue #31：激光实体飞入未加载/边界区块后无限堆积导致服务端掉帧与断连，并覆写 `shouldBeSaved() = false` | JDK 21 `assemble test` |
+| 5 | [`ianm1647/expandeddelight`](https://github.com/ianm1647/expandeddelight) | [`community-love-forall/expandeddelight`](https://github.com/community-love-forall/expandeddelight) | [PR #123](https://github.com/ianm1647/expandeddelight/pull/123) | 修复 Issue #122：NeoForge 1.21.1 奶类标签从 `c:foods/milk` 统一改为 `c:drinks/milk`（源码 + 生成配方与标签同步） | JDK 21 `clean build` + JAR 核验 |
+| 6 | [`miki8461/RenderPulse`](https://github.com/miki8461/RenderPulse) | [`community-love-forall/RenderPulse`](https://github.com/community-love-forall/RenderPulse) | [PR #7](https://github.com/miki8461/RenderPulse/pull/7) | 将 `shared/mc1211` 每帧每个 BER 最多 5 次冗余 `isNonMainWorldBlockEntity` 查询压缩为 1 次并复用 `AABB` | JDK 21 `clean build` |
+| 7 | [`Vendetta1871/Better-Than-Village`](https://github.com/Vendetta1871/Better-Than-Village) | [`community-love-forall/Better-Than-Village`](https://github.com/community-love-forall/Better-Than-Village) | [PR #1](https://github.com/Vendetta1871/Better-Than-Village/pull/1) | 优化 `BellScanner.onChunkLoad` 区块加载热路径：用 `chunk.getBlockEntitiesPos()` 替代 24 段 + 4096 格暴力扫描，兼容新生成与读盘区块 | JDK 21 `gradle build` + 实机 `runServer` 冒烟验证 |
+
 ### Batch 3（2026-12-10，全部 Fork 归档于 `community-love-forall`）
 
 | # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 解决的问题 / 性能改进 | 本地验证 |
