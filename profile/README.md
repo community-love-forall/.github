@@ -12,7 +12,20 @@
 
 ---
 
-## Minecraft 1.21.1 NeoForge 社区贡献记录（累计 33 个正式 PR）
+## Minecraft 1.21.1 NeoForge 社区贡献记录（累计 41 个正式 PR）
+
+### Batch 8–9（2026-12-10，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|
+| 1 | [`Toswapxedzur/createaddon`](https://github.com/Toswapxedzur/createaddon) | [`community-love-forall/createaddon`](https://github.com/community-love-forall/createaddon) | [PR #3](https://github.com/Toswapxedzur/createaddon/pull/3) | 修复 Issue #1：专用服务端启动 `NoClassDefFoundError`（迁移 `LabwareBlockItem` 客户端渲染扩展至 `RegisterClientExtensionsEvent`） | JDK 21 `gradlew build` + `javap -v` 字节码审计 |
+| 2 | [`sadeast69/ScorchedGunsNeoforge`](https://github.com/sadeast69/ScorchedGunsNeoforge) | [`community-love-forall/ScorchedGunsNeoforge`](https://github.com/community-love-forall/ScorchedGunsNeoforge) | [PR #70](https://github.com/sadeast69/ScorchedGunsNeoforge/pull/70) | 修复 Issue #69：Winnie 步枪弹壳型号由 `medium_copper_casing` 修正为 `small_copper_casing` | JSON 校验 + JDK 21 `gradlew build` |
+| 3 | [`sadeast69/ScorchedGunsNeoforge`](https://github.com/sadeast69/ScorchedGunsNeoforge) | [`community-love-forall/ScorchedGunsNeoforge`](https://github.com/community-love-forall/ScorchedGunsNeoforge) | [PR #71](https://github.com/sadeast69/ScorchedGunsNeoforge/pull/71) | 修复外骨骼重生后冷却锁死、补齐 `ServerStoppedEvent` 清理并更新 `BeamHandlerCommon` 至 `c:glass_blocks` | JDK 21 `gradlew build` |
+| 4 | [`Ayoshiko/productive-bees-genesis`](https://github.com/Ayoshiko/productive-bees-genesis) | [`community-love-forall/productive-bees-genesis`](https://github.com/community-love-forall/productive-bees-genesis) | [PR #18](https://github.com/Ayoshiko/productive-bees-genesis/pull/18) | 修复 `MyriadSelectionCache` 并发发布撕裂与 `RandomHoneycombSelector` 单模板缺失导致全部产出丢失（附 4 线程并发压测） | JDK 21 `build verifyReleaseArtifact test` |
+| 5 | [`CheesePaste/EcoFlux`](https://github.com/CheesePaste/EcoFlux) | [`community-love-forall/EcoFlux`](https://github.com/community-love-forall/EcoFlux) | [PR #7](https://github.com/CheesePaste/EcoFlux/pull/7) | 修复 `ApplyBiomeDecorationMixin` 负索引替换 Bug、`BiomeTransitionService` 取消前误弹历史/缺群系崩溃/全维度广播包 | JDK 21 `gradlew build` |
+| 6 | [`EVGA2048/Create-Distant-Stock`](https://github.com/EVGA2048/Create-Distant-Stock) | [`community-love-forall/Create-Distant-Stock`](https://github.com/community-love-forall/Create-Distant-Stock) | [PR #7](https://github.com/EVGA2048/Create-Distant-Stock/pull/7) | 补齐 `StockCache` 9 个静态缓存停服清理并修复远程 `itemId` 解析 `ResourceLocationException` | JDK 21 全套 12 项 verify + GameTests 编译 |
+| 7 | [`Vladeezyy/reterraforged`](https://github.com/Vladeezyy/reterraforged) | [`community-love-forall/reterraforged`](https://github.com/community-love-forall/reterraforged) | [PR #48](https://github.com/Vladeezyy/reterraforged/pull/48) | 修复 Issue #47：提升 `MixinFlowingFluid` 优先级并保留原版坡度流、覆写外部模组错误河流回退流向 | JDK 21 `:common/:neoforge/:fabric:build` |
+| 8 | [`baokaixina/emergency-shelter`](https://github.com/baokaixina/emergency-shelter) | [`community-love-forall/emergency-shelter`](https://github.com/community-love-forall/emergency-shelter) | [PR #2](https://github.com/baokaixina/emergency-shelter/pull/2) | 修复 `ChunkSalvage.doPreprocess()` 仅删 `states` 漏删 `blockEntities`/`faults` 导致重装模组时向空气/新方块误注入幽灵方块实体 NBT | JDK 21 `gradlew build` |
 
 ### Batch 6–7（2026-12-10，全部 Fork 归档于 `community-love-forall`）
 
