@@ -12,9 +12,21 @@
 
 ---
 
-## Minecraft 1.21.1 NeoForge 社区贡献记录（累计 58 个正式 PR）
+## Minecraft 1.21.1 NeoForge 社区贡献记录（累计 65 个正式 PR）
 
-### Batch 11–13（2026-12-10，全部 Fork 归档于 `community-love-forall`）
+### Batch 13–14（2026-12-10，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|
+| 1 | [`OpenMineToMesh/MineToMesh`](https://github.com/OpenMineToMesh/MineToMesh) | [`community-love-forall/MineToMesh`](https://github.com/community-love-forall/MineToMesh) | [PR #3](https://github.com/OpenMineToMesh/MineToMesh/pull/3) | 优化 `BlockModelExtractor` 与 `CoplanarQuadLayering` 热路径分配并修复 `WandPayloads` 未归一化导出名（附新增单测） | JDK 21 `gradlew test build` |
+| 2 | [`zh5112/AE2-Recent-Search`](https://github.com/zh5112/AE2-Recent-Search) | [`community-love-forall/AE2-Recent-Search`](https://github.com/community-love-forall/AE2-Recent-Search) | [PR #2](https://github.com/zh5112/AE2-Recent-Search/pull/2) | 消除每帧历史列表复制、短路索引 0 冗余同步写盘并实现原子保存与健壮 JSON 解析 | JDK 21 `gradlew build` |
+| 3 | [`Fodoth-jinzi89/NeoGuanNiao`](https://github.com/Fodoth-jinzi89/NeoGuanNiao) | [`community-love-forall/NeoGuanNiao`](https://github.com/community-love-forall/NeoGuanNiao) | [PR #7](https://github.com/Fodoth-jinzi89/NeoGuanNiao/pull/7) | 修复 `BirdBathBlockEntity` 仅在构造函数 `level == null` 时注册导致鸟浴盆吸引功能完全失效 | JDK 21 `:common/:neoforge/:fabric` |
+| 4 | [`yabo083/Touhou-Maid-Affection`](https://github.com/yabo083/Touhou-Maid-Affection) | [`community-love-forall/Touhou-Maid-Affection`](https://github.com/community-love-forall/Touhou-Maid-Affection) | [PR #17](https://github.com/yabo083/Touhou-Maid-Affection/pull/17) | 修复 `KissMaidHandler` 时间回拨时冷却 Map 脱钩导致冷却被绕过及未来 Buff 时间戳未清理（附新增 4 条单测） | JDK 21 `compileJava test`（235 条单测全通过） |
+| 5 | [`Luligabi1/YetAnotherIndustrialization`](https://github.com/Luligabi1/YetAnotherIndustrialization) | [`community-love-forall/YetAnotherIndustrialization`](https://github.com/community-love-forall/YetAnotherIndustrialization) | [PR #29](https://github.com/Luligabi1/YetAnotherIndustrialization/pull/29) | 修复 Issue #27：物品充能器改用 `EnergyApi.ITEM` + `EnergyStorageUtil.move`，解决无法识别充电物品与每 tick 吞电 | JDK 21 `gradle build` |
+| 6 | [`jacksonhardaway/etched`](https://github.com/jacksonhardaway/etched) | [`community-love-forall/etched`](https://github.com/community-love-forall/etched) | [PR #241](https://github.com/jacksonhardaway/etched/pull/241) | 修复 Issue #223：收音机主线程永久卡死（`AsyncInputStream` EOF 死循环、`AudioSource` 15 秒超时、流打开移出主线程） | JDK 21 `gradle build` + 5/5 独立测试 |
+| 7 | [`mrh0/createaddition`](https://github.com/mrh0/createaddition) | [`community-love-forall/createaddition`](https://github.com/community-love-forall/createaddition) | [PR #1204](https://github.com/mrh0/createaddition/pull/1204) | 修复 Issue #1193：模块化蓄电池向上扩展时共享 `energyCapability` 别名被清空导致电量消失（分离 `energyStorage` 与代理能力） | JDK 21 `gradle build` |
+
+### Batch 11–12（2026-12-10，全部 Fork 归档于 `community-love-forall`）
 
 | # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 解决的问题 / 性能改进 | 本地验证 |
 |---|---|---|---|---|---|
