@@ -12,7 +12,17 @@
 
 ---
 
-## Minecraft 1.21.1 NeoForge 社区贡献记录（累计 45 个正式 PR）
+## Minecraft 1.21.1 NeoForge 社区贡献记录（累计 50 个正式 PR）
+
+### Batch 10（2026-12-10，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|
+| 1 | [`przemykomo/simple-planes`](https://github.com/przemykomo/simple-planes) | [`community-love-forall/simple-planes`](https://github.com/community-love-forall/simple-planes) | [PR #245](https://github.com/przemykomo/simple-planes/pull/245) | 修复 Issue #243：`PlaneItemColors` 与 `PlaneRenderer` 在模组方块缺少南向面片时 `.getFirst()` 抛 `NoSuchElementException` 崩溃 | JDK 21 `gradle build` |
+| 2 | [`ochotonida/some-assembly-required`](https://github.com/ochotonida/some-assembly-required) | [`community-love-forall/some-assembly-required`](https://github.com/community-love-forall/some-assembly-required) | [PR #91](https://github.com/ochotonida/some-assembly-required/pull/91) | 修复 Issue #87：空三明治方块空手右键触发 `NoSuchElementException` 崩溃（`useWithoutItem` 与 `dropLast` 防护） | JDK 21 `gradle assemble` |
+| 3 | [`timplay33/Create-Mobile-Packages`](https://github.com/timplay33/Create-Mobile-Packages) | [`community-love-forall/Create-Mobile-Packages`](https://github.com/community-love-forall/Create-Mobile-Packages) | [PR #381](https://github.com/timplay33/Create-Mobile-Packages/pull/381) | 修复 Issue #371：便携库存报价器重启后丢失全部过滤器 NBT（`OPTIONAL_CODEC` + 网络同步 + 快捷键菜单状态水合） | JDK 21 `gradle build` |
+| 4 | [`Crossroads-Development/Crossroads`](https://github.com/Crossroads-Development/Crossroads) | [`community-love-forall/Crossroads`](https://github.com/community-love-forall/Crossroads) | [PR #370](https://github.com/Crossroads-Development/Crossroads/pull/370) | 修复 Issue #316：传送门指数级复制多碰撞箱 `PartEntity` 实体，补齐 `PartEntity` 过滤与跨维度传送防护 | JDK 21 `compileJava test jar` |
+| 5 | [`desht/ModularRouters`](https://github.com/desht/ModularRouters) | [`community-love-forall/ModularRouters`](https://github.com/community-love-forall/ModularRouters) | [PR #318](https://github.com/desht/ModularRouters/pull/318) | 修复 Issue #311：安装消音升级时 `BlockUtil.tryPlaceAsBlock` 仍广播原版方块放置音效 | JDK 21 `compileJava compileTestJava jar` |
 
 ### Batch 8–9（2026-12-10，全部 Fork 归档于 `community-love-forall`）
 
