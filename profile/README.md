@@ -12,7 +12,19 @@
 
 ---
 
-## Minecraft 1.21.1 NeoForge 社区贡献记录（累计 77 个正式 PR）
+## Minecraft 1.21.1 NeoForge 社区贡献记录（累计 84 个正式 PR）
+
+### Batch 16–18（2026-12-10，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|
+| 1 | [`zeroregard/Ars-Technica`](https://github.com/zeroregard/Ars-Technica) | [`community-love-forall/Ars-Technica`](https://github.com/community-love-forall/Ars-Technica) | [PR #106](https://github.com/zeroregard/Ars-Technica/pull/106) | 修复 Issue #102：`ArcanePressEntity` 与 `ArcanePolishEntity` 原地篡改配方 `ItemStack` 导致多产物配方损坏及 `growOutput` 堆叠拆分 | JDK 21 `compileJava build` |
+| 2 | [`kylepitcock/Legacy-Connector`](https://github.com/kylepitcock/Legacy-Connector) | [`community-love-forall/Legacy-Connector`](https://github.com/community-love-forall/Legacy-Connector) | [PR #475](https://github.com/kylepitcock/Legacy-Connector/pull/475) | 在 `ReflectiveEventBus.Listener` 增加零分配 `lastReportedCancelClass` 缓存，消除热事件取消时的字符串拼接与 Map 查询（附新增单测） | JDK 21 `:test` |
+| 3 | [`SkyEye-FAST/mchjong`](https://github.com/SkyEye-FAST/mchjong) | [`community-love-forall/mchjong`](https://github.com/community-love-forall/mchjong) | [PR #8](https://github.com/SkyEye-FAST/mchjong/pull/8) | 消除 `TableSession.tickRoom()` 每 tick Stream 分配与 `MahjongTableBlockEntity.synchronizeSeats()` 冗余 `AABB`/`String[]`/`HashMap` 分配 | JDK 21 468 条引擎测试 + `:neoforge:compileJava` |
+| 4 | [`LasmGratel/BetterP2P`](https://github.com/LasmGratel/BetterP2P) | [`community-love-forall/BetterP2P`](https://github.com/community-love-forall/BetterP2P) | [PR #33](https://github.com/LasmGratel/BetterP2P/pull/33) | 修复 Issue #30：`GuiAdvancedMemoryCard` 懒初始化 `Font` 为空及 `S2COpenGui` 跨网络线程竞态崩溃 | JDK 21 `build` + `spotlessKotlinCheck` |
+| 5 | [`thedarkcolour/ForestryCE`](https://github.com/thedarkcolour/ForestryCE) | [`community-love-forall/ForestryCE`](https://github.com/community-love-forall/ForestryCE) | [PR #477](https://github.com/thedarkcolour/ForestryCE/pull/477) | 修复 Issue #470：背包模式迁移至 `CoreDataComponents.BACKPACK_MODE` 解决无耐久上限导致模式永远归零（附 `BackpackModeTest`） | JDK 21 `build` + 实机 `runGameTestServer` |
+| 6 | [`igentuman/NuclearCraft-Neoteric`](https://github.com/igentuman/NuclearCraft-Neoteric) | [`community-love-forall/NuclearCraft-Neoteric`](https://github.com/community-love-forall/NuclearCraft-Neoteric) | [PR #312](https://github.com/igentuman/NuclearCraft-Neoteric/pull/312) | 修复 Issue #310：HEV 胸甲改用 `NeoForgeMod.CREATIVE_FLIGHT` 瞬态属性修饰符 + `LivingEquipmentChangeEvent` 同步，消除永久飞行与护甲加成泄露 | JDK 21 `compileJava test` |
+| 7 | [`Arborsm/ExtraSoundsNext`](https://github.com/Arborsm/ExtraSoundsNext) | [`community-love-forall/ExtraSoundsNext`](https://github.com/community-love-forall/ExtraSoundsNext) | [PR #64](https://github.com/Arborsm/ExtraSoundsNext/pull/64) | 修复 Issue #62：`ClientPlayerInteractionManagerMixin` 补齐 `slotIndex < screenHandler.slots.size()` 上界校验，消除动态菜单越界崩溃 | JDK 21 `:1.21.1-neoforge:build` + `validateMixinsJson` |
 
 ### Batch 15–17（2026-12-10，全部 Fork 归档于 `community-love-forall`）
 
