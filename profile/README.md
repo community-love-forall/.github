@@ -12,7 +12,7 @@
 
 ---
 
-## Minecraft 1.21.1 NeoForge 社区贡献记录（累计 41 个正式 PR）
+## Minecraft 1.21.1 NeoForge 社区贡献记录（累计 45 个正式 PR）
 
 ### Batch 8–9（2026-12-10，全部 Fork 归档于 `community-love-forall`）
 
@@ -26,6 +26,10 @@
 | 6 | [`EVGA2048/Create-Distant-Stock`](https://github.com/EVGA2048/Create-Distant-Stock) | [`community-love-forall/Create-Distant-Stock`](https://github.com/community-love-forall/Create-Distant-Stock) | [PR #7](https://github.com/EVGA2048/Create-Distant-Stock/pull/7) | 补齐 `StockCache` 9 个静态缓存停服清理并修复远程 `itemId` 解析 `ResourceLocationException` | JDK 21 全套 12 项 verify + GameTests 编译 |
 | 7 | [`Vladeezyy/reterraforged`](https://github.com/Vladeezyy/reterraforged) | [`community-love-forall/reterraforged`](https://github.com/community-love-forall/reterraforged) | [PR #48](https://github.com/Vladeezyy/reterraforged/pull/48) | 修复 Issue #47：提升 `MixinFlowingFluid` 优先级并保留原版坡度流、覆写外部模组错误河流回退流向 | JDK 21 `:common/:neoforge/:fabric:build` |
 | 8 | [`baokaixina/emergency-shelter`](https://github.com/baokaixina/emergency-shelter) | [`community-love-forall/emergency-shelter`](https://github.com/community-love-forall/emergency-shelter) | [PR #2](https://github.com/baokaixina/emergency-shelter/pull/2) | 修复 `ChunkSalvage.doPreprocess()` 仅删 `states` 漏删 `blockEntities`/`faults` 导致重装模组时向空气/新方块误注入幽灵方块实体 NBT | JDK 21 `gradlew build` |
+| 9 | [`Quzzar/kithkyn`](https://github.com/Quzzar/kithkyn) | [`community-love-forall/kithkyn`](https://github.com/community-love-forall/kithkyn) | [PR #196](https://github.com/Quzzar/kithkyn/pull/196) | 为 `VillageGeneration.searches` 引入带活跃/进行中保护的 LRU 淘汰上限，防止长途探索无限增长（附 2 条 JUnit 5 单测） | JDK 21 `gradlew test` |
+| 10 | [`Leviaria/Millenaire`](https://github.com/Leviaria/Millenaire) | [`community-love-forall/Millenaire`](https://github.com/community-love-forall/Millenaire) | [PR #3](https://github.com/Leviaria/Millenaire/pull/3) | 修复 Issue #1：`VillageIntegrityChecker` 改用 `isPositionEntityTicking && areEntitiesLoaded` 消除边界区块重复刷村民爆炸 | JDK 21 `gradlew build` |
+| 11 | [`spectrum527/Machinera`](https://github.com/spectrum527/Machinera) | [`community-love-forall/Machinera`](https://github.com/community-love-forall/Machinera) | [PR #107](https://github.com/spectrum527/Machinera/pull/107) | 在 `EnergyNetwork.rebuild()` 缓存路径导体元数据并清理已移除机器，将稳态每 EU 包热路径降至 O(1) | JDK 21 `spotlessCheck` + `EnergyGraphContractTest` + `:neoforge:1.21.1:jar` |
+| 12 | [`Raptor324/HBM-Modernized`](https://github.com/Raptor324/HBM-Modernized) | [`community-love-forall/HBM-Modernized`](https://github.com/community-love-forall/HBM-Modernized) | [PR #288](https://github.com/Raptor324/HBM-Modernized/pull/288) | 修复 Issue #284：将 `LevelChunkSilentRemovalMixin` 的 `@Redirect` 改为 MixinExtras `@WrapOperation`，解决与 Moving Elevators 启动冲突 | JDK 21 `:1.21.1-neoforge` & `:1.20.1-forge` + refmap 核验 |
 
 ### Batch 6–7（2026-12-10，全部 Fork 归档于 `community-love-forall`）
 
