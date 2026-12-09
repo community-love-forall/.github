@@ -12,7 +12,19 @@
 
 ---
 
-## Minecraft 1.21.1 NeoForge 社区贡献记录（累计 70 个正式 PR）
+## Minecraft 1.21.1 NeoForge 社区贡献记录（累计 77 个正式 PR）
+
+### Batch 15–17（2026-12-10，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|
+| 1 | [`Deiloproxide/Create-VVVF-Simulator`](https://github.com/Deiloproxide/Create-VVVF-Simulator) | [`community-love-forall/Create-VVVF-Simulator`](https://github.com/community-love-forall/Create-VVVF-Simulator) | [PR #4](https://github.com/Deiloproxide/Create-VVVF-Simulator/pull/4) | 修复 `TrainStatus` 与 `TrainCalc` 并发拆箱 NPE、跨世界 `eval_trains` 泄露及 `cached_events` 重复/泄露 | JDK 21 `:neoforge:compileJava :neoforge:test :neoforge:jar` |
+| 2 | [`OHakimen/Wandrous`](https://github.com/OHakimen/Wandrous) | [`community-love-forall/Wandrous`](https://github.com/community-love-forall/Wandrous) | [PR #15](https://github.com/OHakimen/Wandrous/pull/15) | 修复 Issue #14：双端同步 `pUsedHand`、从 `this.wand` 读组件并补全 `WandTinkerMenu`/`Screen` 判空，消除魔杖打开崩溃 | JDK 21 `gradle build` |
+| 3 | [`velthoric/Velthoric`](https://github.com/velthoric/Velthoric) | [`community-love-forall/Velthoric`](https://github.com/community-love-forall/Velthoric) | [PR #70](https://github.com/velthoric/Velthoric/pull/70) | 修复 `S2CUpdateBodyStateBatchPacket` 断连/切维 NPE、16 MiB 解压上限与 Zstd 返回值校验 | JDK 21 `:common/:neoforge/:fabric` |
+| 4 | [`Bugfunbug/LinearReader`](https://github.com/Bugfunbug/LinearReader) | [`community-love-forall/LinearReader`](https://github.com/community-love-forall/LinearReader) | [PR #14](https://github.com/Bugfunbug/LinearReader/pull/14) | 预计算 `LinearRuntime.onServerTick()` 排序快照键，消除主线程 `O(N log N)` 重复计算与并发 `TimSort` 崩溃隐患 | JDK 21 `:targets:neoforge_1_21_1_to_1_21_4:build` |
+| 5 | [`NoWordz/AtomChat-Mod`](https://github.com/NoWordz/AtomChat-Mod) | [`community-love-forall/AtomChat-Mod`](https://github.com/community-love-forall/AtomChat-Mod) | [PR #6](https://github.com/NoWordz/AtomChat-Mod/pull/6) | 单次读取 `BasicFileAttributes` 缓存 `(path, modified, size)` 并确定性排序，消除服务端主线程 `O(N log N)` stat 与 `TimSort` 风险 | JDK 21 18 组 / 103 条单测 + NeoForge JAR |
+| 6 | [`alec016/modular-machinery-reborn`](https://github.com/alec016/modular-machinery-reborn) | [`community-love-forall/modular-machinery-reborn`](https://github.com/community-love-forall/modular-machinery-reborn) | [PR #112](https://github.com/alec016/modular-machinery-reborn/pull/112) | 修复 Issue #104：机器朝东/南放置时 `ComponentManager` 混用未旋转与旋转修饰符映射导致 NPE，并转为 O(1) 查询 | JDK 21 `compileJava test jar` |
+| 7 | [`george8188625/Create-Electro-Energetics`](https://github.com/george8188625/Create-Electro-Energetics) | [`community-love-forall/Create-Electro-Energetics`](https://github.com/community-love-forall/Create-Electro-Energetics) | [PR #297](https://github.com/george8188625/Create-Electro-Energetics/pull/297) | 修复 Issue #283：在 `ElectricalPanelBlock#onRemove` 提前快照 `device.attachments`，解决破坏配电盘丢失全部附件 | JDK 21 `compileJava test jar` |
 
 ### Batch 14–15（2026-12-10，全部 Fork 归档于 `community-love-forall`）
 
