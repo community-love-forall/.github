@@ -14,6 +14,17 @@
 
 ## Minecraft 1.21.1 NeoForge 社区贡献记录
 
+### Batch 3（2026-12-10，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|
+| 1 | [`Berry-Club/Excessive-Utilities`](https://github.com/Berry-Club/Excessive-Utilities) | [`community-love-forall/Excessive-Utilities`](https://github.com/community-love-forall/Excessive-Utilities) | [PR #107](https://github.com/Berry-Club/Excessive-Utilities/pull/107) | 修复传输管道扳手切换阻断未同步相邻管道、`TransferNodePing` 穿透阻断端与未加载区块强行加载 | JDK 21 `compileKotlin classes` |
+| 2 | [`Berry-Club/Excessive-Utilities`](https://github.com/Berry-Club/Excessive-Utilities) | [`community-love-forall/Excessive-Utilities`](https://github.com/community-love-forall/Excessive-Utilities) | [PR #108](https://github.com/Berry-Club/Excessive-Utilities/pull/108) | 大幅优化量子采石场性能：区块票据半径 `2 -> 0`、消除主线程同步区块生成卡顿、直连 `LevelChunk` 跳过空气段、缓存附魔工具与执行器 `BlockCapabilityCache` | JDK 21 `compileKotlin compileJava` |
+| 3 | [`Berry-Club/Excessive-Utilities`](https://github.com/Berry-Club/Excessive-Utilities) | [`community-love-forall/Excessive-Utilities`](https://github.com/community-love-forall/Excessive-Utilities) | [PR #109](https://github.com/Berry-Club/Excessive-Utilities/pull/109) | 修复尖刺伤害不稳定：新增内缩 0.5 像素专用碰撞箱、移除与原版无敌帧冲突的 `% 10` 节流、修复非致死伤害钳制并缓存 FakePlayer Profile | JDK 21 `compileKotlin compileJava` |
+| 4 | [`Berry-Club/Excessive-Utilities`](https://github.com/Berry-Club/Excessive-Utilities) | [`community-love-forall/Excessive-Utilities`](https://github.com/community-love-forall/Excessive-Utilities) | [PR #110](https://github.com/Berry-Club/Excessive-Utilities/pull/110) | 修复物品/流体/能量传输节点刷物品与刷流体 Bug、过滤器逻辑反转与嵌套流体过滤器 `StackOverflowError`、空闲粒子包风暴与未加载区块保护 | JDK 21 `compileKotlin classes` |
+| 5 | [`HellFirePvP/AstralSorcery`](https://github.com/HellFirePvP/AstralSorcery) | [`community-love-forall/AstralSorcery`](https://github.com/community-love-forall/AstralSorcery) | [PR #2096](https://github.com/HellFirePvP/AstralSorcery/pull/2096) | 修复 Issue #2087：`IsStableArtifactIngredient#getItems()` 与 `ArtifactItem#defaultStack()` 在服务端配置加载前读取 `SERVER` config 导致抛 `IllegalStateException` | JDK 21 `gradle build` |
+| 6 | [`henkelmax/easy-villagers`](https://github.com/henkelmax/easy-villagers) | [`community-love-forall/easy-villagers`](https://github.com/community-love-forall/easy-villagers) | [PR #336](https://github.com/henkelmax/easy-villagers/pull/336) | 修复 `BreederTileentity#removeBreedingItems()` 循环中同时递增 `i` 与 `shrink(1)` 导致食物仅消耗一半的 Bug | JDK 21 `gradle check build` |
+
 ### Batch 2（2026-12-09，全部 Fork 归档于 `community-love-forall`）
 
 | # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 解决的问题 / 性能改进 | 本地验证 |
