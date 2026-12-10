@@ -12,7 +12,22 @@
 
 ---
 
-## Minecraft 1.21.1 NeoForge 社区贡献记录（累计 90 个正式 PR）
+## Minecraft 1.21.1 NeoForge 社区贡献记录（累计 100 个正式 PR）
+
+### Batch 20–22（2026-12-10，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|
+| 1 | [`BeiWuCN/Thaumic-Energistics-CE`](https://github.com/BeiWuCN/Thaumic-Energistics-CE) | [`community-love-forall/Thaumic-Energistics-CE`](https://github.com/community-love-forall/Thaumic-Energistics-CE) | [PR #20](https://github.com/BeiWuCN/Thaumic-Energistics-CE/pull/20) | 修复 Issue #19：`PartEssentiaLevelEmitter` 补齐 `readFromNBT`/`writeToNBT` 与 `IConfigInvHost`，解决重启后源质水平发射器丢失配置 | JDK 21 `gradle build` |
+| 2 | [`bonsaistudi0s/CrittersAndCompanions`](https://github.com/bonsaistudi0s/CrittersAndCompanions) | [`community-love-forall/CrittersAndCompanions`](https://github.com/community-love-forall/CrittersAndCompanions) | [PR #196](https://github.com/bonsaistudi0s/CrittersAndCompanions/pull/196) | 修复 Issue #195：为 `NETHERITE_DRAGONFLY_ARMOR` 补齐 `.fireResistant()`，与原版下界合金盔甲抗火属性对齐 | JDK 21 `:common/:neoforge/:fabric:build` |
+| 3 | [`Apollounknowndev/RegionsUnexplored`](https://github.com/Apollounknowndev/RegionsUnexplored) | [`community-love-forall/RegionsUnexplored`](https://github.com/community-love-forall/RegionsUnexplored) | [PR #60](https://github.com/Apollounknowndev/RegionsUnexplored/pull/60) | 修复 Issue #59：`HyacinthBloomBlock` 骨粉催熟改为正确生长为 `TALL_HYACINTH_STOCK` | JDK 21 `:neoforge:build` |
+| 4 | [`KhloeLeclair/CreateAdditionalLogistics`](https://github.com/KhloeLeclair/CreateAdditionalLogistics) | [`community-love-forall/CreateAdditionalLogistics`](https://github.com/community-love-forall/CreateAdditionalLogistics) | [PR #40](https://github.com/KhloeLeclair/CreateAdditionalLogistics/pull/40) | 修复 Issue #39：`RegexTokenizer` 遇到未闭合 `}`/`]` 或悬空量词死循环导致服务端 OOM（附 22 条 JUnit 5 单测） | JDK 21 `gradlew test build`（22/22 全通过） |
+| 5 | [`LopyLuna/Create-Dreams-and-Desires`](https://github.com/LopyLuna/Create-Dreams-and-Desires) | [`community-love-forall/Create-Dreams-and-Desires`](https://github.com/community-love-forall/Create-Dreams-and-Desires) | [PR #222](https://github.com/LopyLuna/Create-Dreams-and-Desires/pull/222) | 修复 Issue #211：`FreezingType` 关闭 `returnProcessingRemainder`，消除批量冷冻水桶同时产出细雪桶与空桶的无限刷铁桶漏洞 | JDK 21 `gradlew build` |
+| 6 | [`B1n-ry/Youre-in-grave-danger`](https://github.com/B1n-ry/Youre-in-grave-danger) | [`community-love-forall/Youre-in-grave-danger`](https://github.com/community-love-forall/Youre-in-grave-danger) | [PR #282](https://github.com/B1n-ry/Youre-in-grave-danger/pull/282) | 修复 Issue #275：`AccessoriesCompat.clear` 改用原地清空饰品与时装槽替代 `inv.reset(false)`，解决取回墓碑时 Accessories 饰品客户端隐身 | JDK 21 `gradle build` |
+| 7 | [`Shadows-of-Fire/Apothic-Attributes`](https://github.com/Shadows-of-Fire/Apothic-Attributes) | [`community-love-forall/Apothic-Attributes`](https://github.com/community-love-forall/Apothic-Attributes) | [PR #114](https://github.com/Shadows-of-Fire/Apothic-Attributes/pull/114) | 修复 Issue #113：`CurioEquipmentSlot` `IntStream.rangeClosed` 改为 `IntStream.range`，消除 Curios 槽位越界崩溃 | JDK 21 `gradlew build` |
+| 8 | [`FoundationGames/Automobility`](https://github.com/FoundationGames/Automobility) | [`community-love-forall/Automobility`](https://github.com/community-love-forall/Automobility) | [PR #158](https://github.com/FoundationGames/Automobility/pull/158) | 修复 Issue #154 & #156：`NeoForgeSlopeBakedModel#getQuads` 在 `ModelData.EMPTY` 下 `FRAME_SPRITE` 为 `null` 触发 NPE 崩溃 | JDK 21 `:common:compileJava :neoforge:build` |
+| 9 | [`Riieno/EmbersRekindled-Reignited`](https://github.com/Riieno/EmbersRekindled-Reignited) | [`community-love-forall/EmbersRekindled-Reignited`](https://github.com/community-love-forall/EmbersRekindled-Reignited) | [PR #67](https://github.com/Riieno/EmbersRekindled-Reignited/pull/67) | 修复 Issue #65：`EmbersRenderTypes.CRYSTAL` 与 `CRYSTAL_FALLBACK` 设 `affectsCrumbling = false`，修复挖掘 Crystal Cell 顶点格式缺失崩溃 | JDK 21 `compileJava test jar` |
+| 10 | [`Pocky-l/HexTale`](https://github.com/Pocky-l/HexTale) | [`community-love-forall/HexTale`](https://github.com/community-love-forall/HexTale) | [PR #16](https://github.com/Pocky-l/HexTale/pull/16) | 修复 Issue #15：`PortEntities.canGlideUsing` 传入真实 `LivingEntity` 替代硬编码 `null`，解决装备喷气背包进服 NPE 崩溃循环 | JDK 21 `gradlew build` + `devtools/fxlab` |
 
 ### Batch 19–20（2026-12-10，全部 Fork 归档于 `community-love-forall`）
 
