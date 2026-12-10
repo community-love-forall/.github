@@ -12,7 +12,18 @@
 
 ---
 
-## Minecraft 1.21.1 NeoForge 社区贡献记录（累计 84 个正式 PR）
+## Minecraft 1.21.1 NeoForge 社区贡献记录（累计 90 个正式 PR）
+
+### Batch 19–20（2026-12-10，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|
+| 1 | [`Low-Drag-MC/Multiblocked2`](https://github.com/Low-Drag-MC/Multiblocked2) | [`community-love-forall/Multiblocked2`](https://github.com/community-love-forall/Multiblocked2) | [PR #256](https://github.com/Low-Drag-MC/Multiblocked2/pull/256) | 修复 Issue #191：`MBDRecipeType.bindCapIOUI` 改用精确 `ui.selectId(...)`，消除无锚点正则导致 `@item_import_1` 误匹配 `@item_import_10` | JDK 21 `classes test` |
+| 2 | [`SammySemicolon/Malum-Mod`](https://github.com/SammySemicolon/Malum-Mod) | [`community-love-forall/Malum-Mod`](https://github.com/community-love-forall/Malum-Mod) | [PR #506](https://github.com/SammySemicolon/Malum-Mod/pull/506) | 修复 Issue #503：为 `VoidConduitBlockEntity` 引入按维度坐标索引，消除 `checkForWeepingWell()` 无深渊井时占慢 tick 5.81% 的 16 区块扫描 | JDK 21 `compileJava test jar` |
+| 3 | [`KingSpios/cio_interoperable`](https://github.com/KingSpios/cio_interoperable) | [`community-love-forall/cio_interoperable`](https://github.com/community-love-forall/cio_interoperable) | [PR #8](https://github.com/KingSpios/cio_interoperable/pull/8) | 为 `AirconVenterBlockEntity` 增加同步维护的 `roomCacheList`，消除每 tick O(N) `new ArrayList<>(roomCache)` 分配 | JDK 21 `gradle build` + `LoadSafetyTest` |
+| 4 | [`Shadscure/RoadArchitect`](https://github.com/Shadscure/RoadArchitect) | [`community-love-forall/RoadArchitect`](https://github.com/community-love-forall/RoadArchitect) | [PR #57](https://github.com/Shadscure/RoadArchitect/pull/57) | 修复 Issue #55：玩家加入与实时扫描改走 `allowChunkLoads = false` 非阻塞路径，消除主线程同步加载区块假死数分钟（附 `PipelineRunnerTest`） | JDK 21 42/42 单测 + NeoForge/Fabric 编译 |
+| 5 | [`Sirttas/ElementalCraft`](https://github.com/Sirttas/ElementalCraft) | [`community-love-forall/ElementalCraft`](https://github.com/community-love-forall/ElementalCraft) | [PR #197](https://github.com/Sirttas/ElementalCraft/pull/197) | 修复 Issue #193：`RuneSubtypeInterpreter` 增加 `RuneItem.getRune(ingredient) == null` 判空，消除 EMI/TMRV 比较异常（附单测） | JDK 21 `gradlew build test`（88/88 全通过） |
+| 6 | [`CJMinecraft01/DoubleSlabs`](https://github.com/CJMinecraft01/DoubleSlabs) | [`community-love-forall/DoubleSlabs`](https://github.com/community-love-forall/DoubleSlabs) | [PR #360](https://github.com/CJMinecraft01/DoubleSlabs/pull/360) | 修复 Issue #341：`VerticalSlabConversionRecipe` 扫描整个网格并校验非空 `VERTICAL_SLAB_CONTENT`，消除工作台合成崩溃 | JDK 21 `:common:build :neoforge:build` |
 
 ### Batch 16–18（2026-12-10，全部 Fork 归档于 `community-love-forall`）
 
