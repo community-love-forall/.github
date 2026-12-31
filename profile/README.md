@@ -13,14 +13,26 @@
 
 ### 战果速览（截至 2027-01-01）
 
-- **累计提交正式 PR**：**163 个**（Batch 1–31）
+- **累计提交正式 PR**：**170 个**（Batch 1–32）
 - **✅ 已直接合并（Merged）**：**35 个**（覆盖 `Legacy-Connector`、`TIS-3D`、`createaddition`、`Machinera`、`MapSyncer`、`oreganized`、`reterraforged`、`NuclearCraft-Neoteric`、`RenderPulse`、`GregTech6`、`Create-Give-Me-FPS` 等社区项目）
 - **🤝 已被维护者采纳 / 手动修复致谢**：**4 个**（`bits-n-tracks-ce`、`FancyToasts`、`ForceCraft`、`folkways`）
-- **🟡 审核中**：**108 个**（含 Batch 31 新提交 6 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
+- **🟡 审核中**：**115 个**（含 Batch 32 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
 
 ---
 
-## Minecraft 社区开源贡献记录（累计 163 个正式 PR｜已合并 35 · 已采纳 4）
+## Minecraft 社区开源贡献记录（累计 170 个正式 PR｜已合并 35 · 已采纳 4）
+
+### Batch 32（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 状态 | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|---|
+| 1 | [`Potion-Studios/Nether-Descent`](https://github.com/Potion-Studios/Nether-Descent) | [`community-love-forall/Nether-Descent`](https://github.com/community-love-forall/Nether-Descent) | [PR #36](https://github.com/Potion-Studios/Nether-Descent/pull/36) | 🟡 审核中 | 修复 Issue #35（MC 26.2 全四端）：`HornetNestDecorator#place` 在树干列表 `context.logs()` 为空时对齐原版 `BeehiveDecorator` 提前返回，根治下界地形生成触发 `List.getFirst()` `NoSuchElementException` 崩服 | JDK 25 全 4 模块 `build` + 8/8 确定性验证全通过 |
+| 2 | [`IntellectualSites/FastAsyncWorldEdit`](https://github.com/IntellectualSites/FastAsyncWorldEdit) | [`community-love-forall/FastAsyncWorldEdit`](https://github.com/community-love-forall/FastAsyncWorldEdit) | [PR #3783](https://github.com/IntellectualSites/FastAsyncWorldEdit/pull/3783) | 🟡 审核中 | 修复 Issue #3303（FAWE）：新增 `UUIDConverter` 在 Tab 补全阶段跳过阻塞式 Mojang 离线资料查询并提供在线玩家/关键字补全，同步引入 `FlagSuggestionProvider` 与 `list` 默认参数修正 `//history` 子命令补全与报错（附 7 条 JUnit 5 单测） | JDK 25 `:worldedit-core:test`（**209/209** 全通过）+ `:worldedit-bukkit:compileJava` 通过 |
+| 3 | [`chaoji233/Keel`](https://github.com/chaoji233/Keel) | [`community-love-forall/Keel`](https://github.com/community-love-forall/Keel) | [PR #11](https://github.com/chaoji233/Keel/pull/11) | 🟡 审核中 | 修复 Issue #10（Java + Rust JNI）：Java 边界新增 `NativeBridge.hostLiteral` 归一化带作用域 IPv6，Rust `keel-jni` 支持解析带 `%scope` 与方括号 IPv6 字面量为 `SocketAddrV6`，根治 Linux epoll `0:0:0:0:0:0:0:0%0` 绑定 QUIC 失败 | `cargo fmt`/`clippy -D warnings` 0 警告 + `cargo test` **94/94** + Gradle JNI/Netty **282/282** 全通过 |
+| 4 | [`mifort-github/createTestosterone`](https://github.com/mifort-github/createTestosterone) | [`community-love-forall/createTestosterone`](https://github.com/community-love-forall/createTestosterone) | [PR #11](https://github.com/mifort-github/createTestosterone/pull/11) | 🟡 审核中 | 修复 Issue #5（1.21.1 NeoForge）：`roidRageEffect.events#onLivingDeathEvent` 读取持久 NBT 前校验 `TAG_LONG` 与 `hasUUID` 及非负时间窗口，消除世界前 20 tick 或未标记生物死亡触发 `NbtUtils.loadUUID` 崩溃 | JDK 21 `gradlew build` + `testosterone-2.1.2.jar` **12/12** 行为验证全通过 |
+| 5 | [`FancyInnovations/FancyPlugins`](https://github.com/FancyInnovations/FancyPlugins) | [`community-love-forall/FancyPlugins`](https://github.com/community-love-forall/FancyPlugins) | [PR #420](https://github.com/FancyInnovations/FancyPlugins/pull/420) | 🟡 审核中 | 修复 Issue #247（FancyLib / FancyNpcsModel）：`ReflectionUtils#getMethod` 与 `findField` 沿父类链遍历并回退接口默认方法，同步加固 `CustomModelAttribute#getBukkitEntity` 空值与类型检查，解决猪/铁傀儡等非玩家 NPC 绑定模型抛 `NoSuchMethodException`（附 16 条单测） | JDK 25 `:libraries:common:test`（**10/10**）+ `:plugins:fancynpcs-model:test`（**6/6**）+ `shadowJar` + `javadoc` 全通过 |
+| 6 | [`BlakeBr0/MysticalAgriculture`](https://github.com/BlakeBr0/MysticalAgriculture) | [`community-love-forall/MysticalAgriculture`](https://github.com/community-love-forall/MysticalAgriculture) | [PR #906](https://github.com/BlakeBr0/MysticalAgriculture/pull/906) | 🟡 审核中 | 修复 Issue #904（MC 26.1.2 NeoForge）：`EnchanterRecipe` 改用 `RecipeMatcher` 槽位索引映射与二分最大附魔等级计算，并修正 `EnchanterOutputSlot` 输入构造，解决反序放入材料时扣错堆叠数量与不足量产出空附魔书 | JDK 25 `gradlew build` + NeoForge 引导 **85/85** 编译类验证断言全通过 |
+| 7 | [`Direwolf20-MC/BuildingGadgets2`](https://github.com/Direwolf20-MC/BuildingGadgets2) | [`community-love-forall/BuildingGadgets2`](https://github.com/community-love-forall/BuildingGadgets2) | [PR #270](https://github.com/Direwolf20-MC/BuildingGadgets2/pull/270) | 🟡 审核中 | 修复 Issue #265（MC 26.1.2 NeoForge）：`StatePos#rotate90Degrees` 改为独立遍历旋转 `TagPos` 坐标而非原地修改共享 `tagMap`，根治剪切旋转时旋转后坐标碰撞覆盖未访问方块实体数据及二次旋转导致箱子物品互换/丢失 | JDK 25 `gradlew build` + MC 26.1.2 全维度旋转与粘贴验证 **0 失败**（修复前复现 72 项失败） |
 
 ### Batch 31（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
 
