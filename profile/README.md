@@ -13,14 +13,26 @@
 
 ### 战果速览（截至 2027-01-01）
 
-- **累计提交正式 PR**：**209 个**（Batch 1–38）
+- **累计提交正式 PR**：**216 个**（Batch 1–39）
 - **✅ 已直接合并（Merged）**：**35 个**（覆盖 `Legacy-Connector`、`TIS-3D`、`createaddition`、`Machinera`、`MapSyncer`、`oreganized`、`reterraforged`、`NuclearCraft-Neoteric`、`RenderPulse`、`GregTech6`、`Create-Give-Me-FPS` 等社区项目）
 - **🤝 已被维护者采纳 / 手动修复致谢**：**4 个**（`bits-n-tracks-ce`、`FancyToasts`、`ForceCraft`、`folkways`）
-- **🟡 审核中**：**154 个**（含 Batch 38 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
+- **🟡 审核中**：**161 个**（含 Batch 39 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
 
 ---
 
-## Minecraft 社区开源贡献记录（累计 209 个正式 PR｜已合并 35 · 已采纳 4）
+## Minecraft 社区开源贡献记录（累计 216 个正式 PR｜已合并 35 · 已采纳 4）
+
+### Batch 39（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 状态 | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|---|
+| 1 | [`Xalcon/TorchMaster`](https://github.com/Xalcon/TorchMaster) | [`community-love-forall/TorchMaster`](https://github.com/community-love-forall/TorchMaster) | [PR #294](https://github.com/Xalcon/TorchMaster/pull/294) | 🟡 审核中 | 修复 Issue #293（1.21.1 Fabric/NeoForge）：修正火把灯硬上限越界（`>`→`>=`，使 `0` 正确禁用放光）、实现 `FilteredLightManager.getEntries()` 修复 `/torchmaster torchdump` 为空、修复火把拆除后覆盖层界面点击换色 NPE、移除通用 Mixin 配置中导致 NeoForge 报错的缺失 refmap 并清理未用模板 `MixinTitleScreen` | JDK 21 全三端 `build` + 实机 MC 1.21.1 **13/13** 回归与双端 JAR 校验全通过（基线复现 9/9 失败） |
+| 2 | [`Octo-Studios/relics`](https://github.com/Octo-Studios/relics) | [`community-love-forall/relics`](https://github.com/community-love-forall/relics) | [PR #379](https://github.com/Octo-Studios/relics/pull/379) | 🟡 审核中 | 修复 Issue #372（1.21.1 NeoForge）：`LeafyMantleItem.CommonEvents.onLivingTick` 仅在穿戴且激活对应词条时维护 `relics:leafy_mantle/absorption`，不再镜像金苹果等外部吸收来源，同步补齐卸下/耗尽/多件穿戴的上限钳制与清理，根治全服生物 `MAX_ABSORPTION` 翻倍且金苹果吸收心永久残留 | JDK 21 `jar` 构建 + 实机 MC 1.21.1 `AttributeMap`/`RelicStacks` **10/10** 场景全通过（基线复现 8/8 失败） |
+| 3 | [`Yirmiri/Dungeons-Delight`](https://github.com/Yirmiri/Dungeons-Delight) | [`community-love-forall/Dungeons-Delight`](https://github.com/community-love-forall/Dungeons-Delight) | [PR #140](https://github.com/Yirmiri/Dungeons-Delight/pull/140) | 🟡 审核中 | 修复 Issue #132（1.21.1 NeoForge）：为 `LivingCampfireBlockEntity#saveAdditional` 及同源 `LivingFireBlockEntity#saveAdditional` 补齐 `super.saveAdditional(tag, registries)` 调用，彻底修复重载存档后营火烤制食物、烤制进度与 NeoForge 持久数据/附件全部丢失 | JDK 21 `build` + 实机 MC 1.21.1 & NeoForge NBT 存档/同步往返全断言通过 |
+| 4 | [`Coun7ered/terrain_slabs_multiloader`](https://github.com/Coun7ered/terrain_slabs_multiloader) | [`community-love-forall/terrain_slabs_multiloader`](https://github.com/community-love-forall/terrain_slabs_multiloader) | [PR #74](https://github.com/Coun7ered/terrain_slabs_multiloader/pull/74) | 🟡 审核中 | 修复 Issue #72（MC 26.4 Fabric/NeoForge）：在 `SnowAndFreezeFeatureMixin`、`MixinDiskFeature`、`MixinOreFeature`、`SlabFeature`、`ModSlabsMap`、`OnTopHelper` 与 `MixinRaytrace` 全面补齐 `SlabBlock.TYPE`/`WATERLOGGED`/`DoublePlantBlock.HALF` 属性存在性防护，根治与 Snow! Real Magic 联用触发 `IllegalArgumentException` 崩服软锁 | JDK 25 全三端 `build` + 实机 MC 26.4 逐字复现 `snowrealmagic:slab` 崩溃并全部通过回归验证 |
+| 5 | [`Tschipp/CarryOn`](https://github.com/Tschipp/CarryOn) | [`community-love-forall/CarryOn`](https://github.com/community-love-forall/CarryOn) | [PR #1024](https://github.com/Tschipp/CarryOn/pull/1024) | 🟡 审核中 | 修复 Issue #1023（MC 26.4 全四端）：为 `CarriedObjectRender.drawBlock`/`drawEntity` 增加 `finally` 精确恢复 `PoseStack` 防止异常泄露栈帧、为 `PickupCondition.matches` 补齐空解析防护消除 NPE，并将全部四端静默忽略与 `printStackTrace()` 统一迁至 `Constants.LOG` | JDK 25 全四端 `Common`/`Fabric`/`Forge`/`NeoForge` 构建 + **12/12** 运行时校验 + 全包 0 `printStackTrace` 字节码审计 |
+| 6 | [`TonimatasDEV/PacketFixer`](https://github.com/TonimatasDEV/PacketFixer) | [`community-love-forall/PacketFixer`](https://github.com/community-love-forall/PacketFixer) | [PR #103](https://github.com/TonimatasDEV/PacketFixer/pull/103) | 🟡 审核中 | 修复 Issue #101（MC 26.4 Fabric/NeoForge）：将 `FriendlyByteBufMixin` 三处脆弱的 `@ModifyConstant` 收口为 `readUtf(int)` 与 `writeUtf(String, int)` 入口的 `@ModifyVariable(@At("HEAD"))`，完全绕开与 NBT Editor Port 对 `readIdentifier()` 的 Mixin 冲突同时保留独立运行扩展与短上限校验 | JDK 25 全三端 `build shadowJar` + 真实 Sponge Mixin 变换器在 Fabric/NeoForge **8/8** 加载组合与 40,000 字符 Netty 往返全通过 |
+| 7 | [`Siphalor/amecs`](https://github.com/Siphalor/amecs) | [`community-love-forall/amecs`](https://github.com/community-love-forall/amecs) | [PR #136](https://github.com/Siphalor/amecs/pull/136) | 🟡 审核中 | 修复 Issue #134（MC 1.14.4–26.4.0 跨版本）：`MixinKeyMapping.getLocalizedName` 无修饰键时提前返回并新增渲染线程守卫，后台线程构建创造搜索树时不再调用 `Font.width` 触发 `Rendersystem called from wrong thread` 崩溃，渲染线程保持 `NORMAL→SHORT→TINY→COMPRESSED` 精确缩放 | JDK 25 全 11 子项目 `build compileTestmodJava` + **10/10** 多线程实测 + **6 个 MC 版本** JCYO 预处理全通过 |
 
 ### Batch 38（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
 
