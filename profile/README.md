@@ -13,14 +13,26 @@
 
 ### 战果速览（截至 2027-01-01）
 
-- **累计提交正式 PR**：**251 个**（Batch 1–44）
+- **累计提交正式 PR**：**258 个**（Batch 1–45）
 - **✅ 已直接合并（Merged）**：**35 个**（覆盖 `Legacy-Connector`、`TIS-3D`、`createaddition`、`Machinera`、`MapSyncer`、`oreganized`、`reterraforged`、`NuclearCraft-Neoteric`、`RenderPulse`、`GregTech6`、`Create-Give-Me-FPS` 等社区项目）
 - **🤝 已被维护者采纳 / 手动修复致谢**：**4 个**（`bits-n-tracks-ce`、`FancyToasts`、`ForceCraft`、`folkways`）
-- **🟡 审核中**：**196 个**（含 Batch 44 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
+- **🟡 审核中**：**203 个**（含 Batch 45 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
 
 ---
 
-## Minecraft 社区开源贡献记录（累计 251 个正式 PR｜已合并 35 · 已采纳 4）
+## Minecraft 社区开源贡献记录（累计 258 个正式 PR｜已合并 35 · 已采纳 4）
+
+### Batch 45（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 状态 | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|---|
+| 1 | [`Team-Resourceful/ResourcefulLib`](https://github.com/Team-Resourceful/ResourcefulLib) | [`community-love-forall/ResourcefulLib`](https://github.com/community-love-forall/ResourcefulLib) | [PR #50](https://github.com/Team-Resourceful/ResourcefulLib/pull/50) | 🟡 审核中 | 修复 Issue #49 与 #39（MC 26.x Fabric/NeoForge）：新增 `@PlatformService` `GlobalStorageService` 双端实现并将 `GlobalStorage` 重构为线程安全延迟初始化，专用服严格收敛至 `<gameDir>/.resourcefullib/{cache,data}` 不再越界写家目录，客户端兼容原系统目录同时防御空/非法 `LOCALAPPDATA`、`XDG_*_HOME` 与只读权限，按目录独立优雅回退消除 `ExceptionInInitializerError` 与 `AccessDeniedException` | JDK 25 全三端 `build` + `javap -c` 服务注入核验 + **29/29** 场景（含 NTFS 拒绝写入 ACL、缺 `LOCALAPPDATA`、16 线程并发）全通过 |
+| 2 | [`DAQEM/GriefLogger`](https://github.com/DAQEM/GriefLogger) | [`community-love-forall/GriefLogger`](https://github.com/community-love-forall/GriefLogger) | [PR #203](https://github.com/DAQEM/GriefLogger/pull/203) | 🟡 审核中 | 修复 Issue #188（MC 26.4 Fabric/NeoForge）：在 `MixinServerPlayer#grieflogger$onCloseContainer` 先局部取出并置空 `grieflogger$containerTransactionManager` 再执行 `finalize()`，同步为 `ContainerTransactionManager`/`ContainersTransactionManager` 增设一次性 `finalized` 防重入锁并在 `grieflogger$flushItemQueue` 发送前清空队列，彻底消除 Lootr 关箱重入触发 `StackOverflowError` | JDK 25 全三端编译通过 + MC 26.4 单/双箱 Lootr 重入复现（基线 2,032/2,171 层溢栈）与修复后 **7/7** 回归全通过 |
+| 3 | [`jaquadro/StorageDrawers`](https://github.com/jaquadro/StorageDrawers) | [`community-love-forall/StorageDrawers`](https://github.com/community-love-forall/StorageDrawers) | [PR #1319](https://github.com/jaquadro/StorageDrawers/pull/1319) | 🟡 审核中 | 修复 Issue #1279（1.21.1 全四端严重刷物品漏洞）：将 `AddUpgradeRecipe#assemble` 与同源 `UpgradeDetachedDrawerRecipe#assemble` 中的 `ctx.drawer.copy()` 修正为 `ctx.drawer.copyWithCount(1)`，彻底堵死工作台 Shift 批量给 64 个抽屉装升级翻倍产出 `64+63+…+1 = 2,080` 个抽屉及复制抽屉内含物漏洞 | JDK 21 全四端 `build` 全绿 + 实机 MC 1.21.1 注册表与原版工作台 **8/8** 校验全通过（基线精确复现 2,080 抽屉与 640 钻石复制） |
+| 4 | [`gottsch/gottsch-minecraft-Treasure`](https://github.com/gottsch/gottsch-minecraft-Treasure) | [`community-love-forall/gottsch-minecraft-Treasure`](https://github.com/community-love-forall/gottsch-minecraft-Treasure) | [PR #436](https://github.com/gottsch/gottsch-minecraft-Treasure/pull/436) | 🟡 审核中 | 修复 Issue #402（1.20.1 Forge）：将 `KeyItem#getShareTag`/`readShareTag` 迁至 `ShareTagUtil` 以拷贝构建独立分享标签并将耐久能力隔离于 `treasure2_caps`（保留旧顶层标签兼容并提前加载确保 `isInfinite()` 生效），同时消除 `ShareTagUtil#create` 双读竞态，彻底修复 Netty 多线程与 ModernFix FastUtil `CompoundTag` 并发修改抛 `ArrayIndexOutOfBoundsException`/`NPE` 踢人崩溃 | JDK 17 `build reobfJar` 通过 + FastUtil 12.8 万次 & HashMap 8 万次并发压测 **27/27** 全通过（基线逐帧复现 `rehash:1270` 与 NPE） |
+| 5 | [`Mari023/AE2WirelessTerminalLibrary`](https://github.com/Mari023/AE2WirelessTerminalLibrary) | [`community-love-forall/AE2WirelessTerminalLibrary`](https://github.com/community-love-forall/AE2WirelessTerminalLibrary) | [PR #403](https://github.com/Mari023/AE2WirelessTerminalLibrary/pull/403) | 🟡 审核中 | 修复 Issue #302（MC 26.4 NeoForge）：将磁铁卡拾取由 `inventoryTick` 立即执行改为按维度暂存于 `pendingMagnets` 并于 `LevelTickEvent.Post` 统一结算（单人零排序零分配快路径，多人按 `distanceToSqr` 由近及远依次尝试并支持满容/缺电/过滤顺延下一近距玩家，卸载维度与关服自动清理），解决按进服顺序先到先抢物品问题 | JDK 25 `spotlessCheck assemble generatePackageInfos` 通过 + **16/16** 多人/溢出/过滤/跨维度场景全通过（基线 10/13 失败） |
+| 6 | [`aqariio/Fowl-Play`](https://github.com/aqariio/Fowl-Play) | [`community-love-forall/Fowl-Play`](https://github.com/community-love-forall/Fowl-Play) | [PR #253](https://github.com/aqariio/Fowl-Play/pull/253) | 🟡 审核中 | 修复 Issue #196（1.21.1 Fabric/NeoForge 性能瓶颈）：在 `BirdMoveToWalkTarget` 补齐失败目标退避冷却、完整保留 `CANT_REACH_WALK_TARGET_SINCE` 避免死咬不可达目标、过滤无效单节点路径、空中/起飞优先直走飞行寻路并节流移动目标重寻路；在 `FlightNavigation` 短路未加载区块与空目标并在 `FlightBehaviours#stopFalling` 增加防空坠重试冷却，消除鸟类每 tick 反复触发 3D A* 寻路卡服 | JDK 21 Fabric & NeoForge 双端 `build` 通过 + MC 1.21.1/SmartBrainLib **12/12** 场景实测寻路调用降 **90%–98%** |
+| 7 | [`MediusEcho/ParticleHats`](https://github.com/MediusEcho/ParticleHats) | [`community-love-forall/ParticleHats`](https://github.com/community-love-forall/ParticleHats) | [PR #26](https://github.com/MediusEcho/ParticleHats/pull/26) | 🟡 审核中 | 修复 Issue #22（Paper/Spigot 1.8.8–26.2）：将 `EntityState` 注册与替换改为原子 `computeIfAbsent`/CAS 替换并提供只读查询避免异步 `HatTask` 及聊天/背包/隐身监听器复活离线玩家状态，重构 `HatTask`（纯 Java 8 字节码兼容 1.8.8）在线与归属校验自停、补齐 `PlayerKickEvent` 与先停任务再落库顺序并隔离异常，彻底根治玩家断线后粒子滞留原地不散 | JDK 21（Java 8 字节码 `v52`）`clean build shadowJar` 通过 + 实机编译 JAR **12/12** 离线/重连/300 轮并发压测 **0 泄露**（基线 0/12 全失败） |
 
 ### Batch 44（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
 
