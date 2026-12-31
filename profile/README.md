@@ -13,14 +13,26 @@
 
 ### 战果速览（截至 2027-01-01）
 
-- **累计提交正式 PR**：**230 个**（Batch 1–41）
+- **累计提交正式 PR**：**237 个**（Batch 1–42）
 - **✅ 已直接合并（Merged）**：**35 个**（覆盖 `Legacy-Connector`、`TIS-3D`、`createaddition`、`Machinera`、`MapSyncer`、`oreganized`、`reterraforged`、`NuclearCraft-Neoteric`、`RenderPulse`、`GregTech6`、`Create-Give-Me-FPS` 等社区项目）
 - **🤝 已被维护者采纳 / 手动修复致谢**：**4 个**（`bits-n-tracks-ce`、`FancyToasts`、`ForceCraft`、`folkways`）
-- **🟡 审核中**：**175 个**（含 Batch 41 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
+- **🟡 审核中**：**182 个**（含 Batch 42 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
 
 ---
 
-## Minecraft 社区开源贡献记录（累计 230 个正式 PR｜已合并 35 · 已采纳 4）
+## Minecraft 社区开源贡献记录（累计 237 个正式 PR｜已合并 35 · 已采纳 4）
+
+### Batch 42（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 状态 | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|---|
+| 1 | [`noramibu/Item-Editor`](https://github.com/noramibu/Item-Editor) | [`community-love-forall/Item-Editor`](https://github.com/community-love-forall/Item-Editor) | [PR #18](https://github.com/noramibu/Item-Editor/pull/18) | 🟡 审核中 | 修复 Issue #17（MC 26.4 Fabric）：放行 `QUICK_CRAFT` 头包解决拖拽分堆/微移回弹、在 `StorageScreen` 阻塞/只读/陈旧代数冲突时原子回滚杜绝吞物品与刷物品、补齐 `1`–`9` 快捷键与输入生命周期同步、以原地提交视图替代每点击清空全 54 格并在 `ClientInventorySyncService` 同步服务端 `remoteSlots` | JDK 25 `spotlessCheck build` + 实机 MC 26.4 模拟 **8/8** 全通过（基线复现 6/6 失败含永久吞物品） |
+| 2 | [`MrXiaoM/SweetMail`](https://github.com/MrXiaoM/SweetMail) | [`community-love-forall/SweetMail`](https://github.com/community-love-forall/SweetMail) | [PR #68](https://github.com/MrXiaoM/SweetMail/pull/68) | 🟡 审核中 | 修复 Issue #63（Paper/Leaf 26.2 & Adventure 5 中文社区）：替换 `CommandMain` 残留 `Book.builder().build()` 为 `Book.book(...)`，消除 `paper` 模块 `LegacyComponentSerializer`/`Styles` 全部 Adventure 5 二进制不兼容（`sealed TextFormat`/`Examinable`/`Internals`/`ClickEvent.value()`），修复正版模式 32 位无连字符 UUID 解析显示原始 UUID，并为收件箱 `openBook` 增加 `finally` 解除 `loading` 死锁 | JDK 25（`--release 8`）全 4 模块 `clean build` + **382** 处 `net/kyori/` 字节码审计（Adventure 4.25/5.1/5.2 全 **0 缺失**）+ 多版本实测通过 |
+| 3 | [`Revxrsal/Lamp`](https://github.com/Revxrsal/Lamp) | [`community-love-forall/Lamp`](https://github.com/community-love-forall/Lamp) | [PR #171](https://github.com/Revxrsal/Lamp/pull/171) | 🟡 审核中 | 修复 Issue #163（Velocity Brigadier）：在 `VelocityBrigadier#visit` 通过 `withFallbackCommand`（`IdentityHashMap` 保留 DAG 共享）仅为空执行器中间节点挂载 Lamp 派发动作，避免 Velocity 将缺少必填参数的未完成指令按 `dispatcherUnknownCommand` 误报“指令不存在”或误转发后端服（附 8 条单测） | 全模块 `gradlew build` 通过 + **55/55** JUnit 5 单测全绿（`:common` 43 + `:brigadier` 4 + `:velocity` 8） |
+| 4 | [`Silversmith-Mods/Spelunkery`](https://github.com/Silversmith-Mods/Spelunkery) | [`community-love-forall/Spelunkery`](https://github.com/community-love-forall/Spelunkery) | [PR #439](https://github.com/Silversmith-Mods/Spelunkery/pull/439) | 🟡 审核中 | 修复 Issue #434（1.21.1 Fabric/NeoForge）：重构双端 `SpringWaterBlock#tick` 逻辑并新增 `hasGeyserSourceBelow`，要求下方存在连续温泉水柱直达 `SPRING_GEYSER_SOURCE` 岩浆块时才允许向上凿穿可破坏方块，同时避免覆盖基岩与建筑高度越界 | JDK 21 三端 `build` 全绿 + 实机 MC 1.21.1 Fabric & NeoForge 双端 **11/11** 场景全通过（基线双端复现 7/11 失败） |
+| 5 | [`Stellionix/Deadchest`](https://github.com/Stellionix/Deadchest) | [`community-love-forall/Deadchest`](https://github.com/community-love-forall/Deadchest) | [PR #111](https://github.com/Stellionix/Deadchest/pull/111) | 🟡 审核中 | 修复 Issue #22（Paper/Spigot 1.13–26.x）：在 `LegacySupport` 新增 1.13 安全反射获取 `DragonBattle#getEndPortalLocation`（带 `(0, y, 0)` 基岩祭坛回退），在 `PlayerDeathListener#adjustForEndPortal` 将位于末地返回门原版重生球体（`dy >= -1 && dx²+dy²+dz² <= 12`）内的死亡箱重定位至祭坛上方 `originY + 4`，防止击杀/复活末影龙覆盖销毁死亡箱（附 7 条单测） | JDK 17（`--release 8`）`clean build shadowJar` + **227/227** 活跃单测全通过（`PlayerDeathListenerTest` 46/46） |
+| 6 | [`RelativityMC/raise-sound-limit-simplified`](https://github.com/RelativityMC/raise-sound-limit-simplified) | [`community-love-forall/raise-sound-limit-simplified`](https://github.com/community-love-forall/raise-sound-limit-simplified) | [PR #39](https://github.com/RelativityMC/raise-sound-limit-simplified/pull/39) | 🟡 审核中 | 修复 Issue #20（关联 #28/#33，MC 26.4.1 Fabric）：新增无锁 5 状态 `MusicPlayTask` 与 `CancellableSoundTask`，在异步 `play()` 进行中于 `MixinMusicTracker` 协调 `tick()`/`stop()`/`isPlayingType()` 与主线程 `ToastManager.onMusicTrackStop()`，并在 `MixinSoundSystem` 的 `stopAll()` 主动取消队列任务与 `finally` 清理 `rsls$pendingSounds`，根治主界面双 BGM 叠加、15s 静音卡死与待播声音泄露（附 4 条并发单测） | JDK 25 `clean build` + **5/5** JUnit 5（含 OpenAL Soft）+ MC 26.4.1 重映射 `javap` 审计 + **500/1000** 轮并发压测 0 叠加/0 死锁 |
+| 7 | [`Hazentouvel/Hazen_N_Stuff`](https://github.com/Hazentouvel/Hazen_N_Stuff) | [`community-love-forall/Hazen_N_Stuff`](https://github.com/community-love-forall/Hazen_N_Stuff) | [PR #55](https://github.com/Hazentouvel/Hazen_N_Stuff/pull/55) | 🟡 审核中 | 修复 Issue #45（同时解决 #52/#5，1.21.1 NeoForge）：新增 `HnSClientHelper` 隔离 `SpectrumItem`/`GarmentsOfTheFirstFlamebearer`/`StarForgeBlockEntity` 客户端访问，修正 `AtlasArmorItem` 改用 `flag.hasShiftDown()`、移除两套 GeckoLib 盔甲 `wings()` 错误 `@OnlyIn` 并改用 `DataTickets.ENTITY`，为 `HnSClientSetup`/`CursedEffect`/`EnchantedSpellBookModifiers` 补齐 `Dist.CLIENT` 并将 `ScrollModelMixin` 移入 `client` 段 | JDK 21 `build` + 全包 **967** 类字节码审计违规 `9+3 → 0+0` + `DEDICATED_SERVER` + ASM `RuntimeDistCleaner` **10/10** 实测全通过 |
 
 ### Batch 41（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
 
