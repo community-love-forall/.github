@@ -11,16 +11,27 @@
 > - **本地编译与测试先行**：每一份改动都在本地通过对应 JDK 编译与测试验证后再提交。
 > - **完全透明与尊重维护者**：所有 PR 均明确说明由 AI 辅助完成；如有打扰非常抱歉，维护者随时可以关闭、要求修改或移除对应 Fork。
 
-### 战果速览（截至 2026-12-31）
+### 战果速览（截至 2027-01-01）
 
-- **累计提交正式 PR**：**157 个**（Batch 1–30）
+- **累计提交正式 PR**：**163 个**（Batch 1–31）
 - **✅ 已直接合并（Merged）**：**35 个**（覆盖 `Legacy-Connector`、`TIS-3D`、`createaddition`、`Machinera`、`MapSyncer`、`oreganized`、`reterraforged`、`NuclearCraft-Neoteric`、`RenderPulse`、`GregTech6`、`Create-Give-Me-FPS` 等社区项目）
 - **🤝 已被维护者采纳 / 手动修复致谢**：**4 个**（`bits-n-tracks-ce`、`FancyToasts`、`ForceCraft`、`folkways`）
-- **🟡 审核中**：**102 个**（含 Batch 30 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
+- **🟡 审核中**：**108 个**（含 Batch 31 新提交 6 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
 
 ---
 
-## Minecraft 社区开源贡献记录（累计 157 个正式 PR｜已合并 35 · 已采纳 4）
+## Minecraft 社区开源贡献记录（累计 163 个正式 PR｜已合并 35 · 已采纳 4）
+
+### Batch 31（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 状态 | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|---|
+| 1 | [`Sollace/Unicopia`](https://github.com/Sollace/Unicopia) | [`community-love-forall/Unicopia`](https://github.com/community-love-forall/Unicopia) | [PR #654](https://github.com/Sollace/Unicopia/pull/654) | 🟡 审核中 | 修复 Issue #637（Fabric）：`MimicEntity` 覆写 `canTarget`/`setTarget` 与索敌校验，阻止拟态箱锁定创造/旁观模式玩家并陷入无限咬合无法复原 | JDK 21/25 编译 + **59/59** 行为断言全通过 |
+| 2 | [`Clickism/ClickVillagers`](https://github.com/Clickism/ClickVillagers) | [`community-love-forall/ClickVillagers`](https://github.com/community-love-forall/ClickVillagers) | [PR #114](https://github.com/Clickism/ClickVillagers/pull/114) | 🟡 审核中 | 修复 Issue #92（Paper）：`PartnerManager` 将搭档列表由玩家名改为持久化 UUID 存储并支持非阻塞旧版用户名迁移，解决改名后失去搭档权限及旧名被他人冒用 | JDK 21 编译 + **54/54** 回归断言全通过 |
+| 3 | [`mrbuilder1961/ChatPatches`](https://github.com/mrbuilder1961/ChatPatches) | [`community-love-forall/ChatPatches`](https://github.com/community-love-forall/ChatPatches) | [PR #359](https://github.com/mrbuilder1961/ChatPatches/pull/359) | 🟡 审核中 | 修复 Issue #344（Stonecutter 7 版本）：消除 `ChatLog.restore()` 在主线程的 $O(N^2)$ 头部插入、重复折叠与单帧阻塞，进服聊天记录恢复卡顿降低 **140.4×** | JDK 21 & 25 全 **7 个 Stonecutter 目标** 编译 + 基准与回归测试全通过 |
+| 4 | [`squi2rel/VideoPlayer`](https://github.com/squi2rel/VideoPlayer) | [`community-love-forall/VideoPlayer`](https://github.com/community-love-forall/VideoPlayer) | [PR #9](https://github.com/squi2rel/VideoPlayer/pull/9) | 🟡 审核中 | 修复 Issue #8（NeoForge/Fabric/Forge 多端）：按操作系统筛选 `yt-dlp` 候选列表消除 Linux/macOS 误调 `yt-dlp.exe`，补齐专用服 `YtDlpManager` 自动接线并修正 `Darwin` 平台识别 | JDK 21 & 25 全 5 个发行 JAR 构建 + **40/40** JUnit 5 全通过 |
+| 5 | [`Runetaill/ParkourCalculatorMod`](https://github.com/Runetaill/ParkourCalculatorMod) | [`community-love-forall/ParkourCalculatorMod`](https://github.com/community-love-forall/ParkourCalculatorMod) | [PR #765](https://github.com/Runetaill/ParkourCalculatorMod/pull/765) | 🟡 审核中 | 修复 Issue #646（MC 1.20+ Fabric）：在检查点状态与物理引擎中补齐 `mainSupportingBlockPos` 与 `onGroundNoBlocks` 精确追踪，恢复跨边缘摩擦力/速度倍率一致性 | JDK 21 & 25 3 个 Fabric 目标编译 + **119 物理测试 + 314 应用测试** 全通过 |
+| 6 | [`Hendrix-Shen/Tweak-My-Client`](https://github.com/Hendrix-Shen/Tweak-My-Client) | [`community-love-forall/Tweak-My-Client`](https://github.com/community-love-forall/Tweak-My-Client) | [PR #97](https://github.com/Hendrix-Shen/Tweak-My-Client/pull/97) | 🟡 审核中 | 修复 Issue #64（MC 1.16.5–26.2 Fabric）：移除 `ItemStackRestriction#isAllowed` 错误的 `getComponents().isEmpty()` 与 `super.isAllowed` 回退、修正 `matchItems` 组件补丁判定并接入 `InGameParserHandler` 与配置回调，彻底修复自动丢弃黑白名单失效 | JDK 25 `1.16.5`/`1.21.11`/`26.2` 全编译 + `checkstyleMain` + **29/29** 真实 MC `Bootstrap`/`ItemParser` 验证全通过 |
 
 ### Batch 30（2026-12-31，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
 
