@@ -13,14 +13,25 @@
 
 ### 战果速览（截至 2026-12-31）
 
-- **累计提交正式 PR**：**118 个**（Batch 1–24）
+- **累计提交正式 PR**：**124 个**（Batch 1–25）
 - **✅ 已直接合并（Merged）**：**35 个**（覆盖 `Legacy-Connector`、`TIS-3D`、`createaddition`、`Machinera`、`MapSyncer`、`oreganized`、`reterraforged`、`NuclearCraft-Neoteric`、`RenderPulse`、`GregTech6`、`Create-Give-Me-FPS` 等社区项目）
 - **🤝 已被维护者采纳 / 手动修复致谢**：**4 个**（`bits-n-tracks-ce`、`FancyToasts`、`ForceCraft`、`folkways`）
-- **🟡 审核中**：**64 个**（含已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/停更等）**：**15 个**
+- **🟡 审核中**：**70 个**（含 Batch 25 新提交 6 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/停更等）**：**15 个**
 
 ---
 
-## Minecraft 社区开源贡献记录（累计 118 个正式 PR｜已合并 35 · 已采纳 4）
+## Minecraft 社区开源贡献记录（累计 124 个正式 PR｜已合并 35 · 已采纳 4）
+
+### Batch 25（2026-12-31，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 状态 | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|---|
+| 1 | [`nicguzzo/wands`](https://github.com/nicguzzo/wands) | [`community-love-forall/wands`](https://github.com/community-love-forall/wands) | [PR #170](https://github.com/nicguzzo/wands/pull/170) | 🟡 审核中 | 修复 Issue #169：`GlobalSettingsPacket` 全加载器/全版本错注为 S2C 导致 PASTE 界面切换 `Drop on player` 抛 `ClassCastException` 崩溃，并将服务端接收逻辑移出 `ClientNetworking`（附实机 GameTest） | JDK 25（目标 Java 21）`:1.21.1-neoforge:build` + `:1.21.1-fabric:build` + `runGameTest` |
+| 2 | [`Heccology/Bountiful-Fares`](https://github.com/Heccology/Bountiful-Fares) | [`community-love-forall/Bountiful-Fares`](https://github.com/community-love-forall/Bountiful-Fares) | [PR #199](https://github.com/Heccology/Bountiful-Fares/pull/199) | 🟡 审核中 | 修复 Issue #198：`MaizeCropBlock` 双格作物生长、右键收获、蜜蜂授粉与 `CropBlock` 覆写缺失（`growCrops`/`isValidBonemealTarget`/`getBaseSeedId`/`onPlace` 同步） | JDK 21 `:common/:neoforge/:fabric:build` + 13 项 MC 1.21.1 运行时验证 |
+| 3 | [`StaticFX/create-pipes-n-physics`](https://github.com/StaticFX/create-pipes-n-physics) | [`community-love-forall/create-pipes-n-physics`](https://github.com/community-love-forall/create-pipes-n-physics) | [PR #102](https://github.com/StaticFX/create-pipes-n-physics/pull/102) | 🟡 审核中 | 修复 Issue #101：Sable 载具移动时动力泵停摆（统一罐/管/探针有效高度 `MotionHead`、四元数角速度纯旋转离心场 `CentrifugeField`、水平惯性倾角与多罐防稀释，附 12 条新单测） | JDK 21 `compileJava jar` + **78/78** JUnit 5 全通过 |
+| 4 | [`Le-Petit-C/LPCTools`](https://github.com/Le-Petit-C/LPCTools) | [`community-love-forall/LPCTools`](https://github.com/community-love-forall/LPCTools) | [PR #77](https://github.com/Le-Petit-C/LPCTools/pull/77) | 🟡 审核中 | 修复 Issue #62（MC 26.3 Fabric）：LPC 化 Tweakeroo 列表搜索时展开子项被过滤消失、跨屏缩进 Mixin 越界、静态 `tweakerooGuiConfigs` 被临时实例覆写及实体列表构造覆写用户配置 | JDK 25 `clean assemble testClasses` + `ConfigFilterStringsTest` + `javap -v` |
+| 5 | [`pietro-lopes/AllTheLeaks`](https://github.com/pietro-lopes/AllTheLeaks) | [`community-love-forall/AllTheLeaks`](https://github.com/community-love-forall/AllTheLeaks) | [PR #124](https://github.com/pietro-lopes/AllTheLeaks/pull/124) | 🟡 审核中 | 修复 Issue #118：按 `@Issue` + `ATLMixinPlugin.MOVED_TARGETS` 模式新增 `alltheores` `OreHammerMixin`，在 `getCraftingRemainingItem` 入口拷贝 `ItemStack` 避免修改锁定 `Ingredient` 栈炸毁 JEI | Java 21 `:1.21.1:build` + `spotlessCheck` + `javap -v` |
+| 6 | [`3L96WW1/explainstone-and-songmelyn`](https://github.com/3L96WW1/explainstone-and-songmelyn) | [`community-love-forall/explainstone-and-songmelyn`](https://github.com/community-love-forall/explainstone-and-songmelyn) | [PR #30](https://github.com/3L96WW1/explainstone-and-songmelyn/pull/30) | 🟡 审核中 | 修复 Issue #17 & #23（同步覆盖 MC 26.2 与 Legacy 1.21 三端）：补齐停服/断连静态状态清理（`BroadcastRegistry`/`TransferManager`/`SpeakerNetworking`/`TrumpetNetworking`/`VoiceNetworking`）并修复断点续传 `fromChunk` 与乱序连续前缀计算 | JDK 25 `-PmcLine=26.2 build` + JDK 21 `legacy/build` + 运行时校验 |
 
 ### Batch 22–24（2026-12-10，全部 Fork 归档于 `community-love-forall`）
 
