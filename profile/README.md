@@ -13,14 +13,25 @@
 
 ### 战果速览（截至 2026-12-31）
 
-- **累计提交正式 PR**：**144 个**（Batch 1–28）
+- **累计提交正式 PR**：**150 个**（Batch 1–29）
 - **✅ 已直接合并（Merged）**：**35 个**（覆盖 `Legacy-Connector`、`TIS-3D`、`createaddition`、`Machinera`、`MapSyncer`、`oreganized`、`reterraforged`、`NuclearCraft-Neoteric`、`RenderPulse`、`GregTech6`、`Create-Give-Me-FPS` 等社区项目）
 - **🤝 已被维护者采纳 / 手动修复致谢**：**4 个**（`bits-n-tracks-ce`、`FancyToasts`、`ForceCraft`、`folkways`）
-- **🟡 审核中**：**89 个**（含 Batch 28 新提交 6 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
+- **🟡 审核中**：**95 个**（含 Batch 29 新提交 6 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
 
 ---
 
-## Minecraft 社区开源贡献记录（累计 144 个正式 PR｜已合并 35 · 已采纳 4）
+## Minecraft 社区开源贡献记录（累计 150 个正式 PR｜已合并 35 · 已采纳 4）
+
+### Batch 29（2026-12-31，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 状态 | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|---|
+| 1 | [`Tiviacz1337/Travelers-Backpack`](https://github.com/Tiviacz1337/Travelers-Backpack) | [`community-love-forall/Travelers-Backpack`](https://github.com/community-love-forall/Travelers-Backpack) | [PR #1671](https://github.com/Tiviacz1337/Travelers-Backpack/pull/1671) | 🟡 审核中 | 修复 Issue #1670（1.21.1 NeoForge）：新增 `PickBlockHelper` 与仅同步给本人的 `ClientboundSyncPickItemsPacket`，`MinecraftMixin#onPickBlock` 仅在背囊确含目标物品且可换回快捷栏时取消事件，解决空背囊拦截 AE2WTLib 等下游取方块处理器 | JDK 21 `gradlew build` + `javap -c` + 10/10 真实 NeoForge/Curios 运行时验证全通过 |
+| 2 | [`replaceitem/carpet-discarpet`](https://github.com/replaceitem/carpet-discarpet) | [`community-love-forall/carpet-discarpet`](https://github.com/community-love-forall/carpet-discarpet) | [PR #62](https://github.com/replaceitem/carpet-discarpet/pull/62) | 🟡 审核中 | 修复 Issue #60（MC 26.4 Fabric）：新增两层 `SystemMessageLoopGuard`（跨同线程/Scarpet `task`/`schedule` 因果重入追踪 + 错误报告熔断器）阻断 `__on_system_message` 2000 字符报错无限反馈循环，保留 JDA 异常并更新 `e_log.sc`/`e_chat.sc` 示例与文档（附 10 条 JUnit 5 单测） | JDK 25 `gradle build --rerun-tasks` + `MixinEnvironment.audit()` + **10/10** `fabric-loader-junit` 全通过 |
+| 3 | [`ZurrTum/Create-Fly`](https://github.com/ZurrTum/Create-Fly) | [`community-love-forall/Create-Fly`](https://github.com/community-love-forall/Create-Fly) | [PR #430](https://github.com/ZurrTum/Create-Fly/pull/430) | 🟡 审核中 | 修复 Issue #424（MC 26.3 Fabric）：`FluidTankBlockEntity.refreshCapability` 主动失效按世界/方向 `WeakReference` 隔离的 `FluidHelper.INV_CACHE` 并重置 `CachedFluidInventoryBehaviour`，同步让 `FluidNetwork` 实时刷新抽取源，修复流体储罐扩容换主控后管道仍灌入旧罐丢流体 | JDK 25 `compileJava compileClientJava serverJar` + 7 场景真实 MC 26.3 行为验证全通过 |
+| 4 | [`ItsBlackGear/VanillaBackport`](https://github.com/ItsBlackGear/VanillaBackport) | [`community-love-forall/VanillaBackport`](https://github.com/community-love-forall/VanillaBackport) | [PR #660](https://github.com/ItsBlackGear/VanillaBackport/pull/660) | 🟡 审核中 | 修复 Issue #560（1.21.1 Fabric+NeoForge）：`OverworldRegion` 新增 `hasEnabledBiomes()` 并在无启用群系/空条目时跳过 `VanillaParameterOverlayBuilder.build()`，同步补齐双端注册遗漏的 `hasDappledForest`，消除禁用苍白之园时 TerraBlender `Need at least one entry to permute!` 崩溃 | JDK 21 全三端 `remapJar` + 真实 TerraBlender 4.1.0.8 全 8 组布尔组合对照全通过 |
+| 5 | [`vanutp/tgbridge`](https://github.com/vanutp/tgbridge) | [`community-love-forall/tgbridge`](https://github.com/community-love-forall/tgbridge) | [PR #174](https://github.com/vanutp/tgbridge/pull/174) | 🟡 审核中 | 修复 Issue #173（Kotlin 多端）：加固 `TelegramBridge.shutdown()`、命令及各平台适配器对未初始化 `lateinit` `bot`/`config`/`lang`/`server` 的检查，并同步 `init`/`onServerStarted`/`shutdown` 并发状态机，消除无配置启服后停服抛 `UninitializedPropertyAccessException`（附 8 条 JUnit 5 单测） | JDK 25 `:common:test`（**10/10** 全通过）+ `common-jvm21`/`jvm25`/`fabric`/`fabric-obf`/`neoforge-1.21` 全编译通过 |
+| 6 | [`Gu-ZT/gugle-carpet-addition`](https://github.com/Gu-ZT/gugle-carpet-addition) | [`community-love-forall/gugle-carpet-addition`](https://github.com/community-love-forall/gugle-carpet-addition) | [PR #184](https://github.com/Gu-ZT/gugle-carpet-addition/pull/184) | 🟡 审核中 | 修复 Issue #183（MC 1.20.1–26.4 全 16 版本）：为 `FakePlayerResident` 增加按服务端实例隔离的原子 `shutdownSaved` 锁，`IntegratedServerMixin` 改为 `@WrapOperation` 包裹 `executeBlocking` 确保停服快照严格在服务端线程先于假人移除执行一次，根治单人退档双线程 `halt` 竞态丢假人 | JDK 25 全 16 预处理版本构建 + 12 混淆版本 refmap 核验 + **1200/1200** 双线程并发压测全通过 |
 
 ### Batch 28（2026-12-31，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
 
