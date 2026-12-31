@@ -13,14 +13,25 @@
 
 ### 战果速览（截至 2026-12-31）
 
-- **累计提交正式 PR**：**138 个**（Batch 1–27）
+- **累计提交正式 PR**：**144 个**（Batch 1–28）
 - **✅ 已直接合并（Merged）**：**35 个**（覆盖 `Legacy-Connector`、`TIS-3D`、`createaddition`、`Machinera`、`MapSyncer`、`oreganized`、`reterraforged`、`NuclearCraft-Neoteric`、`RenderPulse`、`GregTech6`、`Create-Give-Me-FPS` 等社区项目）
 - **🤝 已被维护者采纳 / 手动修复致谢**：**4 个**（`bits-n-tracks-ce`、`FancyToasts`、`ForceCraft`、`folkways`）
-- **🟡 审核中**：**83 个**（含 Batch 27 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
+- **🟡 审核中**：**89 个**（含 Batch 28 新提交 6 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
 
 ---
 
-## Minecraft 社区开源贡献记录（累计 138 个正式 PR｜已合并 35 · 已采纳 4）
+## Minecraft 社区开源贡献记录（累计 144 个正式 PR｜已合并 35 · 已采纳 4）
+
+### Batch 28（2026-12-31，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 状态 | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|---|
+| 1 | [`pufmat/skillsmod`](https://github.com/pufmat/skillsmod) | [`community-love-forall/skillsmod`](https://github.com/community-love-forall/skillsmod) | [PR #168](https://github.com/pufmat/skillsmod/pull/168) | 🟡 审核中 | 修复 Issue #164（MC 26.4 Fabric+NeoForge）：新增 `DamageSourceUtils.getWeapon` 替代战斗 Mixin 无防护强转 `(DamageSourceAccess)` 并加固 `LivingEntityAccess`/`LevelChunkAccess` 与 `DamageSourceMixin` 4 参构造精确目标，消除早加载引发的 `ClassCastException`（附 9 条新单测） | JDK 25 全三端 `clean build` + `checkstyle` + **18/18** JUnit 5 全通过 |
+| 2 | [`Apollounknowndev/lithostitched`](https://github.com/Apollounknowndev/lithostitched) | [`community-love-forall/lithostitched`](https://github.com/community-love-forall/lithostitched) | [PR #168](https://github.com/Apollounknowndev/lithostitched/pull/168) | 🟡 审核中 | 修复 Issue #164（MC 26.3）：`InjectorBiomeSource` 在 `sampler == null` 或无注入器时短路回退 `baseResolver`，消除与 Moderner Beta 等外部调用方联用开服 `Climate.Sampler.sample` NPE 崩溃 | JDK 25 `:fabric:build` + 5 组真实 MC 26.3 字节码行为校验全通过 |
+| 3 | [`maDU59/FancyWorldAnimations`](https://github.com/maDU59/FancyWorldAnimations) | [`community-love-forall/FancyWorldAnimations`](https://github.com/community-love-forall/FancyWorldAnimations) | [PR #124](https://github.com/maDU59/FancyWorldAnimations/pull/124) | 🟡 审核中 | 修复 Issue #122（MC 26.4 Fabric）：移除 `Animation.staticModel` 跨线程缓存并改用无锁 `AtomicReferenceArray` 与 `volatile` 状态同步，消除 Sodium 多线程区块网格化叠加 Fusion 可变模型触发 `ConcurrentModificationException` | JDK 25 `build` + 10 线程 15 万次压测（修复前 27,005 次 CME → 修复后 **0 异常**） |
+| 4 | [`Porters-of-Railways/Railway-1.21.1`](https://github.com/Porters-of-Railways/Railway-1.21.1) | [`community-love-forall/Railway-1.21.1`](https://github.com/community-love-forall/Railway-1.21.1) | [PR #417](https://github.com/Porters-of-Railways/Railway-1.21.1/pull/417) | 🟡 审核中 | 修复 Issue #405（1.21.1 NeoForge）：为 `DataFixesInternalsImpl.updateWithAllFixers` 增加基于版本阈值与 MC 1.21.1 DFU 可达性证明的零分配快路径，跳过不含 `railways:` 方块状态的结构模板与区块全量 DFU | JDK 21 `build` + 全部 **1,180 个原版结构模板 100% 跳过 / 18.8× 提速 / 字节一致** + 204/204 回归通过 |
+| 5 | [`talrey/CreateDeco`](https://github.com/talrey/CreateDeco) | [`community-love-forall/CreateDeco`](https://github.com/community-love-forall/CreateDeco) | [PR #313](https://github.com/talrey/CreateDeco/pull/313) | 🟡 审核中 | 修复 Issue #312（1.21.1 NeoForge）：`CageLampBlock.canSurvive` 传入正确的附着面 `facing` 替代反向面 `facing.getOpposite()`，修复笼灯在半砖/楼梯/活板门/猫道等非对称方块上附着判定反转 | JDK 21 `gradle build` + `javap -c` + **540/540** 全方向附着行为断言通过（修复前失败 186 项） |
+| 6 | [`copycats-plus/copycats`](https://github.com/copycats-plus/copycats) | [`community-love-forall/copycats`](https://github.com/community-love-forall/copycats) | [PR #470](https://github.com/copycats-plus/copycats/pull/470) | 🟡 审核中 | 修复 Issue #457（1.21.1 NeoForge/Fabric 共享 `:common`）：为 `CopycatSlidingDoorBlock` 的 `useWithoutItem` 与 `setOpen` 增加按 `(Level, BlockPos)` 键控的 `ThreadLocal` 重入护栏并避免邻居双门误触 `toggleCT`，消除双滑门互调 `StackOverflowError` | JDK 21 `:neoforge:build` + Create `6.0.8`/`6.0.10`/`6.0.11` 三版本 **12/12** 行为测试全通过 |
 
 ### Batch 27（2026-12-31，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
 
