@@ -13,14 +13,26 @@
 
 ### 战果速览（截至 2027-01-01）
 
-- **累计提交正式 PR**：**195 个**（Batch 1–36）
+- **累计提交正式 PR**：**202 个**（Batch 1–37）
 - **✅ 已直接合并（Merged）**：**35 个**（覆盖 `Legacy-Connector`、`TIS-3D`、`createaddition`、`Machinera`、`MapSyncer`、`oreganized`、`reterraforged`、`NuclearCraft-Neoteric`、`RenderPulse`、`GregTech6`、`Create-Give-Me-FPS` 等社区项目）
 - **🤝 已被维护者采纳 / 手动修复致谢**：**4 个**（`bits-n-tracks-ce`、`FancyToasts`、`ForceCraft`、`folkways`）
-- **🟡 审核中**：**140 个**（含 Batch 35–36 新提交 13 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
+- **🟡 审核中**：**147 个**（含 Batch 37 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
 
 ---
 
-## Minecraft 社区开源贡献记录（累计 195 个正式 PR｜已合并 35 · 已采纳 4）
+## Minecraft 社区开源贡献记录（累计 202 个正式 PR｜已合并 35 · 已采纳 4）
+
+### Batch 37（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 状态 | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|---|
+| 1 | [`Yelf42/cropcritters-multiloader`](https://github.com/Yelf42/cropcritters-multiloader) | [`community-love-forall/cropcritters-multiloader`](https://github.com/community-love-forall/cropcritters-multiloader) | [PR #35](https://github.com/Yelf42/cropcritters-multiloader/pull/35) | 🟡 审核中 | 修复 Issue #34（MC 26.2 Fabric/NeoForge）：`CropBlockMixin` 农田退化存活检查由错传退化后土壤状态 `degradeTo` 改为经轻量 `SoilOverrideLevelReader` 调用成熟作物自身 `cropState.canSurvive(...)`，根治 Actually Additions 等模组作物读取 `persistent` 属性抛 `IllegalArgumentException` 崩服 | JDK 25 全三端 `build` + `javap` 核验 + **9/9** 实机 MC 26.2 运行时断言全通过 |
+| 2 | [`A5b84/held-item-info`](https://github.com/A5b84/held-item-info) | [`community-love-forall/held-item-info`](https://github.com/community-love-forall/held-item-info) | [PR #57](https://github.com/A5b84/held-item-info/pull/57) | 🟡 审核中 | 修复 Issue #56（MC 26.4 Fabric）：将 `HeldItemInfoAutoConfig#getConfigScreenFactory` 返回值改为 JDK `Function<Screen, Screen>` 并在 `ModMenuIntegration` 适配，解除 Cloth Config 类对 Mod Menu 的隐式字节码依赖，根治仅装 Cloth Config 未装 Mod Menu 启服 `NoClassDefFoundError` 崩溃（附 4 组合类加载隔离单测） | JDK 25 `clean build` + `javap -v` 常量池隔离审计 + **30/30** JUnit 5 全通过 |
+| 3 | [`Anvil-Dev/Ageratum`](https://github.com/Anvil-Dev/Ageratum) | [`community-love-forall/Ageratum`](https://github.com/community-love-forall/Ageratum) | [PR #160](https://github.com/Anvil-Dev/Ageratum/pull/160) | 🟡 审核中 | 修复 Issue #124（1.21.1 NeoForge 中文社区）：在 `AgeratumKeyMappings` 新增安全轮询 `isDown` 与 `matchesKey`，解绑/鼠标/扫描码按键不再向 GLFW 传入 `-1` 刷屏 `65539: Invalid key -1`，并补齐修饰键与 Markdown 组件键码校验（附 8 条单测含真实 LWJGL GLFW 验证） | JDK 21 `cleanTest test layoutTest build`（**49/49** 单测 + **237** 布局检查全通过，GLFW **0 报错**） |
+| 4 | [`betacraftuk/legacyfix`](https://github.com/betacraftuk/legacyfix) | [`community-love-forall/legacyfix`](https://github.com/community-love-forall/legacyfix) | [PR #63](https://github.com/betacraftuk/legacyfix/pull/63) | 🟡 审核中 | 修复 Issue #58（LegacyFix v3）：在 `Patcher.GAME_PATCHES` 新增仅在反混淆（MCP）环境下激活的 `BaseModPatch`，利用 Javassist 将 `mod_LegacyFix` 父类 `BaseMod` 重映射至 `net.minecraft.src.BaseMod`，根治 MCP + Forge 启服 `NoClassDefFoundError: BaseMod` 崩溃 | JDK 8 `clean build` + JDK 8 & JDK 21 双环境 **7/7** 转换与实时 `-javaagent` JVMTI 验证全通过 |
+| 5 | [`ExcessiveAmountsOfZombies/Croptopia`](https://github.com/ExcessiveAmountsOfZombies/Croptopia) | [`community-love-forall/Croptopia`](https://github.com/community-love-forall/Croptopia) | [PR #767](https://github.com/ExcessiveAmountsOfZombies/Croptopia/pull/767) | 🟡 审核中 | 修复 Issue #733（MC 26.1.2 Fabric/NeoForge）：从 `croptopia:converts_to_cooking_oil` 标签数据生成与 JSON 中移除 `croptopia:olive`，解决橄榄+食物压榨机配方被 `cooking_oil` 抢先匹配导致 `olive_oil` 无法合成及下游 25 项食谱阻塞 | JDK 25 全三端 `build` + MC 26.1.2 全 **364** 配方 `RecipeMap` 零冲突与发包往返全通过 |
+| 6 | [`Electroblob77/Wizardry`](https://github.com/Electroblob77/Wizardry) | [`community-love-forall/Wizardry`](https://github.com/community-love-forall/Wizardry) | [PR #923](https://github.com/Electroblob77/Wizardry/pull/923) | 🟡 审核中 | 修复 Issue #922（1.12.2 Forge）：`ModelRendererExtended#wrap` 复用 `model.boxList` 已有包装器并移除 `ModelRenderer` 构造追加的重复项，`PlayerAnimator` 与 `LayerWizardArmour` 安全重置延迟模型与已摆姿部件，根治 #916 后穿戴 Cosmetic Armor / ConArm / Botania 盔甲崩溃且保持零内存泄露 | JDK 8 `build` + 15,000 帧交替渲染 0 崩溃/0 增长 + **200/200** `WeakReference` GC 回收全通过 |
+| 7 | [`lostmyself8/Mekanism-MoreMachine`](https://github.com/lostmyself8/Mekanism-MoreMachine) | [`community-love-forall/Mekanism-MoreMachine`](https://github.com/community-love-forall/Mekanism-MoreMachine) | [PR #282](https://github.com/lostmyself8/Mekanism-MoreMachine/pull/282) | 🟡 审核中 | 修复 Issue #247（1.21.1 NeoForge 中文社区）：新增 `MoreMachineUtils#sanitizeSideConfig` 并在全系列高级/普通工厂的升级、配置卡、组件与 NBT 读档入口自动将不支持的 `INPUT_OUTPUT` 降级映射为 `INPUT`/`OUTPUT`（其余回退 `NONE`），彻底解决单机升工厂后漏斗/管道失效（附 5 项实机 GameTest） | JDK 21 `spotlessCheck assemble` + 实机 `runGameTestServer`（**5/5** 新增工厂升级与漏斗输入 GameTest 全通过） |
 
 ### Batch 36（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
 
