@@ -13,14 +13,26 @@
 
 ### 战果速览（截至 2026-12-31）
 
-- **累计提交正式 PR**：**131 个**（Batch 1–26）
+- **累计提交正式 PR**：**138 个**（Batch 1–27）
 - **✅ 已直接合并（Merged）**：**35 个**（覆盖 `Legacy-Connector`、`TIS-3D`、`createaddition`、`Machinera`、`MapSyncer`、`oreganized`、`reterraforged`、`NuclearCraft-Neoteric`、`RenderPulse`、`GregTech6`、`Create-Give-Me-FPS` 等社区项目）
 - **🤝 已被维护者采纳 / 手动修复致谢**：**4 个**（`bits-n-tracks-ce`、`FancyToasts`、`ForceCraft`、`folkways`）
-- **🟡 审核中**：**76 个**（含 Batch 26 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
+- **🟡 审核中**：**83 个**（含 Batch 27 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
 
 ---
 
-## Minecraft 社区开源贡献记录（累计 131 个正式 PR｜已合并 35 · 已采纳 4）
+## Minecraft 社区开源贡献记录（累计 138 个正式 PR｜已合并 35 · 已采纳 4）
+
+### Batch 27（2026-12-31，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 状态 | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|---|
+| 1 | [`JoeFoxe/Hexerei`](https://github.com/JoeFoxe/Hexerei) | [`community-love-forall/Hexerei`](https://github.com/community-love-forall/Hexerei) | [PR #177](https://github.com/JoeFoxe/Hexerei/pull/177) | 🟡 审核中 | 修复 Issue #174：`KeychainItem` 等 16 处工具提示与注册表查询改为优先使用 `TooltipContext.registries()`，并加固 `Hexerei.DynamicRegistries.get()` 解决单人切联机后 `SidedThreadGroups.SERVER` 线程池触发 `getCurrentServer() == null` NPE 崩溃 | JDK 21 `gradlew build` + `javap -v` 隔离审计 + 30 项实机线程验证全通过 |
+| 2 | [`NucleoidMC/player-roles`](https://github.com/NucleoidMC/player-roles) | [`community-love-forall/player-roles`](https://github.com/community-love-forall/player-roles) | [PR #124](https://github.com/NucleoidMC/player-roles/pull/124) | 🟡 审核中 | 修复 Issue #123（MC 26.4 Fabric）：`CommandRequirementHooks` 保留并缓存 `CommandBox.convertNodePermissionCheck` 转换结果且覆盖多级子命令链，消除与 Geyser `CommandRequirement` 联用登录抛 `ClassCastException`（附 5 条新单测） | JDK 25 `clean build`（**28/28** JUnit 5 全通过）+ 真实 Geyser 2.13.0 字节码复现验证 |
+| 3 | [`Monad-Modding/No-Mans-Land`](https://github.com/Monad-Modding/No-Mans-Land) | [`community-love-forall/No-Mans-Land`](https://github.com/community-love-forall/No-Mans-Land) | [PR #364](https://github.com/Monad-Modding/No-Mans-Land/pull/364) | 🟡 审核中 | 修复 Issue #355：`FrostedGrassModel.useAmbientOcclusion` 在调用 `ChunkRenderTypeSet.contains(renderType)` 前增加 `renderType != null` 防护并回退 `super`，消除与 MC2 联用渲染雪覆草 NPE 崩溃 | JDK 21 `gradlew build` + 24/24 编译类行为断言全通过 |
+| 4 | [`Rearth/Oritech`](https://github.com/Rearth/Oritech) | [`community-love-forall/Oritech`](https://github.com/community-love-forall/Oritech) | [PR #896](https://github.com/Rearth/Oritech/pull/896) | 🟡 审核中 | 修复 Issue #893 & #895（MC 26.1 NeoForge）：`ZiplineFxHandler` 主动回收跨维度/静音/未启动的滑索音效并监听退出事件恢复音效与释放旧 `LocalPlayer`/`ClientLevel`；`CyberneticAugmentationCenterBlock` 改用 `UUID` 映射并按退出/停服/过期清理，彻底消除死亡与离线玩家内存泄露 | JDK 25 `:build :compileCompatJava :space-age:test`（**275/275** 全通过）+ 5 项 `WeakReference` GC 实测全通过 |
+| 5 | [`xyroc/DungeonCrawl`](https://github.com/xyroc/DungeonCrawl) | [`community-love-forall/DungeonCrawl`](https://github.com/community-love-forall/DungeonCrawl) | [PR #169](https://github.com/xyroc/DungeonCrawl/pull/169) | 🟡 审核中 | 修复 Issue #168（MC 26.2 NeoForge）：消除 `DungeonBuilder.DEFAULT_GENERATOR` 与 `NewLayerGenerator.INSTANCE` 共享可变单例实现无锁并行布局生成，同步修复 `DungeonModelBlock.PropertyHolder` 懒发布竞态与 `DungeonEntrance.surfaceHeight` 可见性，彻底解决 C2ME 多线程生成崩服 | JDK 25 `build compileDatagenJava` + 16 线程 16,000 次并发构建与 160,000 次属性压测 **0 异常 / 0 偏差** |
+| 6 | [`DragonsPlusMinecraft/CreateCentralKitchen`](https://github.com/DragonsPlusMinecraft/CreateCentralKitchen) | [`community-love-forall/CreateCentralKitchen`](https://github.com/community-love-forall/CreateCentralKitchen) | [PR #213](https://github.com/DragonsPlusMinecraft/CreateCentralKitchen/pull/213) | 🟡 审核中 | 修复 Issue #206（1.21.1 NeoForge）：`PortionableFoodArmInteractionPoint` 支持从可堆叠补给栈扣减单个替换（对齐 `BlazeBurnerPoint` 契约），并修正 `FDPonderScenes.portionableFoods` 误将大餐替换目标标为 `TAKE` 的思索引导（附实机 GameTest） | JDK 21 `spotlessApply build runGameTestServer`（**20/20** NeoForge GameTest 全通过） |
+| 7 | [`CreativeMD/LittleTiles`](https://github.com/CreativeMD/LittleTiles) | [`community-love-forall/LittleTiles`](https://github.com/community-love-forall/LittleTiles) | [PR #1432](https://github.com/CreativeMD/LittleTiles/pull/1432) | 🟡 审核中 | 修复 Issue #1425（1.21.1）：`LittleEntity` 实体移除时递归卸载子世界与区块方块实体，`LittleStructure`/`LittleTicker` 逐层校验宿主存活，`Placement` 拒绝 `EmptyLevelChunk` 并在 `origin.place()` 前校验所有结构主方块，消除关门期间拆解 Sable 子世界服务端 NPE 崩溃 | JDK 21 `:LittleTiles:jar` 构建通过 + 9/9 行为回归测试全通过（基线 7 层调用栈逐行复现） |
 
 ### Batch 26（2026-12-31，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
 
