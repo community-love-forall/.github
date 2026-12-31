@@ -13,14 +13,26 @@
 
 ### 战果速览（截至 2026-12-31）
 
-- **累计提交正式 PR**：**150 个**（Batch 1–29）
+- **累计提交正式 PR**：**157 个**（Batch 1–30）
 - **✅ 已直接合并（Merged）**：**35 个**（覆盖 `Legacy-Connector`、`TIS-3D`、`createaddition`、`Machinera`、`MapSyncer`、`oreganized`、`reterraforged`、`NuclearCraft-Neoteric`、`RenderPulse`、`GregTech6`、`Create-Give-Me-FPS` 等社区项目）
 - **🤝 已被维护者采纳 / 手动修复致谢**：**4 个**（`bits-n-tracks-ce`、`FancyToasts`、`ForceCraft`、`folkways`）
-- **🟡 审核中**：**95 个**（含 Batch 29 新提交 6 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
+- **🟡 审核中**：**102 个**（含 Batch 30 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
 
 ---
 
-## Minecraft 社区开源贡献记录（累计 150 个正式 PR｜已合并 35 · 已采纳 4）
+## Minecraft 社区开源贡献记录（累计 157 个正式 PR｜已合并 35 · 已采纳 4）
+
+### Batch 30（2026-12-31，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 状态 | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|---|
+| 1 | [`TechReborn/TechReborn`](https://github.com/TechReborn/TechReborn) | [`community-love-forall/TechReborn`](https://github.com/community-love-forall/TechReborn) | [PR #3564](https://github.com/TechReborn/TechReborn/pull/3564) | 🟡 审核中 | 修复 Issue #3563（MC 26.4.1 Fabric）：`AutoCraftingTableBlockEntity#getRecipeReminder` 补齐 `FluidContainerIngredient.modifyRemainders` 调用修复碳单元合成碳纤维不返还空单元，同步修正 `hasOutputSpace` 堆叠上限校验与非余料配方误阻塞（附 11 项无头 Fabric GameTest） | JDK 25 `build runGameTest`（**12/12** GameTest 全通过）+ `spotlessCheck` + `RebornCore:test` |
+| 2 | [`Tower-of-Sighs/AUI`](https://github.com/Tower-of-Sighs/AUI) | [`community-love-forall/AUI`](https://github.com/community-love-forall/AUI) | [PR #185](https://github.com/Tower-of-Sighs/AUI/pull/185) | 🟡 审核中 | 修复 Issue #184（MC 26.4.1 NeoForge Vulkan）：移除主目标 `ConfigureMainRenderTargetEvent#enableStencil` 保持原版 `D32_FLOAT` 消除进服 `RenderPassLayouts.COLOR_DEPTH` 格式崩溃，同时解耦 `supportsStencil`、改用 `RenderSystem` 设备查询避免 Vulkan 原生 `glGetString` 崩溃并复用缓存 `RenderPassLayout`（附 3 项 JUnit 5 单测） | JDK 25 `targets/neoforge-26.4` `build`（**242 套件 / 1,560 项单测全通过**）+ `spotlessCheck` + `verifyLiteJar` |
+| 3 | [`FoundryMC/imguimc`](https://github.com/FoundryMC/imguimc) | [`community-love-forall/imguimc`](https://github.com/community-love-forall/imguimc) | [PR #6](https://github.com/FoundryMC/imguimc/pull/6) | 🟡 审核中 | 修复 Issue #5（MC 1.21.1–26.3 Stonecutter）：为 `ImGuiWindowHandlerGLFW` 与 `ImGuiWindowHandlerSDL3` 补齐 `NULL`/`0` 显示器句柄回退、非有限/非正缩放校验与 `callocFloat`，消除 Linux/Wayland/休眠唤醒触发 `glfwGetMonitorContentScale` NPE 崩溃 | JDK 21 & 25 6 个 Stonecutter 目标全编译 + **42/42** GLFW 与 **14/14** SDL3 实机 LWJGL 断言通过 |
+| 4 | [`Antikythera-Studios/epicfight`](https://github.com/Antikythera-Studios/epicfight) | [`community-love-forall/epicfight`](https://github.com/community-love-forall/epicfight) | [PR #2638](https://github.com/Antikythera-Studios/epicfight/pull/2638) | 🟡 审核中 | 修复 Issue #2637（1.21.1 NeoForge）：彻底移除 `TypeProbe$Enough` 控制流异常改用独立无操作 `Discard` 消费者避免中断 Accessories/附魔光泽渲染层，并将 `OffscreenCapture` 改为 `ThreadLocal` 先初始化后切换、失败回滚与幂等 `finally` 还原，同步加固 `SyncedModelLayer` 栈平衡 | JDK 21 `gradlew build` + 8 组真实 MC 1.21.1 / NeoForge 运行时行为校验全通过 |
+| 5 | [`jpenilla/TabTPS`](https://github.com/jpenilla/TabTPS) | [`community-love-forall/TabTPS`](https://github.com/community-love-forall/TabTPS) | [PR #329](https://github.com/jpenilla/TabTPS/pull/329) | 🟡 审核中 | 修复 Issue #316（NeoForge/Fabric/Paper/Sponge 全端）：`UserService#removeUser` 遇到未注册 UUID 时原子安全返回不再抛 `IllegalStateException` 崩服，同步在 `handleJoin` 清理陈旧重连实例并为 `DisplayHandler` 起停加同步保护 | JDK 21 & 25 全 5 模块 `compileJava` + `checkstyleMain` + **9/9** 含 8 线程并发验证全通过 |
+| 6 | [`MayaqqDev/Cynosure`](https://github.com/MayaqqDev/Cynosure) | [`community-love-forall/Cynosure`](https://github.com/community-love-forall/Cynosure) | [PR #44](https://github.com/MayaqqDev/Cynosure/pull/44) | 🟡 审核中 | 修复 Issue #42（Kotlin Fabric/Quilt）：`GameInstanceImpl.getClassBytes` 新增三级回退链（`getClassByteArray` → `getResourceAsStream` → `targetClassLoader`）并拒绝空字节数组，同步规范 `ASMUtils.classFileFromName` 路径处理，消除 Quilt Loader 返回 `byte[0]` 引发 ASM 越界崩溃 | Kotlin 2.2.20 & 2.3.0 / JDK 21 `K2JVMCompiler` 零报错编译 + **9/9** Quilt/Fabric 实测通过 |
+| 7 | [`MinecraftFreecam/Freecam`](https://github.com/MinecraftFreecam/Freecam) | [`community-love-forall/Freecam`](https://github.com/community-love-forall/Freecam) | [PR #701](https://github.com/MinecraftFreecam/Freecam/pull/701) | 🟡 审核中 | 修复 Issue #700（MC 26.4+ Fabric/NeoForge）：通过 `ClientPacketListenerMixin` `@WrapOperation` 监控 `SynchedEntityData#assignValues` 前后本地玩家血量变化并触发 `Freecam.disableNextTick()`，根治 26.4 `ChunkMap#sendEntityChanges` 调序后实体同步包先于血量包抵达导致僵尸攻击不退出灵魂出窍 | JDK 21 & 25 多版本编译（`1.20.6`–`26.4` 双端）+ `:config:test` + `javap` + **11/11** MC 26.4.1 运行时校验 |
 
 ### Batch 29（2026-12-31，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
 
