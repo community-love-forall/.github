@@ -13,14 +13,26 @@
 
 ### 战果速览（截至 2027-01-01）
 
-- **累计提交正式 PR**：**258 个**（Batch 1–45）
+- **累计提交正式 PR**：**265 个**（Batch 1–46）
 - **✅ 已直接合并（Merged）**：**35 个**（覆盖 `Legacy-Connector`、`TIS-3D`、`createaddition`、`Machinera`、`MapSyncer`、`oreganized`、`reterraforged`、`NuclearCraft-Neoteric`、`RenderPulse`、`GregTech6`、`Create-Give-Me-FPS` 等社区项目）
 - **🤝 已被维护者采纳 / 手动修复致谢**：**4 个**（`bits-n-tracks-ce`、`FancyToasts`、`ForceCraft`、`folkways`）
-- **🟡 审核中**：**203 个**（含 Batch 45 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
+- **🟡 审核中**：**210 个**（含 Batch 46 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
 
 ---
 
-## Minecraft 社区开源贡献记录（累计 258 个正式 PR｜已合并 35 · 已采纳 4）
+## Minecraft 社区开源贡献记录（累计 265 个正式 PR｜已合并 35 · 已采纳 4）
+
+### Batch 46（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 状态 | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|---|
+| 1 | [`OroArmorModding/Netherite-Plus-Mod`](https://github.com/OroArmorModding/Netherite-Plus-Mod) | [`community-love-forall/Netherite-Plus-Mod`](https://github.com/community-love-forall/Netherite-Plus-Mod) | [PR #169](https://github.com/OroArmorModding/Netherite-Plus-Mod/pull/169) | 🟡 审核中 | 修复 Issue #168（MC 26.3 Fabric）：通过 `EnchantmentEvents.MODIFY_WITH_LOOKUP` 动态为耐久附魔的盔甲概率分支排除下界合金鞘翅（同时保留盔甲附魔兼容性），使下界合金鞘翅按原版普通工具/鞘翅耐久公式（`1/(level+1)`）减耗而非按盔甲低减耗分支计算 | JDK 25 全检查（`checkstyle`/`spotless`/`licenses`）通过 + 实机 MC 26.3 `KnotServer` 2 万次蒙特卡洛验证（`0.80/0.73/0.70 → 0.50/0.34/0.25`） |
+| 2 | [`HiWord9/RPRenames`](https://github.com/HiWord9/RPRenames) | [`community-love-forall/RPRenames`](https://github.com/HiWord9/RPRenames) | [PR #102](https://github.com/HiWord9/RPRenames/pull/102) | 🟡 审核中 | 修复 Issue #71（MC 26.4 Fabric/NeoForge）：补齐 OptiFine CEM 自定义命名空间、`~/` 与 `./` 相对路径经 `Identifier.tryParse`/`tryBuild` 解析，递归过滤 `pullFieldListFromObj` 空字符串并加固 `CITParser` 安全解析，修复自定义命名空间材质/模型无法加载与崩溃 | JDK 25 Fabric/NeoForge/Shadow 全构建 + 编译类 **10/10** 场景全通过 |
+| 3 | [`illusivesoulworks/cherishedworlds`](https://github.com/illusivesoulworks/cherishedworlds) | [`community-love-forall/cherishedworlds`](https://github.com/community-love-forall/cherishedworlds) | [PR #72](https://github.com/illusivesoulworks/cherishedworlds/pull/72) | 🟡 审核中 | 修复 Issue #64（1.21.1 LTS 全四端）：新增 `MixinLevelSummary` 注入 `LevelSummary#canDelete` 保护收藏世界（含损坏与符号链接世界）免受方向键/Tab 导航绕过重新激活删除按钮，并在 `FavoriteWorlds#click` 重建列表时保留选中项即时刷新按钮状态 | JDK 21 全四端 `common`/`fabric`/`forge`/`neoforge` `build` + refmap 校验 + MC 1.21.1 ASM Mixin 织入 **11/11** 全通过（基线 7/11 失败） |
+| 4 | [`shedaniel/cloth-config`](https://github.com/shedaniel/cloth-config) | [`community-love-forall/cloth-config`](https://github.com/community-love-forall/cloth-config) | [PR #387](https://github.com/shedaniel/cloth-config/pull/387) | 🟡 审核中 | 修复 Issue #324（AutoConfig `v8` 根分支，可无冲突前向合并至 `v26.4`）：在 `ConfigScreenProvider#get` 保存回调调用 `manager.save()` 前先执行 `config.validatePostLoad()`，校验抛 `ValidationException` 时记录日志并调用 `manager.load()` 回滚上次有效配置而非落盘非法值 | JDK 17 全三端 `common`/`fabric`/`forge` `build` 通过 + 编译类 **16/16** 场景全通过（基线 12 项失败） |
+| 5 | [`QuiltServerTools/Ledger`](https://github.com/QuiltServerTools/Ledger) | [`community-love-forall/Ledger`](https://github.com/community-love-forall/Ledger) | [PR #410](https://github.com/QuiltServerTools/Ledger/pull/410) | 🟡 审核中 | 修复 Issue #342（MC 26.4 Fabric）：新增 `entity-place` 行为类型（含完整回滚/恢复/预览与多语言）及 `EndCrystalItemMixin` 记录末影水晶放置；在 `EndCrystalMixin` 补齐销毁 `entity-kill` 与间接玩家归因；修正 `BlockBehaviourMixin`/`ServerExplosionMixin` 优先检查 `getDirectSourceEntity()` 的 `PlayerCausable` 并一并修复同源火球爆炸归因 | JDK 25 `build` + `detekt` 全绿 + **实机 MC 26.4 Fabric 专用服**（`MixinEnvironment.audit()` + SQLite + 回滚恢复）**12/12** 全通过（基线 10/11 失败） |
+| 6 | [`Mirsario/Minecraft-CameraOverhaul`](https://github.com/Mirsario/Minecraft-CameraOverhaul) | [`community-love-forall/Minecraft-CameraOverhaul`](https://github.com/community-love-forall/Minecraft-CameraOverhaul) | [PR #125](https://github.com/Mirsario/Minecraft-CameraOverhaul/pull/125) | 🟡 审核中 | 修复 Issue #122 与 #118（Stonecutter 全版本 Fabric/NeoForge）：在 `CameraMixin#thirdPersonUpdate` 补齐 `>=1.21` 分支以目标 `Camera#getMaxZoom(F)F` 配合 `BlockGetter`，彻底解决 MC 1.21–1.21.10 全 8 个目标第三人称更新静默失效与第一人称倾斜角卡死；并在禁用/关闭第三人称早退时重置 `ScreenShakes` 偏移、平滑角与 `prevCameraPerspective` | JDK 25 全部 8 个受影响重映射生产 JAR + 6 个边界目标（共 14 目标 111 任务）构建通过 + `java.lang.classfile` 字节码与运行时全断言通过 |
+| 7 | [`PedroRok/CreateHypertubes`](https://github.com/PedroRok/CreateHypertubes) | [`community-love-forall/CreateHypertubes`](https://github.com/community-love-forall/CreateHypertubes) | [PR #185](https://github.com/PedroRok/CreateHypertubes/pull/185) | 🟡 审核中 | 修复 Issue #80（1.21.1 NeoForge）：在 `TravelPathMover` 记录起始维度并在 `TravelManager`（`cancelTravel`/`handleServer`/`finishTravel`/`changeDirection`/`tryStartTravel`）与 `PlayerSyncEvents#onPlayerChangeDimension` 全链路校验维度一致，切维度时安全中止管道传输而不再跨维传送或触发鞘翅弹射 | JDK 21 `build` 通过 + 实机 MC 1.21.1 / NeoForge 21.1.228 **5/5** 场景全通过（基线 3 场景精确复现跨维传送至下界与弹射） |
 
 ### Batch 45（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
 
