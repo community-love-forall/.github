@@ -13,14 +13,26 @@
 
 ### 战果速览（截至 2027-01-01）
 
-- **累计提交正式 PR**：**244 个**（Batch 1–43）
+- **累计提交正式 PR**：**251 个**（Batch 1–44）
 - **✅ 已直接合并（Merged）**：**35 个**（覆盖 `Legacy-Connector`、`TIS-3D`、`createaddition`、`Machinera`、`MapSyncer`、`oreganized`、`reterraforged`、`NuclearCraft-Neoteric`、`RenderPulse`、`GregTech6`、`Create-Give-Me-FPS` 等社区项目）
 - **🤝 已被维护者采纳 / 手动修复致谢**：**4 个**（`bits-n-tracks-ce`、`FancyToasts`、`ForceCraft`、`folkways`）
-- **🟡 审核中**：**189 个**（含 Batch 43 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
+- **🟡 审核中**：**196 个**（含 Batch 44 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
 
 ---
 
-## Minecraft 社区开源贡献记录（累计 244 个正式 PR｜已合并 35 · 已采纳 4）
+## Minecraft 社区开源贡献记录（累计 251 个正式 PR｜已合并 35 · 已采纳 4）
+
+### Batch 44（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 状态 | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|---|
+| 1 | [`Glitchfiend/SereneSeasons`](https://github.com/Glitchfiend/SereneSeasons) | [`community-love-forall/SereneSeasons`](https://github.com/community-love-forall/SereneSeasons) | [PR #623](https://github.com/Glitchfiend/SereneSeasons/pull/623) | 🟡 审核中 | 修复 Issue #536（MC 26.4 全四端）：`SeasonHandler#onLevelTick` 在非单位时间跳变（`/time add`、`/time set`、睡觉跳时）时立即发送 `SyncSeasonCyclePacket`，时钟暂停或 `do_season_cycle=false` 时保持 20-tick 周期同步、提前初始化 `prevServerSeasonCycleTicks` 并以 `Math.floorMod` 防 32 位溢出；`SeasonHandlerClient` 检测主世界 `ClockInstance.isPaused()` 杜绝客户端季节漂移 | JDK 25 全四端 `Common`/`Fabric`/`NeoForge`/`Forge` `assemble` 通过 + 实机 MC 26.4 **8/8** 端到端与 `javap -c` 审计全通过 |
+| 2 | [`MysticMods/Roots`](https://github.com/MysticMods/Roots) | [`community-love-forall/Roots`](https://github.com/community-love-forall/Roots) | [PR #1492](https://github.com/MysticMods/Roots/pull/1492) | 🟡 审核中 | 修复 Issue #1434（1.21.1 NeoForge）：`IUseDelegatedBlock#fromResult` 补齐 `SUCCESS_NO_ITEM_USED → ItemInteractionResult.CONSUME_PARTIAL` 映射并穷尽 `PASS`，同步将 `GroveCrafterBlockEntity`/`FungalTransmuterBlockEntity`/`MortarBlockEntity` 配方条件与解锁失败路径由 `FAIL` 改为 `SUCCESS_NO_ITEM_USED`，彻底根治副手打火石误燃邻近方块与主手双重触发 | JDK 21 `build` 通过 + 实机 MC 1.21.1/NeoForge `ServerPlayerGameMode.useItemOn` 双手模拟与 `javap -c` 全通过 |
+| 3 | [`Autovw/AdvancedNetherite`](https://github.com/Autovw/AdvancedNetherite) | [`community-love-forall/AdvancedNetherite`](https://github.com/community-love-forall/AdvancedNetherite) | [PR #93](https://github.com/Autovw/AdvancedNetherite/pull/93) | 🟡 审核中 | 修复 Issue #89（MC 26.4.1 Fabric）：`ModLootTableModifiers` 改用防御性 `Optional` 查询 `ITEM`/`BLOCK`/`ENCHANTMENT` 注册表、全部 9 个 `drops_additional_*` 物品标签与 `minecraft:silk_touch`，在第三方模组破坏数据包标签加载时记录警告并安全跳过额外掉落池而非抛 `IllegalStateException` 中断建档 | JDK 25 全三端构建 + `--strict-validation` datagen + **实机 MC 26.4.1 + Fabric Loader 0.20.1 专用服**双启动（去标签 16 警告 0 崩溃 / 完整包 0 警告）全通过 |
+| 4 | [`contariaa/seedqueue`](https://github.com/contariaa/seedqueue) | [`community-love-forall/seedqueue`](https://github.com/community-love-forall/seedqueue) | [PR #112](https://github.com/contariaa/seedqueue/pull/112) | 🟡 审核中 | 修复 Issue #26（MC 1.16.1 Fabric 速通生态）：`MinecraftClientMixin#useSeedQueueExecutorForCreatingResourcesInQueue2` 将传给 `ServerResourceManager#reload` 的 `applyExecutor` 用原版串行邮箱 `TaskExecutor.create(SEEDQUEUE_EXECUTOR, ...)::send` 包装，彻底消除多线程并发删除 `ResourceReloader#waitingListeners` 非线程安全 `HashSet` 导致的永久死锁 | JDK 21 `build` + 重映射 `javap` 审计 + 实机 MC 1.16.1 **10,000** 次 `ResourceReloader` 与 **50** 次真实 `ServerResourceManager.reload` 切池压测 **0 死锁**（基线第 70/115 轮稳定死锁） |
+| 5 | [`decce6/Ixeris`](https://github.com/decce6/Ixeris) | [`community-love-forall/Ixeris`](https://github.com/community-love-forall/Ixeris) | [PR #164](https://github.com/decce6/Ixeris/pull/164) | 🟡 审核中 | 修复 Issue #160（MC 26.3/26.4 Fabric/NeoForge/Forge SDL3 原生内存 UAF）：在 `SDLEventsMixin`/`SDLEventsTransformer` 拦截 `SDL_FlushEvent` 与 `SDL_FlushEvents` 经 `MainThreadDispatcher.runNow` 同步清空 `SdlEventQueue` 并释放被丢弃文本/拖放原生字符串缓冲，新增 `SDLEventHandlerMixin` 在进入 `Minecraft.execute` 前提前拷贝 `motion`/`wheel` 原生坐标与窗口句柄，彻底根治退档 `EXCEPTION_ACCESS_VIOLATION` 崩溃 | JDK 25 全 Stonecutter 目标构建 + 真实 `SDL3.dll`/Sponge Mixin/`DebugAllocator=true` 500 轮并发压测与 MC 26.3/26.4 退档验证 **0 泄露/0 悬垂指针** |
+| 6 | [`mc-wiki/minecraft-mod-heywiki`](https://github.com/mc-wiki/minecraft-mod-heywiki) | [`community-love-forall/minecraft-mod-heywiki`](https://github.com/community-love-forall/minecraft-mod-heywiki) | [PR #120](https://github.com/mc-wiki/minecraft-mod-heywiki/pull/120) | 🟡 审核中 | 修复 Issue #102（MC 26.4 Fabric/NeoForge，**第 250 个 PR 里程碑**）：`PauseScreenMixin` 改于 `lambda$createPauseMenu$0` 入口取消 `CallbackGameMenuScreen` 后续 `mouseHandler.grabMouse()`（保留原版暂停菜单零干扰），避免刚恢复的 `InventoryScreen` 被强制 `setScreen(null)` 静默丢弃漏发 `ServerboundContainerClosePacket` 导致 2×2 合成格物品滞留服务端，同步完善 `CallbackGameMenuScreen` 单人音效恢复与死亡界面保护 | JDK 25 双端 `build` + ASM 真实字节码织入双端验证 **7/7** 全通过（基线 4/7 失败精确复现 2×2 合成格滞留） |
+| 7 | [`way2muchnoise/BetterAdvancements`](https://github.com/way2muchnoise/BetterAdvancements) | [`community-love-forall/BetterAdvancements`](https://github.com/community-love-forall/BetterAdvancements) | [PR #272](https://github.com/way2muchnoise/BetterAdvancements/pull/272) | 🟡 审核中 | 修复 Issue #265（MC 26.4.1 全四端 8 模块）：修正 `BetterAdvancementsScreen#mouseClicked` 误传 `internalHeight - top - BOTTOM` 双重扣除居中偏移改为 `width, height`，并为 `BetterAdvancementTabType#getMax` 增加非负钳制及全部零容量除零/取模防护与分页复位，根治 `uiScaling < 100` 点击进度界面 `ArithmeticException: / by zero` 崩溃与侧边标签命中偏移 | JDK 25 全 8 子项目 `clean build` 通过 + 编译 `Common` 类与 MC 26.4.1 实测 **13/13** 全通过（基线 12/13 失败逐帧复现 `/ by zero`） |
 
 ### Batch 43（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
 
