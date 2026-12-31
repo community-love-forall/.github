@@ -13,14 +13,36 @@
 
 ### 战果速览（截至 2027-01-01）
 
-- **累计提交正式 PR**：**170 个**（Batch 1–32）
+- **累计提交正式 PR**：**182 个**（Batch 1–34）
 - **✅ 已直接合并（Merged）**：**35 个**（覆盖 `Legacy-Connector`、`TIS-3D`、`createaddition`、`Machinera`、`MapSyncer`、`oreganized`、`reterraforged`、`NuclearCraft-Neoteric`、`RenderPulse`、`GregTech6`、`Create-Give-Me-FPS` 等社区项目）
 - **🤝 已被维护者采纳 / 手动修复致谢**：**4 个**（`bits-n-tracks-ce`、`FancyToasts`、`ForceCraft`、`folkways`）
-- **🟡 审核中**：**115 个**（含 Batch 32 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
+- **🟡 审核中**：**127 个**（含 Batch 33–34 新提交 12 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
 
 ---
 
-## Minecraft 社区开源贡献记录（累计 170 个正式 PR｜已合并 35 · 已采纳 4）
+## Minecraft 社区开源贡献记录（累计 182 个正式 PR｜已合并 35 · 已采纳 4）
+
+### Batch 34（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 状态 | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|---|
+| 1 | [`kube-mods/kubejs`](https://github.com/kube-mods/kubejs) | [`community-love-forall/kubejs`](https://github.com/community-love-forall/kubejs) | [PR #1220](https://github.com/kube-mods/kubejs/pull/1220) | 🟡 审核中 | 修复 Issue #1216（MC 26.1.2）：`NotificationToast#extractRenderState` 文本绘制色值从 24 位 RGB `0xFFFFFF`（Alpha=0 被 `GuiGraphicsExtractor#text` 静默跳过）修正为 32 位 ARGB `0xFFFFFFFF`，恢复通知弹窗文字渲染 | JDK 25 `build` + `javap` + MC 26.1.2 渲染状态验证全通过 |
+| 2 | [`uskyblock/uSkyBlock`](https://github.com/uskyblock/uSkyBlock) | [`community-love-forall/uSkyBlock`](https://github.com/community-love-forall/uSkyBlock) | [PR #301](https://github.com/uskyblock/uSkyBlock/pull/301) | 🟡 审核中 | 修复 Issue #214（Paper 26.1+）：`WorldManager` 新增兼容经典目录与 Paper 26.1+ `dimensions/` 布局的 `worldExistsOnDisk` 检测，消除首次创建虚空空岛世界时对空气出生点误报 `unsafe spawn` 警告 | JDK 25 全量测试（**526/526**）+ `javadoc` + `paperTest` 全通过 |
+| 3 | [`Strokkur424/StrokkCommands`](https://github.com/Strokkur424/StrokkCommands) | [`community-love-forall/StrokkCommands`](https://github.com/community-love-forall/StrokkCommands) | [PR #65](https://github.com/Strokkur424/StrokkCommands/pull/65) | 🟡 审核中 | 修复 Issue #59（注解处理器）：新增 `ElementResolutionValidator` 并在 `StrokkCommandsProcessor` 中安全延后/跳过未解析 `ErrorType` 注解元素，消除缺失导入时 `source-map` 强转 `(PackageElement)` 抛 `ClassCastException`（附编译器测试） | JDK 25 64/64 Gradle 任务 + **22/22** 编译器测试 + Checkstyle/Spotless 全通过 |
+| 4 | [`sskaffy/Realistic-Water`](https://github.com/sskaffy/Realistic-Water) | [`community-love-forall/Realistic-Water`](https://github.com/community-love-forall/Realistic-Water) | [PR #124](https://github.com/sskaffy/Realistic-Water/pull/124) | 🟡 审核中 | 修复 Issue #108（MC 26.3 Vulkan）：修复 `WaterWorld` 空区域/OOM 路径跳过 `Vk.endFrame()` 导致延迟队列永久钉死显存、以及 `Vk`/`VkBuf`/`WaterRegion`/`IceCrystalRenderer`/`OctreeSolver` 显存泄露与重分配尖峰 | JDK 25 编译 + 6,000 帧压测（**12,397/12,397** 显存缓冲全回收、峰值 1.02×、0 UAF） |
+| 5 | [`P3pp3rF1y/SophisticatedStorage`](https://github.com/P3pp3rF1y/SophisticatedStorage) | [`community-love-forall/SophisticatedStorage`](https://github.com/community-love-forall/SophisticatedStorage) | [PR #991](https://github.com/P3pp3rF1y/SophisticatedStorage/pull/991) | 🟡 审核中 | 修复 Issue #990（MC 26.3）：`StorageLinkedStorageVirtualCarrier` 及关联储罐载体改用 `RegistryOps` 替代裸 `NbtOps.INSTANCE` 编解码 `RenderData`，修复附魔过滤升级插拔时 `STORED_ENCHANTMENTS` 序列化崩溃 | JDK 25 `spotlessCheck` + **1,914/1,914** 全量单测通过 |
+| 6 | [`Team-EnderIO/EnderIO`](https://github.com/Team-EnderIO/EnderIO) | [`community-love-forall/EnderIO`](https://github.com/community-love-forall/EnderIO) | [PR #1542](https://github.com/Team-EnderIO/EnderIO/pull/1542) | 🟡 审核中 | 修复 Issue #1538（MC 26.x）：`ConduitBundleBlockEntity` 改用显式 `createdConduits` 追踪替代脆弱的 `conduits.size() != 1` 启发式，修复纯伪装块插入 ME/RS 导管不触发 `onCreated` 导致入网失败与存档 NPE，同步加固 `MEConduitNodeData` 与 `ValueIOSerializableHolderCodec`（附 15 条新单测） | JDK 25 全量单测（**177/177**）+ 实机 `runGameTestServer`（**67/67** GameTest 全通过） |
+
+### Batch 33（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 状态 | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|---|
+| 1 | [`iron431/irons-artifice`](https://github.com/iron431/irons-artifice) | [`community-love-forall/irons-artifice`](https://github.com/community-love-forall/irons-artifice) | [PR #67](https://github.com/iron431/irons-artifice/pull/67) | 🟡 审核中 | 修复 Issue #66（NeoForge）：调整 `Utils#canHarm` 顺序优先尊重 `Player#canHarmPlayer` 计分板队伍友伤与 PvP 规则，修复同队开启友伤时子弹与魂火币无法伤害队友 | JDK 21 构建 + **110/110** 真实 NeoForge GameTest 全通过 |
+| 2 | [`kennytv/Maintenance`](https://github.com/kennytv/Maintenance) | [`community-love-forall/Maintenance`](https://github.com/community-love-forall/Maintenance) | [PR #223](https://github.com/kennytv/Maintenance/pull/223) | 🟡 审核中 | 修复 Issue #156（Velocity）：`ProxyPingListener` 对 forced-host 仅依据主目标服务器判定维护状态而非遍历整个回退列表，避免共享回退大厅维护时误将正常子服标为维护中 | JDK 21 全 8 子模块编译 + **16/16** JUnit 5 全通过 |
+| 3 | [`AppliedEnergistics/Applied-Energistics-2`](https://github.com/AppliedEnergistics/Applied-Energistics-2) | [`community-love-forall/Applied-Energistics-2`](https://github.com/community-love-forall/Applied-Energistics-2) | [PR #9166](https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9166) | 🟡 审核中 | 修复 Issue #9113（AE2）：`BasicCellInventory#loadCellItems` 改用饱和加法合并因组件变动反序列化撞车的重复 `AEKey` 并重算类型数/字节数，彻底防止存储元件加载静默吞物品与字节统计失真 | JDK 21/25 `spotlessCheck` + **124/124** 定向单测全通过 |
+| 4 | [`EternalCodeTeam/EternalCore`](https://github.com/EternalCodeTeam/EternalCore) | [`community-love-forall/EternalCore`](https://github.com/community-love-forall/EternalCore) | [PR #1491](https://github.com/EternalCodeTeam/EternalCore/pull/1491) | 🟡 审核中 | 修复 Issue #1450（Paper/Purpur 26.2）：切换 `triumph-gui-paper` 与 `PaperItemBuilder` 并在 `PomXmlScanner` 传递排除项，消除 Adventure 5 环境下 `ComponentFlattener#toBuilder` 字节码链接崩溃 | JDK 25 **46/46** 测试 + 996 个编译类 `javap` 字节码审计全通过 |
+| 5 | [`Dwinovo/minecraft-numen`](https://github.com/Dwinovo/minecraft-numen) | [`community-love-forall/minecraft-numen`](https://github.com/community-love-forall/minecraft-numen) | [PR #276](https://github.com/Dwinovo/minecraft-numen/pull/276) | 🟡 审核中 | 修复 Issue #275（Fabric+NeoForge 中文社区）：新增跨回合 `UnreachableFoes` 冷却机制并在 `MobDefenseChain` 对不可达敌怪让出反射槽，消除隔墙/掉坑无限重搜 A* 死循环并允许大模型及时脱困 | Fabric+NeoForge 双端编译 + **16** 单测 + **28/28** NeoForge `CombatGameTests` 全通过 |
+| 6 | [`Polyfrost/Keyframe`](https://github.com/Polyfrost/Keyframe) | [`community-love-forall/Keyframe`](https://github.com/Polyfrost/Keyframe) | [PR #133](https://github.com/Polyfrost/Keyframe/pull/133) | 🟡 审核中 | 修复 Issue #131（Stonecutter 7 版本 `1.8.9`–`26.4`）：支持覆盖重复计分板目标/队伍并加固回放 `onPacketError`/`channelRead0` 保持连接与 `channel.isOpen` 防护，根治 FastBoard 等重复目标包导致回放中断崩溃 | JDK 25 全 7 个 Stonecutter 目标编译 + `MixinTest` + `detekt` 全通过 |
 
 ### Batch 32（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
 
