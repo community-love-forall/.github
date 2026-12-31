@@ -13,14 +13,26 @@
 
 ### 战果速览（截至 2027-01-01）
 
-- **累计提交正式 PR**：**202 个**（Batch 1–37）
+- **累计提交正式 PR**：**209 个**（Batch 1–38）
 - **✅ 已直接合并（Merged）**：**35 个**（覆盖 `Legacy-Connector`、`TIS-3D`、`createaddition`、`Machinera`、`MapSyncer`、`oreganized`、`reterraforged`、`NuclearCraft-Neoteric`、`RenderPulse`、`GregTech6`、`Create-Give-Me-FPS` 等社区项目）
 - **🤝 已被维护者采纳 / 手动修复致谢**：**4 个**（`bits-n-tracks-ce`、`FancyToasts`、`ForceCraft`、`folkways`）
-- **🟡 审核中**：**147 个**（含 Batch 37 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
+- **🟡 审核中**：**154 个**（含 Batch 38 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
 
 ---
 
-## Minecraft 社区开源贡献记录（累计 202 个正式 PR｜已合并 35 · 已采纳 4）
+## Minecraft 社区开源贡献记录（累计 209 个正式 PR｜已合并 35 · 已采纳 4）
+
+### Batch 38（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 状态 | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|---|
+| 1 | [`MaxenceDC/sparsestructures`](https://github.com/MaxenceDC/sparsestructures) | [`community-love-forall/sparsestructures`](https://github.com/community-love-forall/sparsestructures) | [PR #73](https://github.com/MaxenceDC/sparsestructures/pull/73) | 🟡 审核中 | 修复 Issue #69（MC 26.4.1 Fabric/NeoForge）：将 `StructureSetsSet.structureSets` 底层集合由非线程安全 `TreeSet` 替换为 `ConcurrentSkipListSet`（保持 `SortedSet` 字段签名与字典序不变），根治多线程并发注册表加载导致红黑树死循环卡服、NPE 或静默丢结构集 | JDK 25 全三端 `build` + 16 线程 17.6 万次并发写与百万次并发遍历压测（全 3 端 JAR **0 异常/0 丢失**） |
+| 2 | [`granny/Pl3xMap`](https://github.com/granny/Pl3xMap) | [`community-love-forall/Pl3xMap`](https://github.com/community-love-forall/Pl3xMap) | [PR #188](https://github.com/granny/Pl3xMap/pull/188) | 🟡 审核中 | 修复 Issue #138（Folia/Paper/Spigot/Fabric）：为 `BukkitPlayer`/`FabricPlayer` 引入归属线程刷新的不可变 `Snapshot` 快照（隔离 `FoliaScheduler` 保持 Spigot 零依赖冲突，Folia 走 `EntityScheduler` 按实体刷新与离区清理，同步改由 `PlayerRegistry` 快照查询世界玩家），根治异步读取 `getArmorPoints` 踩踏 `AttributeMap`/`ReferenceOpenHashSet` 崩服 | JDK 25 全模块 `build` + Spigot 字节码隔离校验 + Folia/非 Folia/Fabric 三套多线程压测（**177 万+** 并发读取 **0 异常/0 跨线程访问**） |
+| 3 | [`tomalbrc/filament`](https://github.com/tomalbrc/filament) | [`community-love-forall/filament`](https://github.com/community-love-forall/filament) | [PR #57](https://github.com/tomalbrc/filament/pull/57) | 🟡 审核中 | 修复 Issue #56（MC 26.3 Fabric）：修正 `BiomeModifications.addAll` 反转的 `isJsonPrimitive()` 条件（此前静默跳过全部合法生物群系修改且放行非原始 `"type"` 导致崩服），并加固 `Templates` 与 `FilamentSynchronousResourceReloadListener` 空键/非法类型/`JsonParseException`/流复位防护 | JDK 25 `build` + 真实 MC 26.3 `MappedRegistry` 与样例数据包 **13/13** 端到端校验全通过 |
+| 4 | [`MrCrayfish/MrCrayfishFurnitureMod-Refurbished`](https://github.com/MrCrayfish/MrCrayfishFurnitureMod-Refurbished) | [`community-love-forall/MrCrayfishFurnitureMod-Refurbished`](https://github.com/community-love-forall/MrCrayfishFurnitureMod-Refurbished) | [PR #226](https://github.com/MrCrayfish/MrCrayfishFurnitureMod-Refurbished/pull/226) | 🟡 审核中 | 修复 Issue #215（MC 26.4.1 Fabric/NeoForge）：为 `CreativeFilters` 的 `scrollUpButton`/`scrollDownButton` 补齐空值防护与 `@Nullable` 标注，并将 `CLOSED` 置空移出分类循环，根治 `INIT` 前或 `CLOSED` 后切换标签/滚轮触发 NPE 崩溃 | JDK 25 全三端 `build` + MC 26.4.1 运行时 **9/9** 回归校验全通过（基线复现全部 3 处 NPE） |
+| 5 | [`mezz/JustEnoughItems`](https://github.com/mezz/JustEnoughItems) | [`community-love-forall/JustEnoughItems`](https://github.com/community-love-forall/JustEnoughItems) | [PR #4678](https://github.com/mezz/JustEnoughItems/pull/4678) | 🟡 审核中 | 修复 Issue #4641（MC 26.4 Fabric/NeoForge）：新增 `CookingFuelRegistryData` 与 `PacketSyncCookingFuelRegistries`，在数据包同步阶段向 JEI 客户端同步自定义 `ContextIntProvider`/`ContextFloatProvider` 及传递引用的 `Predicate`（兼容无 JEI 服务端回退与 `/reload`，附单测与双端 GameTest） | JDK 25 `spotlessCheck` + 6 项 `checkApiCompatibility` + 全模块单测 + Fabric **7/7** & NeoForge **139/139** 实机 GameTest 全通过 |
+| 6 | [`MartinSVK12/retrostorage`](https://github.com/MartinSVK12/retrostorage) | [`community-love-forall/retrostorage`](https://github.com/community-love-forall/retrostorage) | [PR #38](https://github.com/MartinSVK12/retrostorage/pull/38) | 🟡 审核中 | 修复 Issue #36（BTA v8.0.1）：限制 `RetroStorage.findMatchingRecipe` 与编码/NBT 读档仅接纳具非空输出的有序/无序配方，过滤 `RecipeEntryDyeing` 等动态配方，并加固 `NetworkCraftable`/`CraftingCalculator`/红石发射器与请求终端发包空输出防护，根治灯具染色配方导致打开请求终端 NPE 崩溃 | JDK 17 `compileJava jar` + 真实 BTA v8.0.1 类库逐帧复现原崩溃并通过 **15/15** 回归校验 |
+| 7 | [`fixdol/Mekanism-Elements`](https://github.com/fixdol/Mekanism-Elements) | [`community-love-forall/Mekanism-Elements`](https://github.com/community-love-forall/Mekanism-Elements) | [PR #27](https://github.com/fixdol/Mekanism-Elements/pull/27) | 🟡 审核中 | 修复 Issue #26（1.21.1 NeoForge）：将 3 个机器方块实体中已于 Mekanism `10.7.20` 移除的 `TileComponentEjector#setCanTankEject` 迁移至 `setCanFluidTankEject`/`setCanChemicalTankEject`，并更新构建版本与模组依赖范围 `[10.7.20,)`，消除双端 `NoSuchMethodError` 崩服 | JDK 21 `build` + 整包 **199** 个类字节码审计（0 残留旧调用）+ 真实 `TileComponentEjector` Lambda 实测全通过 |
 
 ### Batch 37（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
 
