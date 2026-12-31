@@ -13,14 +13,26 @@
 
 ### 战果速览（截至 2027-01-01）
 
-- **累计提交正式 PR**：**223 个**（Batch 1–40）
+- **累计提交正式 PR**：**230 个**（Batch 1–41）
 - **✅ 已直接合并（Merged）**：**35 个**（覆盖 `Legacy-Connector`、`TIS-3D`、`createaddition`、`Machinera`、`MapSyncer`、`oreganized`、`reterraforged`、`NuclearCraft-Neoteric`、`RenderPulse`、`GregTech6`、`Create-Give-Me-FPS` 等社区项目）
 - **🤝 已被维护者采纳 / 手动修复致谢**：**4 个**（`bits-n-tracks-ce`、`FancyToasts`、`ForceCraft`、`folkways`）
-- **🟡 审核中**：**168 个**（含 Batch 40 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
+- **🟡 审核中**：**175 个**（含 Batch 41 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
 
 ---
 
-## Minecraft 社区开源贡献记录（累计 223 个正式 PR｜已合并 35 · 已采纳 4）
+## Minecraft 社区开源贡献记录（累计 230 个正式 PR｜已合并 35 · 已采纳 4）
+
+### Batch 41（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 状态 | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|---|
+| 1 | [`NEZNAMY/TAB`](https://github.com/NEZNAMY/TAB) | [`community-love-forall/TAB`](https://github.com/community-love-forall/TAB) | [PR #1756](https://github.com/NEZNAMY/TAB/pull/1756) | 🟡 审核中 | 修复 Issue #1752（Bukkit 1.7–26.2 全 20 个 NMS/Paper、BungeeCord、Velocity、Fabric、NeoForge、Forge）：为 `TabTranslatableComponent` 补齐 `fallback` 与 `arguments`，在 `AdventureHook`（经隔离 `AdventureTranslatableHook` 兼容旧版 Adventure）、全平台转换器与 Velocity `MiniPlaceholdersHook` 完整保留 MiniMessage 翻译参数与回退文本（附 9 条单测） | JDK 21/25 全 **28** 个 Gradle 模块构建通过 + **9/9** JUnit 5 单测 + NMS 26.2/Bungee JSON/Velocity 端到端验证全通过 |
+| 2 | [`Conflux-Union/conflux-map`](https://github.com/Conflux-Union/conflux-map) | [`community-love-forall/conflux-map`](https://github.com/community-love-forall/conflux-map) | [PR #357](https://github.com/Conflux-Union/conflux-map/pull/357) | 🟡 审核中 | 修复 Issue #353（MC 1.17.1–26.3 全 14 版本中文社区）：新增平台无关 `PortalChunkScanner` 提取跨区块传送门片段三维包围盒与朝向（向后兼容 v1 JSON），在 `PortalRegistry#icons` 中以带缓存 O(N) 四邻域聚类合并跨 2/3/4 区块传送门为单一居中图标，同时保持普通区块零分配与完整区块高亮 | JDK 21/25 全 **14** 个 MC 版本预处理器与编译全绿 + `common` 39 项 + `1.17.1` 840 项 + `26.3` 846 项（共 **1,725/1,725**）单测全通过 |
+| 3 | [`TerraformersMC/ModMenu`](https://github.com/TerraformersMC/ModMenu) | [`community-love-forall/ModMenu`](https://github.com/community-love-forall/ModMenu) | [PR #1174](https://github.com/TerraformersMC/ModMenu/pull/1174) | 🟡 审核中 | 修复 Issue #894（MC 26.3 Fabric）：`FabricDummyParentMod#getIcon` 在自定义图标（如伪装 `.png` 的 WebP、损坏/非正方形或缺失图标）加载失败时记录一次警告并安全回退至默认父模组图标（对齐 `FabricMod`），同步加固 `FabricIconHandler#createIcon` 空消息异常与 `NativeImage` 泄露防护 | JDK 25 `build` + 实机 MC 26.3 `NativeImage`/LWJGL STB/Fabric Loader **10/10** 场景全通过（基线逐字复现原 NPE 崩溃） |
+| 4 | [`mortuusars/Exposure`](https://github.com/mortuusars/Exposure) | [`community-love-forall/Exposure`](https://github.com/community-love-forall/Exposure) | [PR #301](https://github.com/mortuusars/Exposure/pull/301) | 🟡 审核中 | 修复 Issue #294（1.21.1 Fabric/NeoForge）：`FilmItem#hasFrameAt` 补齐 `index >= 0` 下界检查、`LightroomBlockEntity#setSelectedFrameIndex` 钳制索引范围、`LightroomMenu#clickMenuButton` 双端同步当前帧并在 `LightroomScreen#changeFrame` 校验有效目标帧，根治快捷切换上一帧触发 `IndexOutOfBoundsException: -1` 崩溃 | JDK 21 三端 `compileJava` + **35/35** JUnit 5 单测全绿（含新增 `FilmItemTests` 与基线复现验证） |
+| 5 | [`badasintended/wthit`](https://github.com/badasintended/wthit) | [`community-love-forall/wthit`](https://github.com/community-love-forall/wthit) | [PR #386](https://github.com/badasintended/wthit/pull/386) | 🟡 审核中 | 修复 Issue #385（MC 26.3/26.4 Fabric/NeoForge）：为 `MixinService#onLanguageReloaded` 补齐 `PluginLoader.INSTANCE.initialized` 守卫、在 `PluginLoader#loadPlugins` 重载期间置位未初始化并同步加固 `PluginConfig#write` 未加载写保护，根治 NeoForge 启动早期 `Language.inject()` 将 `waila_plugins.json5` 清空为 `{}` 导致重启配置复位 | JDK 25 全四模块 `build :test :validateTranslation` + **4** 组跨进程新 JVM 重启持久化验证全通过 |
+| 6 | [`Archy-X/AuraSkills`](https://github.com/Archy-X/AuraSkills) | [`community-love-forall/AuraSkills`](https://github.com/community-love-forall/AuraSkills) | [PR #512](https://github.com/Archy-X/AuraSkills/pull/512) | 🟡 审核中 | 修复 Issue #428（Paper/Spigot/Folia）：新增线程安全预编译 `BossBarTemplate` 缓存替代每次挖掘经验更新都执行全量 MiniMessage 反序列化与传统色码扫描，仅格式化当前模板实际用到的占位符并保留渐变/彩虹/PAPI/特殊字符自动回退语义，同时在 `loadOptions` 自动失效重建 | JDK 21 全模块构建 + Checkstyle **0 违规** + **48/48** 单元/MockBukkit 测试通过 + 10 万次压测内存分配降 **88.6%（8.8×）**、提速 **7.9×** |
+| 7 | [`meza/SoundsBeGone`](https://github.com/meza/SoundsBeGone) | [`community-love-forall/SoundsBeGone`](https://github.com/community-love-forall/SoundsBeGone) | [PR #187](https://github.com/meza/SoundsBeGone/pull/187) | 🟡 审核中 | 修复 Issue #165（Stonecutter 1.21–26.4 全 20 目标）：为 NeoForge `@Mod` 入口补充 `dist = Dist.CLIENT`，并为全版本分支下的 `GameModEvents` 与 `ClientModEvents` 两个 `@EventBusSubscriber` 补充 `value = Dist.CLIENT`，根治专用服启停加载客户端类抛 `ExceptionInInitializerError` 崩溃 | JDK 21/25 全 **20** 个 Stonecutter 目标 `build` 全绿 + `javap -v` 与 ASM FML 专用服模拟全 20 JAR **0** 客户端类加载验证通过 |
 
 ### Batch 40（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
 
