@@ -13,14 +13,26 @@
 
 ### 战果速览（截至 2027-01-01）
 
-- **累计提交正式 PR**：**237 个**（Batch 1–42）
+- **累计提交正式 PR**：**244 个**（Batch 1–43）
 - **✅ 已直接合并（Merged）**：**35 个**（覆盖 `Legacy-Connector`、`TIS-3D`、`createaddition`、`Machinera`、`MapSyncer`、`oreganized`、`reterraforged`、`NuclearCraft-Neoteric`、`RenderPulse`、`GregTech6`、`Create-Give-Me-FPS` 等社区项目）
 - **🤝 已被维护者采纳 / 手动修复致谢**：**4 个**（`bits-n-tracks-ce`、`FancyToasts`、`ForceCraft`、`folkways`）
-- **🟡 审核中**：**182 个**（含 Batch 42 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
+- **🟡 审核中**：**189 个**（含 Batch 43 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
 
 ---
 
-## Minecraft 社区开源贡献记录（累计 237 个正式 PR｜已合并 35 · 已采纳 4）
+## Minecraft 社区开源贡献记录（累计 244 个正式 PR｜已合并 35 · 已采纳 4）
+
+### Batch 43（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 状态 | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|---|
+| 1 | [`jwkerr/Quarters`](https://github.com/jwkerr/Quarters) | [`community-love-forall/Quarters`](https://github.com/community-love-forall/Quarters) | [PR #80](https://github.com/jwkerr/Quarters/pull/80) | 🟡 审核中 | 修复 Issue #78（Paper/Spigot）：将 `Bundle_fr.properties` 与 `Bundle_nl.properties` 由 ISO-8859-1 无损重编码为 UTF-8，彻底消除 Adventure `UTF8ResourceBundleControl` 读取法语/荷兰语重音字符乱码 | JDK 21 `clean build` + 真实 Adventure 4.26.1 `UTF8ResourceBundleControl` 全部 **267/267** 键校验通过 |
+| 2 | [`artificial-720/AutoServer`](https://github.com/artificial-720/AutoServer) | [`community-love-forall/AutoServer`](https://github.com/community-love-forall/AutoServer) | [PR #48](https://github.com/artificial-720/AutoServer/pull/48) | 🟡 审核中 | 修复 Issue #46（Velocity/BungeeCord）：`/autoserver reload` 重载时同步取消/重建定时关服、`rateLimiter` 与 `maintenanceTask`，校验停止参数并将重试上限封顶为 3 次，修复 `RemoteStartable#stop()` NPE 并加固 `Configuration`（附 22 条单测） | JDK 21 全 4 模块构建 + **22/22** JUnit 5 单测全绿 |
+| 3 | [`maxuser0/minescript`](https://github.com/maxuser0/minescript) | [`community-love-forall/minescript`](https://github.com/community-love-forall/minescript) | [PR #90](https://github.com/maxuser0/minescript/pull/90) | 🟡 审核中 | 修复 Issue #89（MC 26.4 Fabric/NeoForge）：在 `ChatComponentMixin` 补齐对 `ChatComponent#addServerSystemMessage` 的注入，恢复服务端系统聊天消息监听（附 3 条单测与真实 Mixin 运行时测试） | JDK 25 `common`/`fabric`/`neoforge` 全构建 + **3/3** JUnit 5 + 真实 `mixin-0.8.5` 运行时校验全通过 |
+| 4 | [`pcal43/mc-fastback`](https://github.com/pcal43/mc-fastback) | [`community-love-forall/mc-fastback`](https://github.com/community-love-forall/mc-fastback) | [PR #436](https://github.com/pcal43/mc-fastback/pull/436) | 🟡 审核中 | 修复 Issue #326（MC 26.4.1 Fabric/NeoForge）：为 `EnvironmentUtils` 新增线程安全双检缓存以单次探测已安装的 `git`/`git-lfs` 版本（未安装不缓存以支持中途安装），非详细模式缺少 `git` 时跳过 `git-lfs` 探测并补齐空输出越界防护（附 5 条单测） | JDK 25 `ciBuild build` 全三端通过 + **22/22** JUnit 5 单测全绿（含真实进程缓存校验） |
+| 5 | [`qixils/NeoForgeAP`](https://github.com/qixils/NeoForgeAP) | [`community-love-forall/NeoForgeAP`](https://github.com/community-love-forall/NeoForgeAP) | [PR #26](https://github.com/qixils/NeoForgeAP/pull/26) | 🟡 审核中 | 修复 Issue #21（MC 26.4 NeoForge）：将 `onMC35.onBounced` 刷怪逻辑派发至服务端主线程 `server.execute(...)` 并在在线玩家列表为空时安全返回，彻底修复空服调用 `ThreadLocalRandom.nextInt(0)` 抛 `IllegalArgumentException` 与跨线程玩家离服 TOCTOU 竞态 | JDK 25 `build` 通过 + 实机 MC 26.4 注册表与编译 `onMC35.class` **5/5** 场景（含 TOCTOU 断连）全通过 |
+| 6 | [`Crazy-Crew/CrazyCrates`](https://github.com/Crazy-Crew/CrazyCrates) | [`community-love-forall/CrazyCrates`](https://github.com/community-love-forall/CrazyCrates) | [PR #952](https://github.com/Crazy-Crew/CrazyCrates/pull/952) | 🟡 审核中 | 修复 Issue #950（Paper）：`Crate#getPrize` 改为按过滤后的有效正权重奖品实时求和（不再用整箱 `this.sum` 导致尾部稀有奖品掉率暴涨百倍），无有效奖品时安全返回 `null` 消除 `ArrayIndexOutOfBoundsException`，同步维护 `setPrize`/`purge` 权重总和与零除防护 | JDK 25 全模块 `build shadowJar` + 编译 `Crate.class` **50 万/20 万次** 蒙特卡洛（尾奖 6.01%→0.051%）及全 12 箱型边界全通过 |
+| 7 | [`necro50n3/cobblemon-raiddens`](https://github.com/necro50n3/cobblemon-raiddens) | [`community-love-forall/cobblemon-raiddens`](https://github.com/community-love-forall/cobblemon-raiddens) | [PR #76](https://github.com/necro50n3/cobblemon-raiddens/pull/76) | 🟡 审核中 | 修复 Issue #69（1.21.1 Cobblemon）：`PokemonBattleMixin` 拦截已结束团体战重复 `stop()`、用 MixinExtras `@WrapOperation` 捕获 Showdown `PolyglotException` 防止跳过 `end()` 崩服并在 `checkFleeInject` 清理跨阶段孤立战斗；`CobblemonRaidDens` 撤除 `BATTLE_FLED` 重入拆解改于 `BATTLE_ENDED` 按 `getFled()` 与 `getActors()` 回退清理；`RaidInstance` 防止已结束 `RAID` 战二次拆解 | JDK 21 `:common` 构建 + 真实 GraalVM JS 22.3.0 / Cobblemon 1.8.4 / MixinExtras ASM 与运行时全套校验全通过 |
 
 ### Batch 42（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
 
