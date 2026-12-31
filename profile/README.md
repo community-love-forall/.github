@@ -13,14 +13,26 @@
 
 ### 战果速览（截至 2027-01-01）
 
-- **累计提交正式 PR**：**216 个**（Batch 1–39）
+- **累计提交正式 PR**：**223 个**（Batch 1–40）
 - **✅ 已直接合并（Merged）**：**35 个**（覆盖 `Legacy-Connector`、`TIS-3D`、`createaddition`、`Machinera`、`MapSyncer`、`oreganized`、`reterraforged`、`NuclearCraft-Neoteric`、`RenderPulse`、`GregTech6`、`Create-Give-Me-FPS` 等社区项目）
 - **🤝 已被维护者采纳 / 手动修复致谢**：**4 个**（`bits-n-tracks-ce`、`FancyToasts`、`ForceCraft`、`folkways`）
-- **🟡 审核中**：**161 个**（含 Batch 39 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
+- **🟡 审核中**：**168 个**（含 Batch 40 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
 
 ---
 
-## Minecraft 社区开源贡献记录（累计 216 个正式 PR｜已合并 35 · 已采纳 4）
+## Minecraft 社区开源贡献记录（累计 223 个正式 PR｜已合并 35 · 已采纳 4）
+
+### Batch 40（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 状态 | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|---|
+| 1 | [`Warfactory-Official/ntm-next`](https://github.com/Warfactory-Official/ntm-next) | [`community-love-forall/ntm-next`](https://github.com/community-love-forall/ntm-next) | [PR #203](https://github.com/Warfactory-Official/ntm-next/pull/203) | 🟡 审核中 | 修复 Issue #201（MC 26.3 Fabric/NeoForge）：`TorexGpuSimulation#writeSinTable` 在 Lithium 置空 `Mth.SIN` 数组时回退至 `Mth.sin((i + 0.5D) / SIN_SCALE)`，消除与 Lithium 联用时核爆特效渲染 NPE 崩溃 | JDK 25 Fabric/NeoForge 构建 + 真实 Lithium `CompactSineLUT` & LWJGL `MemoryUtil` 全部 **65,536** 浮点位一致验证通过 |
+| 2 | [`SnailPerson/create-oxidised`](https://github.com/SnailPerson/create-oxidised) | [`community-love-forall/create-oxidised`](https://github.com/community-love-forall/create-oxidised) | [PR #5](https://github.com/SnailPerson/create-oxidised/pull/5) | 🟡 审核中 | 修复 Issue #3（1.21.1 NeoForge & 1.20.1 Forge）：客户端构造期显式注册 `OxidizedPartialModels` 并在 `common` 补齐空烘焙模型回退，修复氧化铜风车轴承/部件缺失模型崩溃（并透明注明与 PR #4 范围关系） | JDK 21 & JDK 17 双端构建 + **21/21** JAR 资源与 56 种方块状态校验 + 专用服 `javap` 隔离审计全通过 |
+| 3 | [`Globox1997/DungeonZ`](https://github.com/Globox1997/DungeonZ) | [`community-love-forall/DungeonZ`](https://github.com/community-love-forall/DungeonZ) | [PR #64](https://github.com/Globox1997/DungeonZ/pull/64) | 🟡 审核中 | 修复 Issue #45（MC 26.3 Fabric/NeoForge）：`DungeonPlacementHandler` 排除 `DoorBlock` 并保留现有充能方块完整状态与 `canSurvive`/属性存在性守卫及正确附着面邻接通知，根治刷新含门与充能方块地牢触发 `minecraft:air` 缺 `facing` 崩服 | JDK 25 全三端 `build` + 实机 MC 26.3 `Bootstrap` **7/7** 场景全通过（基线逐字复现全部崩溃） |
+| 4 | [`Nova-Committee/Re-Avaritia`](https://github.com/Nova-Committee/Re-Avaritia) | [`community-love-forall/Re-Avaritia`](https://github.com/community-love-forall/Re-Avaritia) | [PR #525](https://github.com/Nova-Committee/Re-Avaritia/pull/525) | 🟡 审核中 | 修复 Issue #524（Stonecutter 全 9 目标 1.20.1–26.4 中文社区）：将无尽三叉戟投掷伤害改为有限致死常量 `DamageSanitizer.TRIDENT_DAMAGE`（`1.0E18F`），新增全目标 `LivingEntityDamageMixin`/1.20.1 `PlayerMixin` 与 `NeutronWolfArmorHandler` 非有限浮点防护，根治 Apothic/抗性乘法溢出致玩家血量与吸收值永久 `NaN` | JDK 17/21/25 五大目标构建 + **1,085/1,085** 单测与 `verifyMixins` 全绿 + 真实 MC Jar 复现与存档恢复校验通过 |
+| 5 | [`MC-U-Team/Useful-Backpacks`](https://github.com/MC-U-Team/Useful-Backpacks) | [`community-love-forall/Useful-Backpacks`](https://github.com/community-love-forall/Useful-Backpacks) | [PR #319](https://github.com/MC-U-Team/Useful-Backpacks/pull/319) | 🟡 审核中 | 修复 Issue #318（1.21.1 NeoForge）：为 `CuriosBackpackRenderer#render` 补齐 `poseStack.pushPose()` 与 `try/finally popPose()`，彻底修复佩戴 Curios 背包后变换矩阵泄露导致手套等后续饰品偏移至脖颈处渲染 | JDK 21 三端 `assemble` + 实机 MC 1.21.1 `PoseStack`/Curios 字节码对比 **5/5** 验证全通过 |
+| 6 | [`Technici4n/Powah`](https://github.com/Technici4n/Powah) | [`community-love-forall/Powah`](https://github.com/community-love-forall/Powah) | [PR #326](https://github.com/Technici4n/Powah/pull/326) | 🟡 审核中 | 修复 Issue #275（MC 26.1 NeoForge）：以 `ReactorItem#isPlacementAllowed` 防护 `getStateForPlacement`/`onPlaced`，在 `Builder` 强校验全部 35 个同级归属部件并加固跨区块重载安全、合法 36 格粘贴与拆解防重入，彻底堵死建筑手杖/蓝图炮 1 变 36 刷反应堆与 1×1×1 幽灵反应堆漏洞 | JDK 25 `spotlessCheck build` + 实机 MC 26.1.2/NeoForge **8/8** 外部放置/跨区块/防窃取拆解测试全通过 |
+| 7 | [`GilbertzRivi/CrazyAE2Addons`](https://github.com/GilbertzRivi/CrazyAE2Addons) | [`community-love-forall/CrazyAE2Addons`](https://github.com/community-love-forall/CrazyAE2Addons) | [PR #46](https://github.com/GilbertzRivi/CrazyAE2Addons/pull/46) | 🟡 审核中 | 修复 Issue #44（1.20.1 Forge）：为 `ResearchUnitBE#refillFluidBuffer` 补齐 `formed` 守卫并将 `ResearchUnitBE`/`MultiblockState`/`AbstractMultiblockControllerBE` 全部方块与实体查询迁至非加载式 `ServerChunkCache#getChunkNow`，彻底消除 AE2 每 tick 刷新 `TicketType.UNKNOWN` 导致区块永不卸载泄露 | JDK 17 `jar spotlessCheck` + `javap` 0 残留审计 + Forge 1.20.1/AE2 **6/6** 区块卸载与跨区块测试全通过 |
 
 ### Batch 39（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
 
