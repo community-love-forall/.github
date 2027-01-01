@@ -13,14 +13,26 @@
 
 ### 战果速览（截至 2027-01-01）
 
-- **累计提交正式 PR**：**272 个**（Batch 1–47）
+- **累计提交正式 PR**：**279 个**（Batch 1–48）
 - **✅ 已直接合并（Merged）**：**35 个**（覆盖 `Legacy-Connector`、`TIS-3D`、`createaddition`、`Machinera`、`MapSyncer`、`oreganized`、`reterraforged`、`NuclearCraft-Neoteric`、`RenderPulse`、`GregTech6`、`Create-Give-Me-FPS` 等社区项目）
 - **🤝 已被维护者采纳 / 手动修复致谢**：**4 个**（`bits-n-tracks-ce`、`FancyToasts`、`ForceCraft`、`folkways`）
-- **🟡 审核中**：**217 个**（含 Batch 47 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
+- **🟡 审核中**：**224 个**（含 Batch 48 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
 
 ---
 
-## Minecraft 社区开源贡献记录（累计 272 个正式 PR｜已合并 35 · 已采纳 4）
+## Minecraft 社区开源贡献记录（累计 279 个正式 PR｜已合并 35 · 已采纳 4）
+
+### Batch 48（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 状态 | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|---|
+| 1 | [`Elytrium/LimboAPI`](https://github.com/Elytrium/LimboAPI) | [`community-love-forall/LimboAPI`](https://github.com/community-love-forall/LimboAPI) | [PR #295](https://github.com/Elytrium/LimboAPI/pull/295) | 🟡 审核中 | 修复 Issue #293（Velocity 4.4.1 / MC 26.4+）：非兼容模式在 `LoginListener` 将管线对 `ServerLoginSuccessHook` 的改写（如清除 `ConnectionOptions.COMPRESSION`）传播至实际编码的 `ServerLoginSuccessPacket`，兼容模式同步绑定包引用并在 `LoginConfirmHandler` 依 `COMPRESSION` 位控制启用压缩（兼顾同步 `LocalChannel` 与 `FRAME_ENCODER` 清理），彻底修复 Geyser-Velocity 2.13.0 直连关压缩解包报错断连 | JDK 25 全模块构建 + `checkstyle`/`spotbugs`/`checkLicenses` 0 违规 + Velocity 4.4.1 Netty `EmbeddedChannel` **12/12** 场景全通过（基线逐字复现 `QuietRuntimeException`） |
+| 2 | [`SparkUniverse/Elementa`](https://github.com/SparkUniverse/Elementa) | [`community-love-forall/Elementa`](https://github.com/community-love-forall/Elementa) | [PR #197](https://github.com/SparkUniverse/Elementa/pull/197) | 🟡 审核中 | 修复 Issue #49 与 #98（Kotlin GUI 库）：修复 `Drawable.trim(Drawable)` 空列表 `first()/last()` 崩端、为空有序列表补齐 `maxOfOrNull` 与单行最小高度防项目符号重叠，在保持 `api/Elementa.api` 二进制完全兼容前提下新增 `internal` 可空光标接口移除 `DrawableList#cursorAt` 的 `TODO()`（并修正垂直距离反号），`MarkdownComponent#reparse` 重置光标/选区并让 `Selection` 跳过空容器 | JDK 21 Gradle + JDK 8 工具链全模块与 `:apiCheck` 零变更通过 + 真实 `UniversalCraft` 运行时 **55/55** 场景全通过（基线 44 项失败） |
+| 3 | [`Create-Nuclear-Team/CreateNuclearNeoForge`](https://github.com/Create-Nuclear-Team/CreateNuclearNeoForge) | [`community-love-forall/CreateNuclearNeoForge`](https://github.com/community-love-forall/CreateNuclearNeoForge) | [PR #80](https://github.com/Create-Nuclear-Team/CreateNuclearNeoForge/pull/80) | 🟡 审核中 | 修复 Issue #64（1.21.1 NeoForge 核熔毁严重卡顿与区块泄露）：在 `NuclearExplosionEntity` 补齐防重入队列、几何剖面裁剪、每 tick 预算与内腔 `UPDATE_CLIENTS\|UPDATE_KNOWN_SHAPE` 清理（保留 TNT 引爆）、前置 `canSurviveOnBlock` 杜绝无效生火传送门扫描及 NBT 持久化强制区块边界根治重载永久泄露；限制蘑菇云粒子暴洪并局部 `endBatch(renderType)`；优化 `BiomeIrradiationService`、`RadiationCapability` 脏同步、`VicinityEffect` 与 `ReactorPattern` | JDK 21 `compileJava jar` + **实机 NeoForge `GameTest`** 同场景实测：7×7 熔毁 **1,121→398 ms**、超 50ms 帧 **2→0**、重载强加载区块泄露 **160→0**、辐射同步提速 **3.57×** |
+| 4 | [`wish131400/voxy-server-side-neoforge`](https://github.com/wish131400/voxy-server-side-neoforge) | [`community-love-forall/voxy-server-side-neoforge`](https://github.com/community-love-forall/voxy-server-side-neoforge) | [PR #73](https://github.com/wish131400/voxy-server-side-neoforge/pull/73) | 🟡 审核中 | 修复 Issue #72（1.21.1 NeoForge 中文社区）：将 `PlayerFlightMovementMixin` 对 `Entity#getInBlockState()` 的未加载区块防护由 `@WrapOperation(@At("INVOKE"))` 迁为 `@Inject(at = @At("HEAD"), cancellable = true)`（对齐 `FlightRiderMixin`），彻底消除与 Sable priority 1100 `@Overwrite` 的 Sponge Mixin 冲突（附 `PlayerFlightMovementMixinTest` 回归测试） | JDK 21 `verifyModules jar` 全绿（**546** 项测试含新增 `PlayerFlightMovementMixinTest` 2/2）+ 真实 Sponge Mixin + MixinExtras 织入与双模式运行时全通过 |
+| 5 | [`Daxanius/NoPryingEyes`](https://github.com/Daxanius/NoPryingEyes) | [`community-love-forall/NoPryingEyes`](https://github.com/community-love-forall/NoPryingEyes) | [PR #58](https://github.com/Daxanius/NoPryingEyes/pull/58) | 🟡 审核中 | 修复 Issue #50（MC 26.2 Fabric/NeoForge）：在 `NoPryingEyesConfig` 新增 `shouldSendKey(serverEnforcesSecureChat)`，于 `ClientPacketListenerMixin` 在 `handleLogin` 包装 `prepareKeyPair()` 并在 `setKeyPair` 入口拦截非安全聊天服与 Open-to-LAN 的公钥发送，同步在 `onGameJoin` 重置 `tempSign`/`toastHasBeenSent` 杜绝跨服转移残留 | JDK 25 全三端 `build` + 实机 Fabric Loader 0.19.3 `Knot` / Sponge Mixin（`audit()` 0 错）+ 2048-bit RSA `SignedMessageChain.Decoder` **10/10** 场景全通过 |
+| 6 | [`tomkeuper/BedWars2023`](https://github.com/tomkeuper/BedWars2023) | [`community-love-forall/BedWars2023`](https://github.com/community-love-forall/BedWars2023) | [PR #509](https://github.com/tomkeuper/BedWars2023/pull/509) | 🟡 审核中 | 修复 Issue #484（Paper/Spigot）：修正 `PlayerGoods` 仅在 `GameState.playing` 跳过快照（修复 `starting` 倒计时进场漏建与漏清末影箱）、新增 `createForReJoin` 与 `restore(Player)` 直传引用防断线泄露、改为槽位键控+深拷贝修复同名堆叠丢失，在 `ReJoin` 独立快照/恢复局内末影箱并在 `Arena` 各退出与旁观路径彻底清空末影箱 | JDK 21 多模块构建通过 + 编译 `Arena`/`PlayerGoods`/`ReJoin` **7/7** 跨局/重连/SHARED/BUNGEE 场景全通过（基线 0/7 失败） |
+| 7 | [`Moflop/Parkour`](https://github.com/Moflop/Parkour) | [`community-love-forall/Parkour`](https://github.com/community-love-forall/Parkour) | [PR #13](https://github.com/Moflop/Parkour/pull/13) | 🟡 审核中 | 修复 Issue #11（1.21.1 NeoForge 中文社区）：将 `SubLevelEntityCollisionMixin` 按 Sable 版本拆分为公共 `collide`、旧版离散步进（`<=2.0.6`）与新版 OBB sweep（`>=2.0.7`）三套 Mixin，在 `SableMixinPlugin` 直接解析 Sable 模组原始字节码识别方法签名与局部变量表实现自动选型与未知布局安全降级，补充 `sweepStepLimit` 解决 `exitT < 1.0` 边界拒跨问题（附 7 项单测） | JDK 21 `build testClasses` + Sable 2.0.6/2.0.7 双 classpath **184/184** JUnit 5 全绿 + 真实 SpongeMixin + HotSpot `-Xverify:all` 三场景校验全通过 |
 
 ### Batch 47（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
 
