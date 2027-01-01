@@ -13,14 +13,26 @@
 
 ### 战果速览（截至 2027-01-01）
 
-- **累计提交正式 PR**：**279 个**（Batch 1–48）
+- **累计提交正式 PR**：**286 个**（Batch 1–49）
 - **✅ 已直接合并（Merged）**：**35 个**（覆盖 `Legacy-Connector`、`TIS-3D`、`createaddition`、`Machinera`、`MapSyncer`、`oreganized`、`reterraforged`、`NuclearCraft-Neoteric`、`RenderPulse`、`GregTech6`、`Create-Give-Me-FPS` 等社区项目）
 - **🤝 已被维护者采纳 / 手动修复致谢**：**4 个**（`bits-n-tracks-ce`、`FancyToasts`、`ForceCraft`、`folkways`）
-- **🟡 审核中**：**224 个**（含 Batch 48 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
+- **🟡 审核中**：**231 个**（含 Batch 49 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
 
 ---
 
-## Minecraft 社区开源贡献记录（累计 279 个正式 PR｜已合并 35 · 已采纳 4）
+## Minecraft 社区开源贡献记录（累计 286 个正式 PR｜已合并 35 · 已采纳 4）
+
+### Batch 49（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 状态 | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|---|
+| 1 | [`ChaoticTrials/SimpleBackups`](https://github.com/ChaoticTrials/SimpleBackups) | [`community-love-forall/SimpleBackups`](https://github.com/community-love-forall/SimpleBackups) | [PR #75](https://github.com/ChaoticTrials/SimpleBackups/pull/75) | 🟡 审核中 | 修复 Issue #38（MC 26.4，**第 280 个 PR 里程碑**）：新增 `PathUtil` 支持解析备份输出目录与世界路径的符号链接/Windows 目录联接（防断链/相对链/链式跳转/环路），世界遍历启用 `FOLLOW_LINKS` 并以安全非穿透删除保护联接目标目录不被误删 | JDK 25 全构建通过 + Windows 目录联接与 POSIX NIO **20/20** 场景全通过 |
+| 2 | [`mt1006/mc-mocap-mod`](https://github.com/mt1006/mc-mocap-mod) | [`community-love-forall/mc-mocap-mod`](https://github.com/community-love-forall/mc-mocap-mod) | [PR #125](https://github.com/mt1006/mc-mocap-mod/pull/125) | 🟡 审核中 | 修复 Issue #112（MC 26.1 三端）：在 `EntityFilter.Group.VEHICLES` 补齐 `HappyGhast`、`ItemSteerable`（猪/炽足兽）与 `AbstractBoat`（竹筏/箱船），同步完善 `SetNonPlayerEntityData` 使快乐恶魂及全部载具完整进入 `@vehicles` 录制过滤 | JDK 25 全三端构建通过 + **28** 种实体分类与元数据回归测试 **0 失败** |
+| 3 | [`PieKing1215/InvMove`](https://github.com/PieKing1215/InvMove) | [`community-love-forall/InvMove`](https://github.com/community-love-forall/InvMove) | [PR #136](https://github.com/PieKing1215/InvMove/pull/136) | 🟡 审核中 | 修复 Issue #134（Stonecutter MC 26.1.2–26.3 Fabric/NeoForge）：在 `InvMove#getDeclaredFieldsSafe` 按类缓存并捕获 `LinkageError`/`MixinError`/`MixinException`/`TypeNotPresentException` 根治缺失可选模组类（如 ModMenu 17.1 移除 `LegacyTexturedButtonWidget`）引发的 `NoClassDefFoundError` 崩端；`VanillaModule` 新增 `hasActiveEditBoxWidget` 控件回退与缓存 `EditBox` 字段；同步拓宽 `InvMoveConfig#readUnrecognizedConfig` 异常防护 | JDK 25 `26.1.2`/`26.3` Common/Fabric/NeoForge `buildAndCollect` 全绿 + 编译类及双端成品 JAR **8/8** 复现回归全通过（基线 8/8 崩端） |
+| 4 | [`MC-Machinations/TreasureMapsPlus`](https://github.com/MC-Machinations/TreasureMapsPlus) | [`community-love-forall/TreasureMapsPlus`](https://github.com/community-love-forall/TreasureMapsPlus) | [PR #51](https://github.com/MC-Machinations/TreasureMapsPlus/pull/51) | 🟡 审核中 | 修复 Issue #46（Paper 1.21.11）：升级 Paper 开发包至 `1.21.11`，将 `ExplorationMapItemFunctionOverride` 与 `PlayerInteract` 的 `ResourceLocation` 迁至 `Identifier`，同步更新 `VillagerTradeOverride` 及代理类至 `net.minecraft.world.entity.npc.villager.*` 并适配 `ItemListing#getOffer(ServerLevel, Entity, RandomSource)`，根治开服 `ServerLoadEvent` 抛 `NoClassDefFoundError` | JDK 21 `clean build`（含 `spotless`/`checkstyle`/JUnit）全绿 + `javap -v` 全包扫描 0 残留 + Paper `1.21.11` 实机类路径 **5/5** 全通过（基线 4/5 崩溃） |
+| 5 | [`MrNavaStar/InvSync`](https://github.com/MrNavaStar/InvSync) | [`community-love-forall/InvSync`](https://github.com/community-love-forall/InvSync) | [PR #72](https://github.com/MrNavaStar/InvSync/pull/72) | 🟡 审核中 | 修复 Issue #57（Fabric 1.20.1 多线程崩服）：将玩家进服 `dataInUse` 轮询迁至单守护 `ScheduledExecutorService` 并经 `server.execute(...)` 在主线程执行全部 `LOAD_PLAYER_DATA`/进度/统计/NBT 读写，以 `DB_LOCK` 串行化 SQLib 事务（防中断泄露）并引入 `PendingLoad` 阻断自动保存与早退覆盖未加载存档或误清他服锁 | JDK 17 `clean build remapJar` 全绿 + 真实 Minecraft 1.20.1 Mixin + SQLite 200 次高并发压测：进度 CME **211/505 → 0**、SQL 竞态 **24 → 0**、存档破坏全清零 |
+| 6 | [`alejandrocoria/MapFrontiers`](https://github.com/alejandrocoria/MapFrontiers) | [`community-love-forall/MapFrontiers`](https://github.com/community-love-forall/MapFrontiers) | [PR #132](https://github.com/alejandrocoria/MapFrontiers/pull/132) | 🟡 审核中 | 修复 Issue #126（MC 26.4 全四端）：`ClientLocalPersonalFrontierStore` 与 `ClientLocalPersonalCollectionStore` 保存镜像时用独立只读 `PlayerNameRepository` 合并保留同目录下其他 `PlayerId` 的持久化个人领地/集合及用户名提示（并防损坏文件丢失），同步修正无模组服 `SettingsProfile#getAvailableActions` 归属判断与按 `(copiedFromId, owner)` 隔离复制查询（附 3 组新单测） | JDK 25 全四端 `Common`/`Fabric`/`Forge`/`NeoForge` `build` 通过 + **57 套件 / 257 项** JUnit 全绿 + 多账号共享目录 **5/5** 回归全通过（基线 4/5 数据丢失） |
+| 7 | [`MattCzyr/NaturesCompass`](https://github.com/MattCzyr/NaturesCompass) | [`community-love-forall/NaturesCompass`](https://github.com/community-love-forall/NaturesCompass) | [PR #238](https://github.com/MattCzyr/NaturesCompass/pull/238) | 🟡 审核中 | 修复 Issue #234（NeoForge 1.21.1 崩服）：修复 `neoforge-1.21.1` 分支漏同步的 `BiomeUtils#getKeyForBiome`（改用 `Registry#getResourceKey` 防未注册群系 `Optional.of(null)` 抛 NPE 崩服）、在 `BiomeSearchWorker` 通过 `Holder#unwrapKey()` 安全解析噪声群系（含 `doWork` 与 `checkConnections`），并保护 `getGeneratingDimensionKeys` 免于 `NoSuchElementException` | JDK 21 `build` 通过 + 实机 MC 1.21 `MappedRegistry`/`BiomeSource` 编译类及成品 JAR **7/7** 全通过（基线 6/7 逐帧复现原 NPE 崩溃栈） |
 
 ### Batch 48（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
 
