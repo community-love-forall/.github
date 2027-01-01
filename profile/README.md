@@ -13,14 +13,22 @@
 
 ### 战果速览（截至 2027-01-01）
 
-- **累计提交正式 PR**：**293 个**（Batch 1–50）
+- **累计提交正式 PR**：**296 个**（Batch 1–51）
 - **✅ 已直接合并（Merged）**：**35 个**（覆盖 `Legacy-Connector`、`TIS-3D`、`createaddition`、`Machinera`、`MapSyncer`、`oreganized`、`reterraforged`、`NuclearCraft-Neoteric`、`RenderPulse`、`GregTech6`、`Create-Give-Me-FPS` 等社区项目）
 - **🤝 已被维护者采纳 / 手动修复致谢**：**4 个**（`bits-n-tracks-ce`、`FancyToasts`、`ForceCraft`、`folkways`）
-- **🟡 审核中**：**238 个**（含 Batch 50 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
+- **🟡 审核中**：**241 个**（含 Batch 51 通宵收官 3 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
 
 ---
 
-## Minecraft 社区开源贡献记录（累计 293 个正式 PR｜已合并 35 · 已采纳 4）
+## Minecraft 社区开源贡献记录（累计 296 个正式 PR｜已合并 35 · 已采纳 4）
+
+### Batch 51（2027-01-01，15 小时通宵收官冲刺，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 状态 | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|---|
+| 1 | [`yision1/CreateFluidLogistics`](https://github.com/yision1/CreateFluidLogistics) | [`community-love-forall/CreateFluidLogistics`](https://github.com/community-love-forall/CreateFluidLogistics) | [PR #136](https://github.com/yision1/CreateFluidLogistics/pull/136) | 🟡 审核中 | 修复 Issue #135（1.21.1 NeoForge Create 中文社区）：将 `FluidProxyRegistry#register` 由 `BlockEntityTypeAddBlocksEvent` 迁至 `RegisterEvent`（`Registries.ITEM`，沿用 `EventPriority.LOWEST`），利用 NeoForge `GameData` 注册顺序确保全部原版与模组流体已注册且 `BuiltInRegistries.ITEM` 尚未冻结，根治与 Asterion 等模组同装启动抛 `IllegalStateException: Registry is already frozen` 崩溃 | JDK 21 `build` 通过 + 实机 MC 1.21.1 / NeoForge `GameData` & `IEventBus` 提前冻结注册表双轮验证（基线逐帧复现 `Registry is already frozen` → 修复后 3/3 代理注册与往返全通过） |
+| 2 | [`XspeedPL/Streamotes`](https://github.com/XspeedPL/Streamotes) | [`community-love-forall/Streamotes`](https://github.com/community-love-forall/Streamotes) | [PR #86](https://github.com/XspeedPL/Streamotes/pull/86) | 🟡 审核中 | 修复 Issue #63（Fabric/Forge/Paper 1.20.6–26.4 全 25 模块）：在 `X7tvChannelPack`/`X7tvPack`/`BTTVChannelPack`/`FFZChannelPack` 正确识别 Gson `JsonNull` 防止无表情频道触发 `IllegalStateException` 10 次重试刷屏；加固 `TwitchEmotesAPI#openStream` 拒绝非 2xx（不再静默吞掉或缓存 500 错误体）并开启重定向与流关闭；修复 `TwitchSubscriberPack`/`TwitchGlobalPack` `UncheckedIOException` 绕过 404 与备用源回退问题 | JDK 21 + JDK 25 全 **25/25** 子项目 `compileJava` 全绿 + 本地 Mock HTTP Server **24/24** 场景（7TV/BTTV/FFZ/Twitch 空集、404、500、畸形 JSON 与回退）全通过 |
+| 3 | [`samedifferent/morevillagers`](https://github.com/samedifferent/morevillagers) | [`community-love-forall/morevillagers`](https://github.com/community-love-forall/morevillagers) | [PR #118](https://github.com/samedifferent/morevillagers/pull/118) | 🟡 审核中 | 修复 Issue #99（MC 26.4 Fabric/NeoForge）：在 `MVAdvancements` 新增 `anyVillage()` 使用 `StructureTags.VILLAGE`（`#minecraft:village`）替换 `first_village` 与同源 `tame_cat` 中硬编码的 5 种原版村庄结构（保留 `all_villages` 的 5 种原版村庄要求），同步重生成数据并验证双端成品 JAR，彻底兼容 CTOV 等新增村庄模组/数据包 | JDK 25 `:fabric:runDatagen`/`:neoforge:runClientData` + 全三端 `build` 通过 + 实机 MC 26.4 `Advancement.CODEC`/`LocationPredicate` 校验（`ctov:large/village_beach` `false→true`，`swamp_hut` 保持 `false`） |
 
 ### Batch 50（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
 
