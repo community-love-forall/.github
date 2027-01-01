@@ -13,14 +13,26 @@
 
 ### 战果速览（截至 2027-01-01）
 
-- **累计提交正式 PR**：**286 个**（Batch 1–49）
+- **累计提交正式 PR**：**293 个**（Batch 1–50）
 - **✅ 已直接合并（Merged）**：**35 个**（覆盖 `Legacy-Connector`、`TIS-3D`、`createaddition`、`Machinera`、`MapSyncer`、`oreganized`、`reterraforged`、`NuclearCraft-Neoteric`、`RenderPulse`、`GregTech6`、`Create-Give-Me-FPS` 等社区项目）
 - **🤝 已被维护者采纳 / 手动修复致谢**：**4 个**（`bits-n-tracks-ce`、`FancyToasts`、`ForceCraft`、`folkways`）
-- **🟡 审核中**：**231 个**（含 Batch 49 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
+- **🟡 审核中**：**238 个**（含 Batch 50 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
 
 ---
 
-## Minecraft 社区开源贡献记录（累计 286 个正式 PR｜已合并 35 · 已采纳 4）
+## Minecraft 社区开源贡献记录（累计 293 个正式 PR｜已合并 35 · 已采纳 4）
+
+### Batch 50（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 状态 | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|---|
+| 1 | [`AnsonEyre/Geyser-Recipe-Fix`](https://github.com/AnsonEyre/Geyser-Recipe-Fix) | [`community-love-forall/Geyser-Recipe-Fix`](https://github.com/community-love-forall/Geyser-Recipe-Fix) | [PR #33](https://github.com/AnsonEyre/Geyser-Recipe-Fix/pull/33) | 🟡 审核中 | 修复 Issue #24（Paper 1.21.11–26.3 基岩版铁砧刷附魔书漏洞）：在 `AnvilSim` 正确处理空白/NBSP 自定义名称（避免触发原版改名分支置位 `onlyRenaming=true`）、保护前置 `LOWEST` 监听（如 AdvancedEnchantments）结果与等级消耗并在 `PrepareAnvilEvent`/`InventoryClickEvent` 纵深清除 `onlyRenaming` 防 2 号槽不消耗；同步修复 `ProtocolEvents` MC 1.21.5+ `HashedStack` 槽位重映射丢哈希与 `FORWARD` 按钮及窗口关闭清理 | JDK 21 `clean build` 通过 + 实机 Paper `1.21.11` `AnvilMenu` + `PacketEvents` 成品 JAR **10/10** 全通过（基线 6 项失败复现刷书） |
+| 2 | [`avpbynf/vitrail-shaders`](https://github.com/avpbynf/vitrail-shaders) | [`community-love-forall/vitrail-shaders`](https://github.com/community-love-forall/vitrail-shaders) | [PR #545](https://github.com/avpbynf/vitrail-shaders/pull/545) | 🟡 审核中 | 修复 Issue #511（MC 26.2 & 26.3 Vulkan 光影 Iris 对齐）：新增 `PackNameIds#trim` 缓存查询 `minecraft:trim_<material>` 并在 `mc26.2`/`mc26.3` 双版本新增 `EquipmentLayerRendererMixin` 精准包裹盔甲纹饰 `submitModel` 传递 `currentRenderedItemId` 且在 `finally` 中恢复原值（同步补齐 `PackNameIdsTest` 与 `CHANGELOG.md`） | JDK 25 `26.2`/`26.3` 双版本 `build`（含 `-Werror`/Error Prone/JUnit 5）全绿 + 真实 `vanilla-26.2`/`26.3` Sponge Mixin + MixinExtras 字节码织入双端回归全通过 |
+| 3 | [`BambooOrg/CustomDiscs-SVC`](https://github.com/BambooOrg/CustomDiscs-SVC) | [`community-love-forall/CustomDiscs-SVC`](https://github.com/community-love-forall/CustomDiscs-SVC) | [PR #62](https://github.com/BambooOrg/CustomDiscs-SVC/pull/62) | 🟡 审核中 | 修复 Issue #60（Paper/Folia 1.21.11）：在 `LavaPlayerManagerImpl` 为唱片机绑定会话新增 Folia 区域线程 20-tick 无强加载校验任务（兼容公共 API 位置播放），当 `/setblock`/WorldEdit/区块卸载或替换唱片时异步安全停播并释放音频与全息资源；补充 `BlockExplodeEvent`/`BlockBurnEvent`/`ChunkUnloadEvent`、`MONITOR + ignoreCancelled` 及 `PlayUtil`/`VisualizationManager` 未加载区块防护 | JDK 21 `clean build`（含 `api`/`shadowJar`）全绿 + 含强加载区块陷阱的编译插件运行时 **12/12** 全通过（基线 10/12 失败并复现 `PlayUtil` 强加载区块） |
+| 4 | [`IsaiahMC/multiworld`](https://github.com/IsaiahMC/multiworld) | [`community-love-forall/multiworld`](https://github.com/community-love-forall/multiworld) | [PR #193](https://github.com/IsaiahMC/multiworld/pull/193) | 🟡 审核中 | 修复 Issue #187（Fabric 1.20.1–26.3，**第 290 个 PR 里程碑**）：使 `Utils#getConfigOrNull` 与新增 `getOrCreateConfig` 支持读写原版维度配置（隔离 `searchForWorlds`）修复 `/mw setspawn` 静默失效与 `/mw gamerule` NPE；替换 `/mw spawn` 的 `randomTeleport` 为统一安全出生点解析与 `teleleport`；修正多版本 `FabricWorldCreator#is_the_end` 保留末地自定义出生点；重写 `TpCommand#findSafePos` 改用碰撞箱判定修复 `CAVE_AIR`/`VOID_AIR`、单层方块坠落虚空与岩浆隐患 | JDK 17/21/25 多版本（`1.20.1`/`1.21.1`/`1.21.11`/`26.1`/`26.3`）编译构建全绿 + 实机 MC `1.21.11` & `26.1` 编译类 **27/27** 全通过（基线 19 项失败） |
+| 5 | [`Deftu/Gradle-Toolkit`](https://github.com/Deftu/Gradle-Toolkit) | [`community-love-forall/Gradle-Toolkit`](https://github.com/community-love-forall/Gradle-Toolkit) | [PR #35](https://github.com/Deftu/Gradle-Toolkit/pull/35) | 🟡 审核中 | 修复 Issue #34（MC 26.2+ 构建工具链）：将 `gg.essential:architectury-loom` 由 `1.15.50` 升级至 `1.15.54`，彻底解决 Loom `LibraryContext#supportsJava19OrLater` 误判 26.2+ 4 段与 `-mojang` 后缀 LWJGL 坐标而强制 `exclusiveContent` 屏蔽 `libraries.minecraft.net` 导致 `:preprocessCode` 无法解析 `lwjgl-freetype:3.4.1-mojang-2.15.0.3` 的问题 | JDK 25 `clean build validatePlugins` 全绿 + 真实多版本 `includeBuild` 工程验证 `26.1`/`26.2`/`26.3`/`26.4.1` 全部 `:preprocessCode` & `:compileJava` 通过 |
+| 6 | [`mariumbacchus/Soulslike-Weaponry`](https://github.com/mariumbacchus/Soulslike-Weaponry) | [`community-love-forall/Soulslike-Weaponry`](https://github.com/community-love-forall/Soulslike-Weaponry) | [PR #352](https://github.com/mariumbacchus/Soulslike-Weaponry/pull/352) | 🟡 审核中 | 修复 Issue #337（Fabric 1.21.1 严重刷武器漏洞）：在 `ModPersistentProjectile` 新增 `canBePickedUp()` 钩子并在构造/`setOwner`/NBT 反序列化强制非回收弹射物 `pickupType = DISALLOWED`、`tryPickup() = false`、`asItemStack() = EMPTY`（保留 `getItemStack()` 供附魔伤害与 NBT 序列化），同步在 `MoonlightProjectile#tick` 对 `inGround` 立即销毁，一并加固 `SilverBulletEntity`/`NightSkull`/`DraupnirSpearEntity`/`NoClipEntity` 并保留回旋斧/雷神之锤正常回收 | JDK 21 全套 `build remapJar` 通过 + 实机 MC 1.21.1 编译类沙砾窒息刷月光大剑及全系同源弹射物 **6 组场景**全通过（基线精确复现刷出武器） |
+| 7 | [`ReplayMod/ReplayStudio`](https://github.com/ReplayMod/ReplayStudio) | [`community-love-forall/ReplayStudio`](https://github.com/community-love-forall/ReplayStudio) | [PR #27](https://github.com/ReplayMod/ReplayStudio/pull/27) | 🟡 审核中 | 修复 Issue #12（ReplayStudio CLI/SPI）：清理 `META-INF/services/com.replaymod.replaystudio.filter.StreamFilter` 中已移除的 `NeutralizerFilter`/`JsonConverterFilter` 并注册 `DimensionTracker`、删除废弃 `Filter` 服务文件，同步为 `SquashFilter` 补回公有无参构造函数修复 `ServiceLoader`/`--squash` 实例化崩溃（附 `StreamFilterServiceTest` 4 项单测） | JDK 21 + JDK 8 工具链 `clean test build` **19/19** 全绿 + 成品 JAR 在 JDK 8 & JDK 21 双环境 `Launcher --squash` 端到端全通过 |
 
 ### Batch 49（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
 
