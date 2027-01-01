@@ -13,14 +13,26 @@
 
 ### 战果速览（截至 2027-01-01）
 
-- **累计提交正式 PR**：**265 个**（Batch 1–46）
+- **累计提交正式 PR**：**272 个**（Batch 1–47）
 - **✅ 已直接合并（Merged）**：**35 个**（覆盖 `Legacy-Connector`、`TIS-3D`、`createaddition`、`Machinera`、`MapSyncer`、`oreganized`、`reterraforged`、`NuclearCraft-Neoteric`、`RenderPulse`、`GregTech6`、`Create-Give-Me-FPS` 等社区项目）
 - **🤝 已被维护者采纳 / 手动修复致谢**：**4 个**（`bits-n-tracks-ce`、`FancyToasts`、`ForceCraft`、`folkways`）
-- **🟡 审核中**：**210 个**（含 Batch 46 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
+- **🟡 审核中**：**217 个**（含 Batch 47 新提交 7 个及已获维护者批准/排期待合）｜**⚪ 已关闭（政策/撞车/评审关闭/停更等）**：**16 个**
 
 ---
 
-## Minecraft 社区开源贡献记录（累计 265 个正式 PR｜已合并 35 · 已采纳 4）
+## Minecraft 社区开源贡献记录（累计 272 个正式 PR｜已合并 35 · 已采纳 4）
+
+### Batch 47（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
+
+| # | 社区项目（Upstream） | 组织 Fork | 提交 PR | 状态 | 解决的问题 / 性能改进 | 本地验证 |
+|---|---|---|---|---|---|---|
+| 1 | [`xiplugin/FakePlayerPlus`](https://github.com/xiplugin/FakePlayerPlus) | [`community-love-forall/FakePlayerPlus`](https://github.com/community-love-forall/FakePlayerPlus) | [PR #91](https://github.com/xiplugin/FakePlayerPlus/pull/91) | 🟡 审核中 | 修复 Issue #87（Paper/Leaf/Folia 1.21.11–26.3 中文社区）：`FakePlayerManagerImpl#spawn` 构造 `PlayerLoginEvent` 改用 `address.hostAddress`，并在 `IPGenerator#next` 中以 `InetAddress.getByAddress(host, bytes)` 预设纯数字回环主机名（附 `IPGeneratorTest` 单测），彻底消除主/区域线程同步反向 DNS（PTR）查询导致 TPS 骤降至 0 | JDK 25 全 5 模块 `:plugin:clean build` & `:plugin:test` 通过 + JDK 25 SPI 与真实 OS 解析对比：**4,989 ms / 3 次 PTR → 0 ms / 0 次 PTR** |
+| 2 | [`Noxcrew/sheeplib`](https://github.com/Noxcrew/sheeplib) | [`community-love-forall/sheeplib`](https://github.com/community-love-forall/sheeplib) | [PR #54](https://github.com/Noxcrew/sheeplib/pull/54) | 🟡 审核中 | 修复 Issue #51（MC 26.3 Fabric）：新增 `MinecraftMixin` 在 `resizeGui` 通知 `DialogContainer#onResize` 重钳制打开弹窗与子菜单，以 `Dialog.clampCoordinate` 防超大弹窗负坐标，在 `Dialog`/`DialogContainer` 外包平衡的视口裁剪并补齐窄 `ThemedButton` 与 `DropdownButton.SelectionPopup` 非正尺寸防护（附 `DialogBoundsTests`） | JDK 25 全三模块 `check build` + **7/7** JUnit 5（含 RenderPearl `FrontendRenderPass` **240** 组分辨率/缩放/越界组合，逐字复现原 `0x84` 崩溃并全通过） |
+| 3 | [`Flemmli97/Flan`](https://github.com/Flemmli97/Flan) | [`community-love-forall/Flan`](https://github.com/community-love-forall/Flan) | [PR #483](https://github.com/Flemmli97/Flan/pull/483) | 🟡 审核中 | 修复 Issue #481（MC 26.4 Fabric/NeoForge）：提炼 `PlayerEvents#isDeathItemLocked` 并在 `common` 层全链路拦截死亡锁定物品的火焰/岩浆免疫与非穿透伤害、漏斗/漏斗矿车吸取（不阻塞相邻未锁物品）、跨归属堆叠合并窃取、`Flan:DeathPlayerOrigin` NBT 卸载持久化与非主人悦灵拾取 | JDK 25 全三端 `:common/:fabric/:neoforge:build` 通过 + **实机 MC 26.4 专用服 + Sponge Mixin** **34/34** 项全通过（基线 21 项失败） |
+| 4 | [`Derec-Mods/Lootin-Remastered`](https://github.com/Derec-Mods/Lootin-Remastered) | [`community-love-forall/Lootin-Remastered`](https://github.com/community-love-forall/Lootin-Remastered) | [PR #40](https://github.com/Derec-Mods/Lootin-Remastered/pull/40) | 🟡 审核中 | 修复 Issue #33（Paper/Spigot 1.21.11）：为旁观模式玩家提供零副作用只读 `LootinGui` 快照（覆盖单箱、双箱左右槽对齐、木桶、箱子矿车、潜行下潜、冷却双包防穿透与未生成箱 `container.spectatorCantOpen` 提示），禁止未打开原版箱提前写 `IDENTITY_KEY` 并阻断旁观触发 `JustLootItCompat` 异步迁移 | JDK 21 `clean build`（含 `shadowJar`）通过 + Paper 1.21.11 编译类 **15/15** 场景全通过（基线 13/14 失败） |
+| 5 | [`62832/ArsEnergistique`](https://github.com/62832/ArsEnergistique) | [`community-love-forall/ArsEnergistique`](https://github.com/community-love-forall/ArsEnergistique) | [PR #63](https://github.com/62832/ArsEnergistique/pull/63) | 🟡 审核中 | 修复 Issue #30（1.21.1 NeoForge，**第 270 个 PR 里程碑**）：使 `MESourceJarBlockEntity` 实现 `ISourceTile` 并以内部 `SourceCap` 暴露能力，修正 `getMaxSource()/getSourceCapacity()` 返回总容量（`stored + free`）修复过半满时负传输率，新增 `SourceUtilMixin` 按曼哈顿距离注册并按 `IGrid` 去重，打通灌注室/附魔装置/源质链接/中继器全部无线互通 | JDK 21 `spotlessCheck build compileDataJava` 通过 + 实机 MC 1.21.1/NeoForge/AE2/魔艺专用服 `-Dmixin.checks=true` 启动 + **17/17** 运行时校验全通过（基线 13 项失败） |
+| 6 | [`lhwdev/railx`](https://github.com/lhwdev/railx) | [`community-love-forall/railx`](https://github.com/community-love-forall/railx) | [PR #56](https://github.com/lhwdev/railx/pull/56) | 🟡 审核中 | 修复 Issue #22（1.21.1 NeoForge Create 附属）：从 `AllPonderScenes` 与 `AllPonderTags`（`create:train_related`）移除无物品形态的柔性铁轨方块注册（普通铁轨物品已自带 Create 思索场景与标签），彻底消除 `PonderIndexScreen`/`PonderTagScreen` 渲染空白格点击抛 `IndexOutOfBoundsException: Index: 0` 崩溃 | JDK 21 `:forge:build` 通过 + 实机 MC 1.21.1 / Create 6.0.11 / Ponder 1.0.82 注册表校验（基线 4 索引 + 1 标签空白格全崩溃 → 修复后 0 空白/0 崩溃） |
+| 7 | [`NikitaCartes/EasyAuth`](https://github.com/NikitaCartes/EasyAuth) | [`community-love-forall/EasyAuth`](https://github.com/community-love-forall/EasyAuth) | [PR #297](https://github.com/NikitaCartes/EasyAuth/pull/297) | 🟡 审核中 | 修复 Issue #288（Stonecutter 1.19.4–26.2 全 13 版本 Fabric/NeoForge）：`PlayerListMixin` 对未认证玩家钳制 `sendPlayerPermissionLevel` 为 0（阻止客户端打开 F3+F4/F3+N），`ServerPlayerMixin` 在登录/登出时线程安全重同步真实权限，`ServerGamePacketListenerImplMixin`（`>=1.21.6`）拦截 `ServerboundChangeGameModePacket` 作为服务端纵深防御（附真实 `@GameTest` 套件） | JDK 25 全 **13** 个 Fabric 版本 + NeoForge `26.2` 编译及重映射字节码通过 + `1.19.4`/`26.1`/`26.2` 实机 `@GameTest` 全绿（基线两项均复现失败） |
 
 ### Batch 46（2027-01-01，驱动自 Gemini Neon2，全部 Fork 归档于 `community-love-forall`）
 
